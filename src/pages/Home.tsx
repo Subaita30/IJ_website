@@ -1,5 +1,6 @@
 import "../index.css";
 import ConsultService from "./consultService";
+// import ProjectWroks from "./projectwroks";
 import { useEffect, useState, useRef } from "react";
 
 import brand1 from "../assets/brand1.jpeg";
@@ -79,6 +80,32 @@ function Home() {
         return () => observer.disconnect();
         }, []);
 
+        // My Approach animation
+        const approachRef = useRef<HTMLElement | null>(null);
+        const [approachVisible, setApproachVisible] = useState(false);
+
+        useEffect(() => {
+            const section = approachRef.current;
+
+            if (!section) return;
+
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        setApproachVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                },
+                {
+                    threshold: 0.5,
+                }
+            );
+
+            observer.observe(section);
+
+            return () => observer.disconnect();
+        }, []);
+
         const [heroLoaded, setHeroLoaded] = useState(false);
 
             useEffect(() => {
@@ -88,7 +115,42 @@ function Home() {
 
             return () => window.clearTimeout(timer);
             }, []);
-  
+
+           
+        
+
+        const videoProjects = [
+        {
+            id: 1,
+            title: "Brand Music Production",
+            category: "Creative Production",
+            url: "https://www.facebook.com/watch/?v=1654858961621852",
+        },
+        {
+            id: 2,
+            title: "Lead Bangladesh Campaign",
+            category: "Brand Campaign",
+            url: "https://www.facebook.com/watch/?v=3550229495205763",
+        },
+        {
+            id: 3,
+            title: "Father's Day Campaign",
+            category: "Creative Campaign",
+            url: "https://www.facebook.com/watch/?v=360262936219879",
+        },
+        {
+            id: 4,
+            title: "QST Designed by Baizid Steel",
+            category: "Product Promotion",
+            url: "https://www.facebook.com/watch/?v=792049204575993",
+        },
+        {
+            id: 5,
+            title: "OVC for Hospitals Bangladesh",
+            category: "Commercial Production",
+            url: "https://www.facebook.com/watch/?v=556187988282961",
+        },
+        ];
     return (
         <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
 
@@ -426,6 +488,8 @@ function Home() {
             
             {/* MY APPROACH SECTION */}
             <section
+            
+            ref={approachRef}
             id="approach"
             className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
             >
@@ -497,30 +561,51 @@ function Home() {
                                 description: "Measure outcomes and refine the next steps.",
                             },
                             ].map((stage, index) => (
-                            <article
-                                key={stage.number}
-                                className={`group border-[#D7DDE5] py-6 transition-colors duration-300 hover:bg-white sm:px-5 sm:py-7 ${
-                                index < 4 ? "border-b" : ""
-                                } ${index % 2 === 0 ? "sm:border-r" : ""} ${
-                                index >= 4 ? "sm:border-t" : ""
-                                }`}
-                            >
-                                <div className="mb-5 flex items-center justify-between">
-                                <span className="text-sm font-semibold tracking-wider text-[#D2223E]">
-                                    {stage.number}
-                                </span>
+                            
+                                <article
+                                    key={stage.number}
+                                    style={{
+                                        transitionDelay: approachVisible
+                                            ? `${index * 180}ms`
+                                            : "0ms",
+                                    }}
+                                    className={`group relative overflow-hidden rounded-xl border border-[#D7DDE5]
+                                        bg-gradient-to-br from-white via-[#F3F6FA] to-[#E5ECF5]
+                                        p-6 shadow-sm
+                                        transition-all duration-700 ease-out
+                                        hover:-translate-y-2
+                                        hover:border-[#D2223E]/30
+                                        hover:from-[#FFF1F3] hover:via-white hover:to-[#F5DFE5]
+                                        hover:shadow-lg
+                                        ${
+                                            approachVisible
+                                                ? "translate-y-0 opacity-100"
+                                                : "translate-y-12 opacity-0"
+                                        }`}
+                                >
+                                    {/* Gradient accent on the left */}
+                                    <div className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0
+                                        bg-gradient-to-b from-[#D2223E] to-[#223752]
+                                        transition-transform duration-500 group-hover:scale-y-100"
+                                    />
 
-                                <span className="h-px w-10 bg-[#D2223E]/50 transition-all duration-300 group-hover:w-16 group-hover:bg-[#D2223E]" />
-                                </div>
+                                    <div className="mb-5 flex items-center justify-between">
+                                        <span className="text-sm font-semibold tracking-wider text-[#D2223E]">
+                                            {stage.number}
+                                        </span>
 
-                                <h3 className="text-xl font-semibold tracking-tight text-[#223752] transition-colors duration-300 group-hover:text-[#D2223E] sm:text-2xl">
-                                {stage.title}
-                                </h3>
+                                        <span className="h-px w-10 bg-[#D2223E]/50 transition-all duration-300 group-hover:w-16 group-hover:bg-[#D2223E]" />
+                                    </div>
 
-                                <p className="mt-3 max-w-sm text-sm leading-6 text-[#526174] sm:text-base sm:leading-7">
-                                {stage.description}
-                                </p>
-                            </article>
+                                    <h3 className="text-xl font-semibold tracking-tight text-[#223752] transition-colors duration-300 group-hover:text-[#D2223E] sm:text-2xl">
+                                        {stage.title}
+                                    </h3>
+
+                                    <p className="mt-3 max-w-sm text-sm leading-6 text-[#526174] sm:text-base sm:leading-7">
+                                        {stage.description}
+                                    </p>
+                                </article>
+
                             ))}
                         </div>
                     </div>
@@ -528,7 +613,78 @@ function Home() {
             </section>
             {/* END MY APPROACH SECTION */}
 
+            
+            {/* VIDEO PRODUCTION SECTION */}
+            <section
+            id="video-productions"
+            className="overflow-hidden bg-gradient-to-br from-[#F9FAFB] via-[#E8EDF3] to-[#738CAB]/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+            >
+            <div className="mx-auto max-w-[1440px]">
 
+                {/* Section Heading */}
+                <div className="mb-12 text-center sm:mb-16">
+
+                <h2 className="text-3xl font-bold tracking-tight text-[#223752] sm:text-4xl md:text-5xl lg:text-6xl">
+                    Video Productions
+                    
+                </h2>
+
+                <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg">
+                    A collection of creative stories, brand campaigns, and
+                    visual experiences conceptualized by Imtiaj Jehad.
+                </p>
+
+                <div className="mx-auto mt-7 h-1 w-20 rounded-full bg-[#D2223E]" />
+                </div>
+
+                
+                {/* Video Marquee */}
+                <div className="overflow-hidden">
+                <div className="video-marquee flex w-max gap-6">
+
+                    {/* Duplicate the list for seamless looping */}
+                    {[...videoProjects, ...videoProjects].map((video, index) => (
+                    <article
+                        key={`${video.id}-${index}`}
+                        className="group w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl sm:w-[360px] lg:w-[400px]"
+                    >
+
+                        {/* Facebook Video */}
+                        <div className="relative aspect-video overflow-hidden bg-transparent">
+                        <iframe
+                            src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+                                video.url
+                            )}&show_text=false`}
+                            className="absolute inset-0 h-full w-full"
+                            style={{ border: "none", background: "transparent" }}
+                            scrolling="no"
+                            allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
+                            allowFullScreen
+                            title={video.title}
+                            />
+                        </div>
+
+                        {/* Bottom Accent */}
+                        <div className="h-1 w-full bg-gradient-to-r from-[#D2223E] to-[#738CAB]" />
+                    </article>
+                    ))}
+
+                </div>
+                </div>
+
+
+                {/* Bottom Text */}
+                <div className="mt-12 text-center">
+                <p className="text-sm font-medium tracking-wide text-[#223752] sm:text-base">
+                    Every brand has a story. Let's create something worth watching.
+                </p>
+                </div>
+
+            </div>
+            </section>
+            {/* END VIDEO PRODUCTION SECTION */}
+
+            {/* <ProjectWroks /> */}
         </main>
     );
 }

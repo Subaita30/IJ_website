@@ -32,3 +32,23 @@
 .animate-marquee-right {
   animation: marquee-right 35s linear infinite;
 }
+
+/* Video marquee animation */
+.video-marquee {
+  animation: videoScroll 35s linear infinite;
+}
+
+/* Pause when hovering */
+.video-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes videoScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
