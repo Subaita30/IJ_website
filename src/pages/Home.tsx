@@ -1,6 +1,6 @@
 import "../index.css";
 import ConsultService from "./consultService";
-// import ProjectWroks from "./projectwroks";
+import ProjectWorks from "./projectworks";
 import { useEffect, useState, useRef } from "react";
 
 import brand1 from "../assets/brand1.jpeg";
@@ -684,7 +684,7 @@ function Home() {
             </section>
             {/* END VIDEO PRODUCTION SECTION */}
 
-            {/* <ProjectWroks /> */}
+            <ProjectWorks />
         </main>
     );
 }
