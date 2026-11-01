@@ -156,14 +156,14 @@ function Home() {
 
 
             {/* Hero portrait */}
-            <section className="px-4 pb-12 pt-10 lg:px-12 lg:pt-2">
+            <section className="w-full px-0 pb-12 pt-10 lg:pt-2">
                 <div className="relative">
 
 
 
                     {/* Image with overlapping typography */}
 
-                    <div className="relative isolate h-[570px] overflow-hidden rounded-sm lg:h-[600px]">
+                    <div className="relative isolate h-[570px] w-full overflow-hidden lg:h-[600px]">
                         <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#D2223E]/20 blur-xl" />
                         <div className="pointer-events-none absolute -right-10 bottom-0 h-80 w-80 rounded-full bg-[#223752]/20 blur-xl" />
                         {/* Centered full portrait */}
@@ -175,7 +175,7 @@ function Home() {
 
                         {/* Upper-left headline */}
                         <div
-                        className={`absolute left-4 top-7 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-12 lg:top-12 ${
+                        className={`absolute left-4 top-7 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-18 lg:top-12 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100"
                             : "-translate-y-8 opacity-0"
@@ -195,7 +195,7 @@ function Home() {
 
                         {/* Lower-right headline */}
                         <div
-                        className={`absolute bottom-42 right-4 z-10 text-right transition-all duration-700 ease-out sm:bottom-50 sm:right-8 lg:bottom-58 lg:right-10 ${
+                        className={`absolute bottom-42 right-4 z-10 text-right transition-all duration-700 ease-out sm:bottom-50 sm:right-8 lg:bottom-58 lg:right-16 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100 delay-500"
                             : "translate-y-8 opacity-0"

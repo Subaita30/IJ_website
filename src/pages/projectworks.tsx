@@ -84,7 +84,7 @@ export default function ProjectWroks() {
 
      {/* BACKGROUND IMAGE */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat opacity-[0.20]"
+        className="pointer-events-none absolute inset-0 -z-10 object-cover bg-cover bg-center bg-no-repeat opacity-[0.20]"
         style={{
           backgroundImage: `url(${CSbg})`,
         }}
@@ -124,7 +124,7 @@ export default function ProjectWroks() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className={`absolute ${project.position} overflow-hidden rounded-lg border-[3px] border-white bg-white shadow-[0_15px_40px_rgba(34,55,82,0.15)] transition-all duration-700 hover:z-20 hover:scale-105 hover:rotate-0 sm:rounded-xl sm:border-[3px] ${
+              className={`absolute ${project.position} overflow-hidden rounded-lg border-[3px] bg-white shadow-[0_15px_40px_rgba(34,55,82,0.15)] transition-all duration-700 hover:z-20 hover:scale-105 hover:rotate-0 sm:rounded-lg sm:border-[2px] ${
                 isVisible
                   ? "scale-100 opacity-100"
                   : "scale-50 opacity-0"
@@ -147,7 +147,7 @@ export default function ProjectWroks() {
 
         {/* EXPLORE BUTTON */}
         <div
-          className={`relative z-20 flex justify-center transition-all duration-700 ${
+          className={`relative z-20 -mt-10 flex justify-center transition-all duration-700 ${
             isVisible
               ? "translate-y-0 opacity-100"
               : "translate-y-6 opacity-0"
