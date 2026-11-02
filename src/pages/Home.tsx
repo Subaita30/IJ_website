@@ -21,6 +21,7 @@ import brand15 from "../assets/brand14.jpeg";
 import ij_about from "../assets/ij_about.jpg";
 import ij5 from "../assets/ij5.png";
 import ij6 from "../assets/ij6.png";
+import ctaBG from "../assets/ctaBG.jpg";
 
 import { Link } from "react-router-dom";
 const images= [
@@ -688,7 +689,65 @@ function Home() {
             <ProjectWorks />
 
             <SuccessStories />
+
+
             
+            {/* CTA Section */}
+            <section className="relative flex min-h-[520px] w-full items-center overflow-hidden">
+
+            {/* Background Image */}
+            <img
+                src={ctaBG}
+                alt="Imtiaj Jehad"
+                className="absolute inset-0 h-full w-full object-cover object-center"
+            />
+
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 bg-[#10243B]/70" />
+
+            {/* CTA Content */}
+            <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 lg:px-16">
+
+                <div className="max-w-[650px] text-center lg:ml-[8%]">
+
+                {/* First Heading */}
+                <h2 className="inline-block border-b-2 border-[#D2223E] px-4 pb-3 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+                    Not Sure What To Start?
+                </h2>
+
+                {/* Second Heading */}
+                <h3 className="mt-3 inline-block bg-[#223752] px-3 py-2 text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+                    Have An Open Discussion!
+                </h3>
+
+                {/* Description */}
+                <p className="mt-6 text-base text-white sm:text-lg">
+                    Your Choice, Your Adventure.
+                </p>
+
+                {/* CTA Buttons */}
+                <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
+
+                    <Link
+                    to="/contact"
+                    className="flex min-h-[76px] items-center justify-center rounded-xl bg-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#B91C36] sm:min-w-[300px] sm:text-lg"
+                    >
+                    One-on-One Consultation
+                    </Link>
+
+                    <Link
+                    to="/services"
+                    className="flex min-h-[76px] items-center justify-center rounded-xl border-2 border-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#D2223E] sm:min-w-[300px] sm:text-lg"
+                    >
+                    View Services
+                    </Link>
+
+                </div>
+
+                </div>
+            </div>
+            </section>
+
         </main>
     );
 }
