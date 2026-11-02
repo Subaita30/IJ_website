@@ -134,7 +134,7 @@ export default function SuccessStories() {
                   src={story.image}
                   alt={story.name}
                   draggable={false}
-                  className="aspect-[2/3] w-full object-cover"
+                  className="aspect-[9/14] w-full object-cover"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

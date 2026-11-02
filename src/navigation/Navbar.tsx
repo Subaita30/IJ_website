@@ -14,7 +14,7 @@ const navItems = [
 
 function Navbar() {
   return (
-    <nav className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-5 bg-transparent px-6 pt-7 sm:px-10 lg:px-18">
+    <nav className="mx-auto flex w-full  xl:max-w-[1400px] flex-wrap items-center justify-between gap-5 bg-transparent px-6 pt-7 sm:px-10 lg:px-18">
       <Link to="/" className="shrink-0">
         <img
           src={logo}
@@ -29,7 +29,7 @@ function Navbar() {
             key={path}
             to={path}
             className={({ isActive }) =>
-              `text-[20px] font-medium transition hover:text-[#D2223E] ${
+              `xl:text-[20px] font-medium transition hover:text-[#D2223E] ${
                 isActive ? "text-[#D2223E]" : "text-[#223752]"
               }`
             }

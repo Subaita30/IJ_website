@@ -92,7 +92,7 @@ function ConsultService() {
       style={{ backgroundImage: `url(${servicesBg})` }}
     >
       {/* Soft overlay keeps text readable */}
-      <div className="absolute inset-0 -z-10 bg-[#E9EDF5]/65 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 -z-10 bg-[#E9EDF5]/45 backdrop-blur-[2px]" />
 
       <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.95fr_1.65fr] lg:items-center lg:gap-8">
         {/* Left introduction */}
@@ -125,7 +125,7 @@ function ConsultService() {
           {services.map((service) => (
             <article
               key={service.id}
-              className="group min-h-[300px] rounded-2xl border border-white/40 bg-white/20 p-6 shadow-sm backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-7"
+              className="group min-h-[300px] rounded-2xl border border-white/40 bg-white/30 p-6 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-7"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFC8CD] text-[#D2223E]">
                 <ServiceIcon type={service.icon} />

@@ -2,6 +2,7 @@ import "../index.css";
 import ConsultService from "./consultService";
 import ProjectWorks from "./projectworks";
 import SuccessStories from "./SuccessStories";
+import Footer from "./Footer";
 import { useEffect, useState, useRef } from "react";
 
 import brand1 from "../assets/brand1.jpeg";
@@ -43,6 +44,7 @@ const images= [
 function Home() {
 
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isFooterVisible, setIsFooterVisible] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -56,6 +58,25 @@ function Home() {
         window.removeEventListener("scroll", handleScroll);
         };
     }, []);
+
+    useEffect(() => {
+    const footer = document.getElementById("site-footer");
+
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            setIsFooterVisible(entry.isIntersecting);
+        },
+        {
+            threshold: 0.05,
+        }
+    );
+
+    observer.observe(footer);
+
+    return () => observer.disconnect();
+   }, []);
 
         const sectionRef = useRef<HTMLElement | null>(null);
         const [isVisible, setIsVisible] = useState(false);
@@ -214,6 +235,7 @@ function Home() {
 
 
                   {/* CTA Buttons: normal position first, fixed after scrolling */}
+                  {!isFooterVisible && (
                         <div
                         className={
                             isScrolled
@@ -235,6 +257,7 @@ function Home() {
                             Let's Talk <span aria-hidden="true"></span>
                         </Link>
                         </div>
+                    )}
                 </div>
             </section>
 
@@ -432,7 +455,7 @@ function Home() {
                 </span>
 
                 <div>
-                    <h2 className="font-serif text-3xl font-bold text-[#D2223E] sm:text-4xl">
+                    <h2 className="text-3xl font-bold text-[#D2223E] sm:text-4xl">
                     Ways I Can Help You
                     </h2>
 
@@ -513,18 +536,27 @@ function Home() {
 
                         {/* Portrait and six stages */}
                         <div className="grid items-stretch gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                            {/* Portrait */}
-                                <div className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
-                                    <div className="absolute -bottom-3 -left-3 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
+                        
+                                
+                            {/* Portrait with gradient glow */}
+                            <div className="relative isolate mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
 
-                                    <div className="relative min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">
-                                        <img
-                                            src={ij6}
-                                            alt="Imtiaj Jehad"
-                                            className="absolute inset-0 h-full w-full object-contain object-top"
-                                        />
-                                    </div>
+                                {/* Gradient Glow */}
+                                <div className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-gradient-to-br from-[#D2223E]/30 via-[#738CAB]/25 to-[#223752]/40 blur-2xl" />
+
+                                {/* Decorative Corner */}
+                                <div className="absolute -bottom-3 -left-3 z-20 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
+
+                                {/* Portrait Image */}
+                                <div className="relative z-10 min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">
+                                    <img
+                                        src={ij6}
+                                        alt="Imtiaj Jehad"
+                                        className="absolute inset-0 h-full w-full object-contain object-top"
+                                    />
                                 </div>
+
+                            </div>
 
                             {/* Process cards */}
                             <div className="grid content-start grid-cols-1 sm:grid-cols-2">
@@ -747,6 +779,8 @@ function Home() {
                 </div>
             </div>
             </section>
+
+            <Footer />
 
         </main>
     );
