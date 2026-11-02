@@ -1,6 +1,7 @@
 import "../index.css";
 import ConsultService from "./consultService";
 import ProjectWorks from "./projectworks";
+import SuccessStories from "./SuccessStories";
 import { useEffect, useState, useRef } from "react";
 
 import brand1 from "../assets/brand1.jpeg";
@@ -163,7 +164,7 @@ function Home() {
 
                     {/* Image with overlapping typography */}
 
-                    <div className="relative isolate h-[570px] w-full overflow-hidden lg:h-[600px]">
+                    <div className="relative isolate h-[570px] w-full overflow-hidden lg:h-[650px]">
                         <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#D2223E]/20 blur-xl" />
                         <div className="pointer-events-none absolute -right-10 bottom-0 h-80 w-80 rounded-full bg-[#223752]/20 blur-xl" />
                         {/* Centered full portrait */}
@@ -685,6 +686,9 @@ function Home() {
             {/* END VIDEO PRODUCTION SECTION */}
 
             <ProjectWorks />
+
+            <SuccessStories />
+            
         </main>
     );
 }
