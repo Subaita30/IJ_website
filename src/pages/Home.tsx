@@ -193,23 +193,23 @@ function Home() {
                         <img
                             src={ij5}
                             alt="Portrait of Imtiaj Jehad"
-                            className="absolute inset-0 z-0 h-full w-full object-contain object-center -translate-x-3 -translate-y-4 lg:-translate-x-8 lg:-translate-y-0"
+                            className="absolute inset-0 z-0 xl:h-full xl:w-full h-full w-full object-contain object-center -translate-x-1 -translate-y-0 xl:-translate-x-6 xl:-translate-y-0"
                         />
 
                         {/* Upper-left headline */}
                         <div
-                        className={`absolute left-4 top-7 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-18 lg:top-12 ${
+                        className={`absolute xl:left-20 xl:top-14 lg:left-18 lg:top-16 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100"
                             : "-translate-y-8 opacity-0"
                         }`}
                         >
-                        <h1 className="text-[clamp(2rem,6vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black">
+                        <h1 className="xl:text-[clamp(2rem,6vw,5.5rem)] text-[clamp(1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black">
                             Turning
                             <br />
                             <span className="text-[#D2223E]">Bold Ideas</span>
                         </h1>
-                        <p className="mt-5 max-w-md text-sm leading-6 text-[#223752] sm:mt-7 sm:text-base sm:leading-7 lg:text-lg">
+                        <p className="xl:mt-5 xl:max-w-md lg:mt-4 lg:max-w-2xs text-sm leading-6 text-[#223752] sm:mt-7 sm:text-base sm:leading-7 lg:text-lg">
                             I am Imtiaj Jehad - a marketing strategist and entrepreneur
                             helping brands grow through creative thinking, strategic
                             marketing, and technology.
@@ -218,15 +218,17 @@ function Home() {
 
                         {/* Lower-right headline */}
                         <div
-                        className={`absolute bottom-42 right-4 z-10 text-right transition-all duration-700 ease-out sm:bottom-50 sm:right-8 lg:bottom-58 lg:right-16 ${
+                        className={`absolute xl:bottom-55 xl:right-35 lg:bottom-75 lg:right-15 z-10 text-right transition-all duration-700 ease-out sm:bottom-50 sm:right-8 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100 delay-500"
                             : "translate-y-8 opacity-0"
                         }`}
                         >
-                        <h2 className="text-[clamp(2rem,5vw,5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black">
-                            Into Business
+                        <h2 className="xl:text-[clamp(2rem,6vw,5.5rem)] text-[clamp(1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black">
+                            Into
                             <br />
+                            Business 
+                             <br />
                             <span className="text-[#D2223E]">Growth</span>
                         </h2>
                         </div>
@@ -245,14 +247,14 @@ function Home() {
                         >
                         <Link
                             to="/services"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2D0E1] px-5 py-3 text-sm font-semibold text-black shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2D0E1] xl:px-5 lg:px-3 xl:py-3 xl:text-sm lg:text-xs font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
                         >
                             Explore Services <span aria-hidden="true"></span>
                         </Link>
 
                         <Link
                             to="/contact"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] px-5 py-3 text-sm font-semibold text-[#223752] shadow-md transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 xl:py-3 xl:text-sm lg:text-xs font-semibold text-[#223752] shadow-md transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white"
                         >
                             Let's Talk <span aria-hidden="true"></span>
                         </Link>
@@ -263,83 +265,83 @@ function Home() {
 
 
             {/* L-shaped cards section */}
-            <section className="px-4 py-6 lg:px-12 lg:py-6">
+            <section className="px-4 py-6 xl:px-12 xl:py-6">
 
-            {/* Top row: two cards + statement */}
-            <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {/* Top row: two cards + statement */}
+                <div className="xl:mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
-                {/* Card 1 */}
-                <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                    <h3 className="text-7xl font-bold tracking-tight text-white">
-                        10+
-                    </h3>
-                    <h1 className="text-xl font-semibold tracking-tight text-white">
-                        Years of experience running a marketing and tech company
+                    {/* Card 1 */}
+                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                        <h3 className="text-7xl font-bold tracking-tight text-white">
+                            10+
+                        </h3>
+                        <h1 className="text-xl font-semibold tracking-tight text-white">
+                            Years of experience running a marketing and tech company
 
-                    </h1>
-                </div>
+                        </h1>
+                    </div>
 
-                {/* Card 2 */}
-                <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            
-                    <h3 className="text-7xl font-bold tracking-tight text-white">
-                        400+
-                    </h3>
-                    <h1 className="text-xl font-semibold tracking-tight text-white">
-                        Clients served
-
-
-                    </h1>
-                </div>
-
-                {/* Statement in the upper-right space */}
-                <div className="flex flex-col justify-center py-6 lg:pl-6">
+                    {/* Card 2 */}
+                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
                 
-                    <h2 className="cardText text-4xl font-bold font-style:italic leading-tight tracking-tight sm:text-3xl">
-                        Turning innovative ideas into impactful results through creative marketing, technology, and strategic business solutions.
+                        <h3 className="text-7xl font-bold tracking-tight text-white">
+                            400+
+                        </h3>
+                        <h1 className="text-xl font-semibold tracking-tight text-white">
+                            Clients served
+
+
+                        </h1>
+                    </div>
+
+                    {/* Statement in the upper-right space */}
+                    <div className="flex flex-col justify-center py-6 lg:pl-6">
                     
-                    </h2>
-                
+                        <h2 className="cardText xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
+                            Turning innovative ideas into impactful results through creative marketing, technology, and strategic business solutions.
+                        
+                        </h2>
+                    
+                    </div>
                 </div>
-            </div>
 
-            {/* Bottom row: three horizontal cards */}
-            <div className="mt-5 grid gap-5 md:grid-cols-3">
+                {/* Bottom row: three horizontal cards */}
+                <div className="mt-5 grid gap-5 md:grid-cols-3">
 
-                {/* Card 3 */}
-                <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    {/* Card 3 */}
+                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                        <h3 className="text-7xl font-bold tracking-tight text-[#28251F]">
+                            7,000+
+                        </h3>
+                        <h1 className="text-xl font-semibold tracking-tight text-black">
+                            Creative copies written for social media
+
+
+                        </h1>
+                    </div>
+
+                    {/* Card 4 */}
+                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#E9E9E9] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
                     <h3 className="text-7xl font-bold tracking-tight text-[#28251F]">
-                        7,000+
+                        50+
                     </h3>
                     <h1 className="text-xl font-semibold tracking-tight text-black">
-                        Creative copies written for social media
-
+                        OVCs, documentaries, and music films directed
 
                     </h1>
+                    </div>
+
+                    {/* Card 5 */}
+                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    <h3 className="text-7xl font-bold tracking-tight text-white">
+                        $6M+
+                    </h3>
+                    <h1 className="text-xl font-semibold tracking-tight text-white">
+                        Paid ads managed
+
+                    </h1>
+                    </div>
                 </div>
-
-                {/* Card 4 */}
-                <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#E9E9E9] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                <h3 className="text-7xl font-bold tracking-tight text-[#28251F]">
-                    50+
-                </h3>
-                <h1 className="text-xl font-semibold tracking-tight text-black">
-                    OVCs, documentaries, and music films directed
-
-                </h1>
-                </div>
-
-                {/* Card 5 */}
-                <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                <h3 className="text-7xl font-bold tracking-tight text-white">
-                    $6M+
-                </h3>
-                <h1 className="text-xl font-semibold tracking-tight text-white">
-                     Paid ads managed
-
-                </h1>
-                </div>
-            </div>
             </section>
 
                         
@@ -408,7 +410,7 @@ function Home() {
                 {/* Right: Text */}
                 <div className="flex flex-col items-start">
 
-                <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#223752] sm:text-4xl lg:text-5xl">
+                <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#223752] sm:text-4xl xl:text-5xl">
                     More Than Marketing
                     <span className="mt-2 block text-[#D2223E]">
                     A Mindset for Growth.
@@ -446,7 +448,7 @@ function Home() {
             ref={sectionRef}
             className="bg-[#F9FAFB] px-5 py-16 sm:px-8 lg:px-12"
             >
-            <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="mx-auto grid xl:max-w-7xl items-center gap-10 xl:grid-cols-2 xl:gap-16">
 
                 {/* Left side */}
                 <div className="flex items-center gap-5">
@@ -455,11 +457,11 @@ function Home() {
                 </span>
 
                 <div>
-                    <h2 className="text-3xl font-bold text-[#D2223E] sm:text-4xl">
+                    <h2 className="text-3xl font-bold text-[#D2223E] xl:text-4xl">
                     Ways I Can Help You
                     </h2>
 
-                    <p className="mt-5 max-w-md text-justify leading-relaxed text-black">
+                    <p className="mt-5 xl:max-w-md text-justify leading-relaxed text-black">
                     Make your business growth 4x faster or build your brand's
                     sustainability with personalized consulting, creative
                     marketing, and tech services.
@@ -731,50 +733,50 @@ function Home() {
             <img
                 src={ctaBG}
                 alt="Imtiaj Jehad"
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                className="absolute inset-0 xl:h-full xl:w-full h-full w-full object-cover object-center"
             />
 
             {/* Dark Overlay */}
             <div className="absolute inset-0 bg-[#10243B]/70" />
 
             {/* CTA Content */}
-            <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-20 sm:px-10 lg:px-16">
+            <div className="relative z-10 mx-auto w-full max-w-[1440px] py-20 lg:px-8 xl:px-16">
 
-                <div className="max-w-[650px] text-center lg:ml-[8%]">
+                <div className="xl:max-w-[650px] lg:max-w-[450px] text-center lg:ml-[8%]">
 
-                {/* First Heading */}
-                <h2 className="inline-block border-b-2 border-[#D2223E] px-4 pb-3 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-                    Not Sure What To Start?
-                </h2>
+                    {/* First Heading */}
+                    <h2 className="inline-block border-b-2 border-[#D2223E] px-4 pb-3 text-3xl font-bold leading-tight text-white sm:text-4xl xl:text-5xl">
+                        Not Sure What To Start?
+                    </h2>
 
-                {/* Second Heading */}
-                <h3 className="mt-3 inline-block bg-[#223752] px-3 py-2 text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
-                    Have An Open Discussion!
-                </h3>
+                    {/* Second Heading */}
+                    <h3 className="mt-3 inline-block bg-[#223752] px-3 py-2 text-2xl font-bold leading-tight text-white sm:text-3xl xl:text-4xl">
+                        Have An Open Discussion!
+                    </h3>
 
-                {/* Description */}
-                <p className="mt-6 text-base text-white sm:text-lg">
-                    Your Choice, Your Adventure.
-                </p>
+                    {/* Description */}
+                    <p className="mt-6 text-base text-white sm:text-lg">
+                        Your Choice, Your Adventure.
+                    </p>
 
-                {/* CTA Buttons */}
-                <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
+                    {/* CTA Buttons */}
+                    <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
 
-                    <Link
-                    to="/contact"
-                    className="flex min-h-[76px] items-center justify-center rounded-xl bg-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#B91C36] sm:min-w-[300px] sm:text-lg"
-                    >
-                    One-on-One Consultation
-                    </Link>
+                        <Link
+                        to="/contact"
+                        className="flex min-h-[76px] items-center justify-center rounded-xl bg-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#B91C36] xl:min-w-[300px] xl:text-lg"
+                        >
+                        One-on-One Consultation
+                        </Link>
 
-                    <Link
-                    to="/services"
-                    className="flex min-h-[76px] items-center justify-center rounded-xl border-2 border-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#D2223E] sm:min-w-[300px] sm:text-lg"
-                    >
-                    View Services
-                    </Link>
+                        <Link
+                        to="/services"
+                        className="flex min-h-[76px] items-center justify-center rounded-xl border-2 border-[#D2223E] px-8 py-4 text-base font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#D2223E] xl:min-w-[300px] xl:text-lg"
+                        >
+                        View Services
+                        </Link>
 
-                </div>
+                    </div>
 
                 </div>
             </div>
