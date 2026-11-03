@@ -15,7 +15,7 @@ const projects = [
     image:project1,
     alt: "Roof Guard project",
     position:
-      "left-[3%] top-[35%] w-[35%] rotate-[-7deg]",
+       "left-[2%] top-[35%] w-[48%] rotate-[-12deg] sm:left-[3%] sm:top-[35%] sm:w-[35%]",
     delay: "0ms",
   },
   {
@@ -23,7 +23,7 @@ const projects = [
     image:project2,
     alt: "Billance project",
     position:
-      "left-[36%] top-[23%] w-[42%] rotate-[4deg]",
+      "right-[8%] top-[20%] w-[46%] rotate-[-7deg] sm:left-[36%] sm:top-[23%] sm:w-[42%] sm:rotate-[4deg]",
     delay: "250ms",
   },
   {
@@ -31,7 +31,7 @@ const projects = [
     image: project3,
     alt: "Brand growth campaign",
     position:
-      "right-[3%] top-[37%] w-[33%] rotate-[7deg]",
+      "right-[4%] top-[48%] w-[48%] rotate-[7deg] sm:right-[3%] sm:top-[37%] sm:w-[33%]",
     delay: "500ms",
   },
   {
@@ -39,7 +39,7 @@ const projects = [
     image: project4,
     alt: "Digital marketing project",
     position:
-      "left-[17%] top-[7%] w-[25%] rotate-[5deg]",
+      "left-[7%] top-[5%] w-[48%] rotate-[5deg] sm:left-[17%] sm:top-[7%] sm:w-[25%]",
     delay: "750ms",
   },
   {
@@ -47,7 +47,7 @@ const projects = [
     image: project5,
     alt: "Creative branding project",
     position:
-      "right-[14%] top-[9%] w-[23%] rotate-[-5deg]",
+        "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
     delay: "1000ms",
   },
   
@@ -119,12 +119,12 @@ export default function ProjectWroks() {
         </div>
 
         {/* SCATTERED IMAGE AREA */}
-        <div className="relative mx-auto mt-12 h-[650px] max-w-[1200px] sm:mt-16 sm:h-[750px] lg:h-[800px]">
+        <div className="relative mx-auto mt-8 h-[440px] max-w-[1200px] sm:mt-16 sm:h-[750px] lg:h-[800px]">
 
           {projects.map((project) => (
             <div
               key={project.id}
-              className={`absolute ${project.position} overflow-hidden rounded-lg border-[3px] bg-white shadow-[0_15px_40px_rgba(34,55,82,0.15)] transition-all duration-700 hover:z-20 hover:scale-105 hover:rotate-0 sm:rounded-lg sm:border-[2px] ${
+              className={`absolute ${project.position} overflow-hidden rounded-lg border-[2px] bg-white shadow-[0_10px_25px_rgba(34,55,82,0.15)] transition-all duration-700 hover:z-20 hover:scale-105 hover:rotate-0 sm:rounded-lg sm:border-[2px] ${
                 isVisible
                   ? "scale-100 opacity-100"
                   : "scale-50 opacity-0"
@@ -147,7 +147,7 @@ export default function ProjectWroks() {
 
         {/* EXPLORE BUTTON */}
         <div
-          className={`relative z-20 -mt-10 flex justify-center transition-all duration-700 ${
+          className={`relative z-20 mt-6 flex justify-center transition-all duration-700 sm:-mt-10 ${
             isVisible
               ? "translate-y-0 opacity-100"
               : "translate-y-6 opacity-0"

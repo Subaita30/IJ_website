@@ -186,7 +186,7 @@ function Home() {
 
                     {/* Image with overlapping typography */}
 
-                    <div className="relative isolate h-[570px] w-full overflow-hidden lg:h-[650px]">
+                    <div className="relative isolate h-[420px] w-full overflow-hidden sm:h-[500px] lg:h-[650px]">
                         <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#D2223E]/20 blur-xl" />
                         <div className="pointer-events-none absolute -right-10 bottom-0 h-80 w-80 rounded-full bg-[#223752]/20 blur-xl" />
                         {/* Centered full portrait */}
@@ -196,44 +196,61 @@ function Home() {
                             className="absolute inset-0 z-0 xl:h-full xl:w-full h-full w-full object-contain object-center -translate-x-1 -translate-y-0 xl:-translate-x-6 xl:-translate-y-0"
                         />
 
+                        
+                        
                         {/* Upper-left headline */}
                         <div
-                        className={`absolute xl:left-20 xl:top-14 lg:left-18 lg:top-16 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 ${
+                        className={`absolute left-3 top-18 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-18 lg:top-16 xl:left-25 xl:top-14 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100"
                             : "-translate-y-8 opacity-0"
                         }`}
                         >
-                        <h1 className="xl:text-[clamp(2rem,6vw,5.5rem)] text-[clamp(1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black">
+                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black xl:text-[clamp(2rem,6vw,5.5rem)]">
                             Turning
                             <br />
                             <span className="text-[#D2223E]">Bold Ideas</span>
+                            
                         </h1>
-                        <p className="xl:mt-5 xl:max-w-md lg:mt-4 lg:max-w-2xs text-sm leading-6 text-[#223752] sm:mt-7 sm:text-base sm:leading-7 lg:text-lg">
-                            I am Imtiaj Jehad - a marketing strategist and entrepreneur
-                            helping brands grow through creative thinking, strategic
-                            marketing, and technology.
-                        </p>
-                    </div>
+                        </div>
 
+
+                        
                         {/* Lower-right headline */}
                         <div
-                        className={`absolute xl:bottom-55 xl:right-35 lg:bottom-75 lg:right-15 z-10 text-right transition-all duration-700 ease-out sm:bottom-50 sm:right-8 ${
+                        className={`absolute bottom-65 right-8 z-10 text-right transition-all duration-700 ease-out sm:bottom-12 sm:right-8 lg:bottom-75 lg:right-15 xl:bottom-55 xl:right-35 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100 delay-500"
                             : "translate-y-8 opacity-0"
                         }`}
                         >
-                        <h2 className="xl:text-[clamp(2rem,6vw,5.5rem)] text-[clamp(1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black">
+                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black xl:text-[clamp(2rem,6vw,5.5rem)]">
                             Into
                             <br />
-                            Business 
-                             <br />
+                            Business
+                            <br />
                             <span className="text-[#D2223E]">Growth</span>
                         </h2>
                         </div>
 
+
                     </div>
+                        
+                        {/* Supporting text beneath portrait - mobile */}
+                        <p className="mx-auto mt-5 max-w-md px-5 text-center text-sm leading-6 text-[#223752] sm:mt-6 sm:text-base sm:leading-7 lg:hidden">
+                       
+                        I am Imtiaj Jehad - a marketing strategist and entrepreneur
+                        helping brands grow through creative thinking, strategic
+                        marketing, and technology.
+                        </p>
+
+                        {/* Supporting text - desktop */}
+                        <p className="hidden max-w-2xs text-sm leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-md">
+                         <br/>
+                        I am Imtiaj Jehad - a marketing strategist and entrepreneur
+                        helping brands grow through creative thinking, strategic
+                        marketing, and technology.
+                        </p>
 
 
                   {/* CTA Buttons: normal position first, fixed after scrolling */}
@@ -247,14 +264,14 @@ function Home() {
                         >
                         <Link
                             to="/services"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2D0E1] xl:px-5 lg:px-3 xl:py-3 xl:text-sm lg:text-xs font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2D0E1] xl:px-5 lg:px-3 px-4 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
                         >
                             Explore Services <span aria-hidden="true"></span>
                         </Link>
 
                         <Link
                             to="/contact"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 xl:py-3 xl:text-sm lg:text-xs font-semibold text-[#223752] shadow-md transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold text-[#223752] shadow-md transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white"
                         >
                             Let's Talk <span aria-hidden="true"></span>
                         </Link>
@@ -271,23 +288,23 @@ function Home() {
                 <div className="xl:mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
                     {/* Card 1 */}
-                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                        <h3 className="text-7xl font-bold tracking-tight text-white">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                        <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
                             10+
                         </h3>
-                        <h1 className="text-xl font-semibold tracking-tight text-white">
+                        <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                             Years of experience running a marketing and tech company
 
                         </h1>
                     </div>
 
                     {/* Card 2 */}
-                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
                 
-                        <h3 className="text-7xl font-bold tracking-tight text-white">
+                        <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
                             400+
                         </h3>
-                        <h1 className="text-xl font-semibold tracking-tight text-white">
+                        <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                             Clients served
 
 
@@ -297,7 +314,7 @@ function Home() {
                     {/* Statement in the upper-right space */}
                     <div className="flex flex-col justify-center py-6 lg:pl-6">
                     
-                        <h2 className="cardText xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
+                        <h2 className="cardText text-xl xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
                             Turning innovative ideas into impactful results through creative marketing, technology, and strategic business solutions.
                         
                         </h2>
@@ -309,11 +326,11 @@ function Home() {
                 <div className="mt-5 grid gap-5 md:grid-cols-3">
 
                     {/* Card 3 */}
-                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                        <h3 className="text-7xl font-bold tracking-tight text-[#28251F]">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                        <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
                             7,000+
                         </h3>
-                        <h1 className="text-xl font-semibold tracking-tight text-black">
+                        <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
                             Creative copies written for social media
 
 
@@ -321,22 +338,22 @@ function Home() {
                     </div>
 
                     {/* Card 4 */}
-                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#E9E9E9] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                    <h3 className="text-7xl font-bold tracking-tight text-[#28251F]">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#E9E9E9] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
                         50+
                     </h3>
-                    <h1 className="text-xl font-semibold tracking-tight text-black">
+                    <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
                         OVCs, documentaries, and music films directed
 
                     </h1>
                     </div>
 
                     {/* Card 5 */}
-                    <div className="flex min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                    <h3 className="text-7xl font-bold tracking-tight text-white">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
                         $6M+
                     </h3>
-                    <h1 className="text-xl font-semibold tracking-tight text-white">
+                    <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                         Paid ads managed
 
                     </h1>
@@ -348,7 +365,7 @@ function Home() {
             {/* Brands Marquee Section */}
             <section className="overflow-hidden py-10">
             {/* Section Heading */}
-            <h2 className="mb-8 text-center text-3xl italic text-[#D2223E] sm:text-2xl">
+            <h2 className="mb-8 text-center text-xl italic text-[#D2223E] sm:text-2xl">
                 Brands I've worked with
             </h2>
 

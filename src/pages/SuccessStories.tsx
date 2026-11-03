@@ -105,12 +105,12 @@ export default function SuccessStories() {
 
       {/* Portrait Carousel */}
       <div
-        className="mx-auto max-w-6xl select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        className="mx-auto max-w-6xl select-none touch-pan-y cursor-grab active:cursor-grabbing sm:touch-auto"
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
       >
-        <div className="grid grid-cols-3 items-center gap-3 sm:gap-6 lg:gap-10">
+        <div className="relative mx-auto h-[390px] w-full max-w-[420px] sm:grid sm:h-auto sm:max-w-none sm:grid-cols-3 sm:items-center sm:gap-6 lg:gap-10">
 
           {[-1, 0, 1].map((offset) => {
             const index =
@@ -120,21 +120,23 @@ export default function SuccessStories() {
             const isActive = offset === 0;
 
             return (
+              
               <div
-                key={story.id}
-                className={`relative overflow-hidden transition-all duration-500 ease-out
-                  ${
-                    isActive
-                      ? "z-10 scale-105 opacity-100 shadow-2xl"
-                      : "scale-90 opacity-65"
-                  }
-                  hover:scale-105 hover:opacity-100`}
-              >
+                  key={story.id}
+                  className={`relative mx-auto w-full max-w-[420px] overflow-hidden transition-all duration-500 ease-out sm:max-w-none
+                    ${
+                      isActive
+                        ? "z-10 scale-100 opacity-100 shadow-2xl sm:scale-105"
+                        : "hidden sm:block sm:scale-90 sm:opacity-65"
+                    }
+                    hover:opacity-100 sm:hover:scale-105`}
+                >
+
                 <img
                   src={story.image}
                   alt={story.name}
                   draggable={false}
-                  className="aspect-[9/14] w-full object-cover"
+                  className="aspect-[2/3] w-full object-cover sm:aspect-[9/14]"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -146,6 +148,22 @@ export default function SuccessStories() {
 
         </div>
       </div>
+      
+      
+    {/* Mobile swipe indicator */}
+    <div className="mt-5 flex justify-center gap-2 sm:hidden">
+      {stories.map((story, index) => (
+        <span
+          key={story.id}
+          className={`h-2 rounded-full transition-all duration-300 ${
+            index === activeIndex
+              ? "w-6 bg-[#D2223E]"
+              : "w-2 bg-[#223752]/30"
+          }`}
+        />
+      ))}
+    </div>
+
 
       
 
