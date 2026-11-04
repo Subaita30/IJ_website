@@ -184,14 +184,16 @@ export default function Footer() {
           </div>
         </div>
 
+        
         {/* Oversized Footer Name */}
-        <div className="relative mt-0 h-[clamp(100px,17vw,230px)] overflow-hidden flex justify-center">
+        <div className="relative mt-0 h-[clamp(75px,17vw,230px)] overflow-hidden flex justify-center">
 
-          <h2 className="absolute bottom-[-0.02em] left-1/2 -translate-x-1/2 pr-5 whitespace-nowrap text-[clamp(4rem,13vw,13rem)] font-black uppercase leading-[0.8] tracking-[-0.07em] text-[#cf364f]">
+          <h2 className="absolute bottom-[-0.02em] left-1/2 -translate-x-1/2 sm:pr-5 whitespace-nowrap text-[clamp(3rem,11vw,13rem)] sm:text-[clamp(4rem,13vw,13rem)] font-black uppercase leading-[0.8] tracking-[-0.07em] text-[#cf364f]">
             IMTIAJ JEHAD
           </h2>
 
         </div>
+
 
       </div>
     </footer>

@@ -174,6 +174,28 @@ function Home() {
             url: "https://www.facebook.com/watch/?v=556187988282961",
         },
         ];
+
+        const [isCtaVisible, setIsCtaVisible] = useState(false);
+        const ctaRef = useRef<HTMLElement | null>(null);
+        useEffect(() => {
+  const ctaSection = ctaRef.current;
+
+  if (!ctaSection) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      setIsCtaVisible(entry.isIntersecting);
+    },
+    {
+      threshold: 0.1,
+    }
+  );
+
+  observer.observe(ctaSection);
+
+  return () => observer.disconnect();
+}, []);
+
     return (
         <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
 
@@ -193,14 +215,26 @@ function Home() {
                         <img
                             src={ij5}
                             alt="Portrait of Imtiaj Jehad"
-                            className="absolute inset-0 z-0 xl:h-full xl:w-full h-full w-full object-contain object-center -translate-x-1 -translate-y-0 xl:-translate-x-6 xl:-translate-y-0"
+                            
+                            className="
+                            absolute inset-0 z-0
+                            h-full w-full
+                            object-contain object-center
+                            -translate-x-1 -translate-y-0
+
+                            max-sm:scale-[0.85]
+
+                            xl:h-full xl:w-full
+                            xl:-translate-x-6 xl:-translate-y-0
+                            "
+
                         />
 
                         
                         
                         {/* Upper-left headline */}
                         <div
-                        className={`absolute left-3 top-18 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-18 lg:top-16 xl:left-25 xl:top-14 ${
+                        className={`absolute left-3 top-12 z-10 transition-all duration-700 ease-out sm:left-8 sm:top-10 lg:left-18 lg:top-16 xl:left-25 xl:top-14 ${
                             heroLoaded
                             ? "translate-y-0 opacity-100"
                             : "-translate-y-8 opacity-0"
@@ -245,7 +279,7 @@ function Home() {
                         </p>
 
                         {/* Supporting text - desktop */}
-                        <p className="hidden max-w-2xs text-sm leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-md">
+                        <p className="hidden max-w-3xs text-sm leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-md">
                          <br/>
                         I am Imtiaj Jehad - a marketing strategist and entrepreneur
                         helping brands grow through creative thinking, strategic
@@ -255,16 +289,18 @@ function Home() {
 
                   {/* CTA Buttons: normal position first, fixed after scrolling */}
                   {!isFooterVisible && (
-                        <div
+                    <div
                         className={
-                            isScrolled
-                            ? "fixed bottom-6 right-4 z-50 flex flex-col gap-3 sm:right-6"
+                        isScrolled
+                            ? `fixed bottom-6 right-4 z-50 flex flex-col gap-3 sm:right-6 ${
+                                isCtaVisible ? "max-sm:hidden" : ""
+                            }`
                             : "relative z-20 mx-4 flex flex-col items-end gap-3 sm:mx-8 lg:mx-12"
                         }
-                        >
+                    >
                         <Link
                             to="/services"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#C2D0E1] xl:px-5 lg:px-3 px-4 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
+                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 lg:px-3 px-4 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
                         >
                             Explore Services <span aria-hidden="true"></span>
                         </Link>
@@ -292,6 +328,7 @@ function Home() {
                         <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
                             10+
                         </h3>
+                        <br/>
                         <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                             Years of experience running a marketing and tech company
 
@@ -304,6 +341,7 @@ function Home() {
                         <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
                             400+
                         </h3>
+                        <br/>
                         <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                             Clients served
 
@@ -330,6 +368,7 @@ function Home() {
                         <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
                             7,000+
                         </h3>
+                        <br/>
                         <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
                             Creative copies written for social media
 
@@ -342,6 +381,7 @@ function Home() {
                     <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
                         50+
                     </h3>
+                    <br/>
                     <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
                         OVCs, documentaries, and music films directed
 
@@ -350,9 +390,10 @@ function Home() {
 
                     {/* Card 5 */}
                     <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-                    <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
+                    <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
                         $6M+
                     </h3>
+                    <br/>
                     <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
                         Paid ads managed
 
@@ -416,7 +457,7 @@ function Home() {
                     <img
                     src={ij_about}
                     alt="Imtiaj Jehad"
-                    className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[560px]"
+                    className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[600px]"
                     />
                 </div>
 
@@ -434,7 +475,7 @@ function Home() {
                     </span>
                 </h2>
 
-                <p className="mt-6 max-w-xl text-base leading-8 text-[#526174] sm:text-lg">
+                <p className="mt-6 max-w-2xl text-base leading-8 text-[#526174] sm:text-lg">
                     I believe meaningful growth begins with the right mindset, combining creative 
                     thinking, strategic marketing, and technology to build stronger brands and 
                     achieve lasting results. Over the past 10 years, I have grown into a creative,
@@ -469,12 +510,12 @@ function Home() {
 
                 {/* Left side */}
                 <div className="flex items-center gap-5">
-                <span className="text-[150px] font-bold leading-none text-[#223752] sm:text-[180px]">
+                <span className="text-[120px] font-bold leading-none text-[#223752] sm:text-[180px]">
                     3
                 </span>
 
                 <div>
-                    <h2 className="text-3xl font-bold text-[#D2223E] xl:text-4xl">
+                    <h2 className="text-xl lg:text-3xl font-bold text-[#D2223E] xl:text-4xl">
                     Ways I Can Help You
                     </h2>
 
@@ -677,8 +718,8 @@ function Home() {
                 {/* Section Heading */}
                 <div className="mb-12 text-center sm:mb-16">
 
-                <h2 className="text-3xl font-bold tracking-tight text-[#223752] sm:text-4xl md:text-5xl lg:text-6xl">
-                    Video Productions
+                <h2 className="text-3xl font-bold tracking-tight text-[#D2223E] sm:text-4xl md:text-5xl lg:text-6xl">
+                    Video <span className="text-[#223752]">Productions</span>
                     
                 </h2>
 
@@ -744,13 +785,15 @@ function Home() {
 
             
             {/* CTA Section */}
-            <section className="relative flex min-h-[520px] w-full items-center overflow-hidden">
-
+            <section 
+            ref={ctaRef}
+            className="relative flex min-h-[520px] w-full items-center overflow-hidden">
+                        
             {/* Background Image */}
             <img
                 src={ctaBG}
                 alt="Imtiaj Jehad"
-                className="absolute inset-0 xl:h-full xl:w-full h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-[10%_center] sm:object-center"
             />
 
             {/* Dark Overlay */}
@@ -767,7 +810,7 @@ function Home() {
                     </h2>
 
                     {/* Second Heading */}
-                    <h3 className="mt-3 inline-block bg-[#223752] px-3 py-2 text-2xl font-bold leading-tight text-white sm:text-3xl xl:text-4xl">
+                    <h3 className="mt-3 inline-block bg-[#223752] px-3 py-2 text-xl font-bold leading-tight text-white sm:text-3xl xl:text-4xl">
                         Have An Open Discussion!
                     </h3>
 
@@ -777,7 +820,7 @@ function Home() {
                     </p>
 
                     {/* CTA Buttons */}
-                    <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
+                    <div className="mx-auto mt-8 flex w-[65%] max-w-[350px] flex-col justify-center gap-4 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row">
 
                         <Link
                         to="/contact"

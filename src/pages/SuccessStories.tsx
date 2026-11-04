@@ -96,8 +96,8 @@ export default function SuccessStories() {
       <div className="mx-auto mb-14 max-w-7xl text-center">
         
 
-        <h2 className="text-4xl font-black uppercase tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
-          Success <span className="text-[#D2223E]">Stories.</span>
+        <h2 className="text-4xl font-black uppercase tracking-tight text-[#D2223E] sm:text-5xl lg:text-6xl">
+          Success <span className="text-[#223752]">Stories</span>
         </h2>
 
         
@@ -110,7 +110,9 @@ export default function SuccessStories() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
       >
-        <div className="relative mx-auto h-[390px] w-full max-w-[420px] sm:grid sm:h-auto sm:max-w-none sm:grid-cols-3 sm:items-center sm:gap-6 lg:gap-10">
+        
+        <div className="relative mx-auto w-full max-w-[420px] sm:grid sm:h-auto sm:max-w-none sm:grid-cols-3 sm:items-center sm:gap-6 lg:gap-10">
+
 
           {[-1, 0, 1].map((offset) => {
             const index =
@@ -150,29 +152,34 @@ export default function SuccessStories() {
       </div>
       
       
-    {/* Mobile swipe indicator */}
-    <div className="mt-5 flex justify-center gap-2 sm:hidden">
-      {stories.map((story, index) => (
-        <span
-          key={story.id}
-          className={`h-2 rounded-full transition-all duration-300 ${
-            index === activeIndex
-              ? "w-6 bg-[#D2223E]"
-              : "w-2 bg-[#223752]/30"
-          }`}
-        />
-      ))}
-    </div>
+    
+          {/* Mobile swipe indicator */}
+          <div className="mt-5 flex flex-col items-center gap-3 lg:hidden">
+            
+            <div className="flex items-center justify-center gap-2">
+              {stories.map((story, index) => (
+                <span
+                  key={story.id}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    index === activeIndex
+                      ? "w-6 bg-[#D2223E]"
+                      : "w-2 bg-[#223752]/30"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
 
 
       
 
       {/* Video Stories */}
-        <div className="mx-auto mt-24 max-w-7xl">
+        <div className="mx-auto mt-30 lg:mt-24 max-w-7xl">
 
         <div className="mb-10 flex flex-col items-center justify-between gap-4 sm:flex-row">
             <div>
-            <h3 className="text-3xl font-black uppercase text-[#223752] sm:text-4xl">
+            <h3 className="text-2xl font-black uppercase text-[#223752] lg:text-4xl">
                 Stories in <span className="text-[#D2223E]">Motion.</span>
             </h3>
             </div>

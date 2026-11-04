@@ -22,7 +22,7 @@ function Navbar() {
         <img
           src={logo}
           alt="Imtiaj Jehad--logo"
-          className="h-14 w-28 object-contain -ml-2 sm:h-16 sm:w-32 sm:ml-0 lg:h-20 lg:w-40"
+          className="h-16 w-30 object-contain -ml-2 sm:h-16 sm:w-32 sm:ml-0 lg:h-20 lg:w-40"
         />
       </Link>
 
