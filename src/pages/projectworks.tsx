@@ -76,6 +76,20 @@ export default function ProjectWroks() {
     return () => observer.disconnect();
   }, []);
 
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  // AUTOMATIC PROJECT MOVEMENT
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!isPaused) {
+        setActiveIndex((current) => (current + 1) % projects.length);
+      }
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+
   return (
     <section
       ref={sectionRef}
@@ -118,32 +132,80 @@ export default function ProjectWroks() {
           </p>
         </div>
 
-        {/* SCATTERED IMAGE AREA */}
-        <div className="relative mx-auto mt-8 h-[440px] max-w-[1200px] sm:mt-16 sm:h-[750px] lg:h-[800px]">
+        
 
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className={`absolute ${project.position} overflow-hidden rounded-lg border-[2px] bg-white shadow-[0_10px_25px_rgba(34,55,82,0.15)] transition-all duration-700 hover:z-20 hover:scale-105 hover:rotate-0 sm:rounded-lg sm:border-[2px] ${
-                isVisible
-                  ? "scale-100 opacity-100"
-                  : "scale-50 opacity-0"
-              }`}
-              style={{
-                transitionDelay: isVisible
-                  ? project.delay
-                  : "0ms",
-              }}
-            >
-              <img
-                src={project.image}
-                alt={project.alt}
-                className="aspect-[4/3] h-auto w-full object-cover"
-              />
-            </div>
-          ))}
+        {/* PROJECT GALLERY */}
+        <div
+          className={`project-gallery relative mx-auto mt-8 sm:mt-16 ${
+            isVisible ? "gallery-visible" : ""
+          }`}
+          onPointerEnter={() => setIsPaused(true)}
+          onPointerLeave={() => setIsPaused(false)}
+        >
+
+          {/* CAROUSEL FRAME */}
+          <div className="project-carousel relative mx-auto">
+
+            {projects.map((project, index) => {
+
+              // Calculate position relative to the active project
+              let distance = index - activeIndex;
+
+              // Wrap projects around the carousel
+              if (distance > 2) {
+                distance -= projects.length;
+              }
+
+              if (distance < -2) {
+                distance += projects.length;
+              }
+
+              const isCenter = distance === 0;
+
+              return (
+                <Link
+                  to="/case-study"
+                  key={project.id}
+                  className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${
+                    isCenter ? "project-card-center" : ""
+                  } ${
+                    isVisible
+                      ? "opacity-100"
+                      : "opacity-0"
+                  }`}
+                  style={{
+                    transform: `
+                      translate(calc(-50% + ${distance * 210}px), -50%)
+                      scale(${isCenter ? 1 : Math.abs(distance) === 1 ? 0.76 : 0.58})
+                    `,
+                    zIndex: 10 - Math.abs(distance),
+                    opacity: Math.abs(distance) === 2 ? 0.75 : 1,
+                    pointerEvents: Math.abs(distance) === 2 ? "none" : "auto",
+                    transitionDelay: isVisible ? "0ms" : "0ms",
+                  }}
+                >
+
+                  {/* PROJECT IMAGE */}
+                  <img
+                    src={project.image}
+                    alt={project.alt}
+                  className="h-full w-full object-cover"
+                  />
+
+                  {/* IMAGE OVERLAY */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/90 via-[#223752]/10 to-transparent" />
+
+                 
+
+                </Link>
+              );
+            })}
+
+          </div>
 
         </div>
+
+
 
         {/* EXPLORE BUTTON */}
         <div
