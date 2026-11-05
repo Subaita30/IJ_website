@@ -1,7 +1,7 @@
 
 import seen1 from "../assets/seen1.png";
 import seen2 from "../assets/seen2.png";
-import seen3 from "../assets/seen3.png";
+import seen3 from "../assets/seen3.jpeg";
 import seen4 from "../assets/seen4.png";
 import seen5 from "../assets/seen5.png";
 import seen6 from "../assets/seen6.png";
@@ -24,7 +24,7 @@ function AsSeenOn() {
     <section className="overflow-hidden bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
 
       {/* SECTION CONTAINER */}
-      <div className="mx-auto w-full max-w-[1400px]">
+      <div className="mx-auto w-full max-w-[1300px]">
 
         {/* HEADING */}
         <div className="mb-10 flex flex-col items-center">

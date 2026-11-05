@@ -54,5 +54,96 @@
 }
 
 
+/* AS SEEN ON LOGO MARQUEE */
+
+.logo-marquee {
+  --logo-gap: 32px;
+
+  width: 100%;
+  overflow: hidden;
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee-right 32s linear infinite;
+}
+
+.logo-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--logo-gap);
+  padding-right: var(--logo-gap);
+}
+
+.logo-marquee-item {
+  display: flex;
+  flex: 0 0 calc((100vw - 40px - 160px) / 6);
+  height: 125px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.logo-marquee-item img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 300ms ease;
+}
+
+/* LOGO HOVER */
+.logo-marquee-item:hover img {
+  transform: scale(1.08);
+}
+
+/* MOVE FROM LEFT TO RIGHT */
+@keyframes logo-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* PAUSE ON HOVER */
+.logo-marquee:hover .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+/* TABLET */
+@media (max-width: 1023px) {
+  .logo-marquee {
+    --logo-gap: 24px;
+  }
+
+  .logo-marquee-item {
+    flex-basis: calc((100vw - 64px - 120px) / 4);
+    height: 95px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 639px) {
+  .logo-marquee {
+    --logo-gap: 16px;
+  }
+
+  .logo-marquee-item {
+    flex-basis: calc((100vw - 40px - 80px) / 3);
+    height: 70px;
+  }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+    transform: none;
+  }
+}
+
 
 

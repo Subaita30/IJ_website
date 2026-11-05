@@ -1,5 +1,6 @@
 
 import "../index.css";
+import AsSeenOn from "./AsSeenOn";
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
 
@@ -8,7 +9,8 @@ function About() {
    <main className="relative text-[#223752]">
 
       {/* ABOUT HERO SECTION */}
-      <section className="relative isolate overflow-hidden px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+      
+      <section className="relative px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12 lg:pt-20 lg:pb-10">
 
 
         {/* Main Container */}
@@ -87,6 +89,9 @@ function About() {
         </div>
 
       </section>
+
+      {/* AS SEEN ON SECTION */}
+      <AsSeenOn />
 
     </main>
   );
