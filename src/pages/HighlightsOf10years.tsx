@@ -1,6 +1,6 @@
 
 import { motion } from "motion/react";
-import highlightBG2 from "../assets/highlightBG2.avif";
+import HLBG from "../assets/HLBG.png";
 
 const achievements = [
   {
@@ -78,13 +78,13 @@ const HighlightsOf10years = () => {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         aria-hidden="true"
-        style={{ backgroundImage: `url(${highlightBG2})` }}
+        style={{ backgroundImage: `url(${HLBG})` }}
 
       />
 
       {/* BLACK OVERLAY */}
       <div
-        className="absolute inset-0 bg-black/20"
+        className="absolute inset-0 bg-black/40"
         aria-hidden="true"
       />
 
