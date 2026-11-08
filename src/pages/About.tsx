@@ -1,6 +1,7 @@
 
 import "../index.css";
 import AsSeenOn from "./AsSeenOn";
+import HighlightsOf10years from "./HighlightsOf10years";
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
 
@@ -92,6 +93,8 @@ function About() {
 
       {/* AS SEEN ON SECTION */}
       <AsSeenOn />
+
+      <HighlightsOf10years />
 
     </main>
   );
