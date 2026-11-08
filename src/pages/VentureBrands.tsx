@@ -1,5 +1,5 @@
 
-import { motion } from "motion/react";
+
 import teamctg from "../assets/teamctg.jpg";
 import IJ_brand from "../assets/IJ-brand.jpg";
 import WFA from "../assets/WFA.jpg";
@@ -32,29 +32,9 @@ const pausedBrands = [
   leadlife,
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.12,
-    },
-  },
-};
 
-const cardVariants = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut" as const,
-    },
-  },
-};
+
+
 
 const VentureBrands = () => {
   return (
@@ -76,32 +56,25 @@ const VentureBrands = () => {
           </div>
 
           {/* BRAND GRID */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5"
-          >
+          
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
+
             {ongoingBrands.map((brand, index) => (
-              <motion.div
+              
+            <div
                 key={brand}
-                variants={cardVariants}
-                whileHover={{
-                  y: -6,
-                  transition: { duration: 0.3 },
-                }}
-                className="group flex h-[150px] items-center justify-center overflow-hidden rounded-2xl border border-[#223752]/10 bg-white p-1 shadow-sm transition-all duration-300 hover:shadow-xl sm:h-[180px] sm:p-3 lg:h-[200px]"
-              >
+                className="flex h-[120px] items-center justify-center overflow-hidden rounded-xl border border-[#223752]/10 bg-white p-1 shadow-sm sm:h-[140px] sm:p-2 lg:h-[160px]"
+            >
+
                 <img
                   src={brand}
                   alt={`Ongoing venture ${index + 1}`}
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain"
                   loading="lazy"
                 />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
         </div>
 
@@ -119,32 +92,25 @@ const VentureBrands = () => {
           </div>
 
           {/* BRAND GRID */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5"
-          >
+          
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
+
             {pausedBrands.map((brand, index) => (
-              <motion.div
+              
+                <div
                 key={brand}
-                variants={cardVariants}
-                whileHover={{
-                  y: -6,
-                  transition: { duration: 0.3 },
-                }}
-                className="group flex h-[150px] items-center justify-center overflow-hidden rounded-2xl border border-[#223752]/10 bg-white p-1 shadow-sm transition-all duration-300 hover:shadow-xl sm:h-[180px] sm:p-3 lg:h-[200px]"
-              >
+                className="flex h-[120px] items-center justify-center overflow-hidden rounded-xl border border-[#223752]/10 bg-white p-1 shadow-sm sm:h-[140px] sm:p-2 lg:h-[160px]"
+                >
+
                 <img
                   src={brand}
                   alt={`Paused venture ${index + 1}`}
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain"
                   loading="lazy"
                 />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
         </div>
 
