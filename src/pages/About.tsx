@@ -2,6 +2,7 @@
 import "../index.css";
 import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
+import TenYearsJourney from "./TenYearsJourney";
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
 import ij_about from "../assets/ij_about.jpg";
@@ -98,74 +99,76 @@ function About() {
       <HighlightsOf10years />
 
       
-{/* MY JOURNEY SECTION */}
-<section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-  <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      {/* MY JOURNEY SECTION */}
+      <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
-    {/* LEFT SIDE - IMAGE */}
-    <div className="relative overflow-hidden rounded-2xl">
-      <img
-        src={ij_about}
-        alt="Imtiaj Jehad working at his office"
-        className="h-[420px] w-full object-cover object-center sm:h-[520px] lg:h-[620px]"
-      />
-    </div>
-
-    {/* RIGHT SIDE - CONTENT */}
-    <div className="flex flex-col">
-
-      
-
-{/* INTRODUCTION */}
-<h2 className="text-base font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
-
-  <span className="inline font-serif text-3xl font-bold italic leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
-    The journey of the last 10 years
-  </span>
-
-  {" "}
-  made me who I am today - a creative,
-  result-driven, marketing professional.
-
-</h2>
-
-
-
-      {/* FOUR POINTS */}
-      <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
-        {[
-          "Ideas are buzzing in my head all day long.",
-          "I dream, breathe, and live marketing.",
-          "I love connecting with people.",
-          "I love entertaining people with the brands I work with, delivering what they want to connect with.",
-        ].map((point, index) => (
-          <div
-            key={index}
-            className="group flex items-start gap-3"
-          >
-            {/* RED ARROW */}
-            <span className="mt-1 shrink-0 text-lg text-[#D2223E] transition-transform duration-300 group-hover:translate-x-1">
-              ↳
-            </span>
-
-            {/* POINT TEXT */}
-            <p className="text-base leading-7 text-[#364153] sm:text-lg sm:leading-8">
-              {point}
-            </p>
+          {/* LEFT SIDE - IMAGE */}
+          <div className="relative overflow-hidden rounded-2xl">
+            <img
+              src={ij_about}
+              alt="Imtiaj Jehad working at his office"
+              className="h-[420px] w-full object-cover object-center sm:h-[520px] lg:h-[620px]"
+            />
           </div>
-        ))}
-      </div>
 
-      {/* FINAL PARAGRAPH */}
-      <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base text-justify font-medium leading-8 text-[#223752] sm:mt-10 sm:text-xl sm:leading-9">
-        Marketing is not just what I do, it’s what I live and breathe.
-        I dream in campaigns, strategize in my sleep, and wake up
-        ready to turn ideas into impact.
-      </p>
+          {/* RIGHT SIDE - CONTENT */}
+          <div className="flex flex-col">
 
-    </div>
-  </div>
-</section>
+            
+
+      {/* brief of 10 years journey*/}
+      <h2 className="text-base font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
+
+        <span className="inline font-serif text-3xl font-bold italic leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
+          The journey of the last 10 years
+        </span>
+
+        {" "}
+        made me who I am today - a creative,
+        result-driven, marketing professional.
+
+      </h2>
+
+
+
+            {/* FOUR POINTS */}
+            <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
+              {[
+                "Ideas are buzzing in my head all day long.",
+                "I dream, breathe, and live marketing.",
+                "I love connecting with people.",
+                "I love entertaining people with the brands I work with, delivering what they want to connect with.",
+              ].map((point, index) => (
+                <div
+                  key={index}
+                  className="group flex items-start gap-3"
+                >
+                  {/* RED ARROW */}
+                  <span className="mt-1 shrink-0 text-lg text-[#D2223E] transition-transform duration-300 group-hover:translate-x-1">
+                    ↳
+                  </span>
+
+                  {/* POINT TEXT */}
+                  <p className="text-base leading-7 text-[#364153] sm:text-lg sm:leading-8">
+                    {point}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* FINAL PARAGRAPH */}
+            <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base text-justify font-medium leading-8 text-[#223752] sm:mt-10 sm:text-xl sm:leading-9">
+              Marketing is not just what I do, it’s what I live and breathe.
+              I dream in campaigns, strategize in my sleep, and wake up
+              ready to turn ideas into impact.
+            </p>
+
+          </div>
+        </div>
+      </section>
+
+      <TenYearsJourney />
 
     </main>
   );
