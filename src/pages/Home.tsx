@@ -178,23 +178,23 @@ function Home() {
         const [isCtaVisible, setIsCtaVisible] = useState(false);
         const ctaRef = useRef<HTMLElement | null>(null);
         useEffect(() => {
-  const ctaSection = ctaRef.current;
+        const ctaSection = ctaRef.current;
 
-  if (!ctaSection) return;
+        if (!ctaSection) return;
 
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      setIsCtaVisible(entry.isIntersecting);
-    },
-    {
-      threshold: 0.1,
-    }
-  );
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+            setIsCtaVisible(entry.isIntersecting);
+            },
+            {
+            threshold: 0.1,
+            }
+        );
 
-  observer.observe(ctaSection);
+     observer.observe(ctaSection);
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+    }, []);
 
     return (
         <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
@@ -279,7 +279,7 @@ function Home() {
                         </p>
 
                         {/* Supporting text - desktop */}
-                        <p className="hidden max-w-3xs text-sm leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-md">
+                        <p className="hidden max-w-3xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-sm">
                          <br/>
                         I am Imtiaj Jehad - a marketing strategist and entrepreneur
                         helping brands grow through creative thinking, strategic
@@ -352,7 +352,7 @@ function Home() {
                     {/* Statement in the upper-right space */}
                     <div className="flex flex-col justify-center py-6 lg:pl-6">
                     
-                        <h2 className="cardText text-xl xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
+                        <h2 className="cardText text-xl text-justify max-w-sm xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
                             Turning innovative ideas into impactful results through creative marketing, technology, and strategic business solutions.
                         
                         </h2>
@@ -475,7 +475,7 @@ function Home() {
                     </span>
                 </h2>
 
-                <p className="mt-6 max-w-2xl text-base leading-8 text-[#526174] sm:text-lg">
+                <p className="mt-6 max-w-2xl text-base text-justify leading-8 text-[#526174] sm:text-lg">
                     I believe meaningful growth begins with the right mindset, combining creative 
                     thinking, strategic marketing, and technology to build stronger brands and 
                     achieve lasting results. Over the past 10 years, I have grown into a creative,

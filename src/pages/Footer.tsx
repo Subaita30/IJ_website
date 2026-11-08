@@ -33,7 +33,7 @@ export default function Footer() {
               Creative Marketing Professional
             </p>
 
-            <div className="mt-10 space-y-7">
+            <div className="mt-5 space-y-7 sm:mt-10">
 
               {/* Lead Bangladesh */}
               <div>
@@ -92,7 +92,7 @@ export default function Footer() {
               Address
             </h3>
 
-            <div className="space-y-7">
+            <div className="mt-5 space-y-7 sm:mt-10">
 
               <div>
                 <p className="mb-2 text-sm font-semibold text-white">
@@ -139,7 +139,7 @@ export default function Footer() {
               Useful Links
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-3 gap-x-4 gap-y-4 sm:flex sm:flex-col sm:gap-y-4">
               {usefulLinks.map((link) => (
                 <li key={link.name}>
                   <Link
@@ -167,7 +167,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2">
 
-            <p className="max-w-md text-sm leading-6 text-gray-400">
+            <p className="max-w-md sm:max-w-sm text-sm text-justify leading-6 text-gray-400">
               From branding to digital marketing, our expert team is here to elevateyour brand
               and connect you with your audience.
             </p>
