@@ -4,7 +4,7 @@ import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
-import ij_about from "../assets/ij_about.png";
+import ij_about from "../assets/ij_about.jpg";
 
 function About() {
   return (
@@ -114,16 +114,22 @@ function About() {
     {/* RIGHT SIDE - CONTENT */}
     <div className="flex flex-col">
 
-      {/* INTRODUCTION */}
-      <h2 className="text-xl font-semibold leading-relaxed text-[#223752] sm:text-2xl lg:text-3xl">
+      
 
-        <span className="mb-3 block font-serif text-3xl font-bold italic leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
-          The journey of the last 10 years
-        </span>
+{/* INTRODUCTION */}
+<h2 className="text-base font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
 
-        made me who I am today - a creative,
-        result-driven, marketing professional.
-      </h2>
+  <span className="inline font-serif text-3xl font-bold italic leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
+    The journey of the last 10 years
+  </span>
+
+  {" "}
+  made me who I am today - a creative,
+  result-driven, marketing professional.
+
+</h2>
+
+
 
       {/* FOUR POINTS */}
       <div className="mt-8 space-y-4 sm:mt-10 sm:space-y-5">
@@ -151,7 +157,7 @@ function About() {
       </div>
 
       {/* FINAL PARAGRAPH */}
-      <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base font-medium leading-8 text-[#223752] sm:mt-10 sm:text-lg sm:leading-9">
+      <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base text-justify font-medium leading-8 text-[#223752] sm:mt-10 sm:text-xl sm:leading-9">
         Marketing is not just what I do, it’s what I live and breathe.
         I dream in campaigns, strategize in my sleep, and wake up
         ready to turn ideas into impact.
