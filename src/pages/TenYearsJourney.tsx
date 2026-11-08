@@ -47,14 +47,7 @@ const journeyItems = [
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.3,
-    },
-  },
-};
+
 
 const itemVariants = {
   hidden: (index: number) => ({
@@ -87,22 +80,24 @@ const TenYearsJourney = () => {
         </div>
 
         {/* JOURNEY ITEMS */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          className="space-y-8 sm:space-y-10 lg:space-y-12"
-        >
+        <div className="space-y-8 sm:space-y-10 lg:space-y-12">
           {journeyItems.map((item, index) => (
+            
             <motion.div
-              key={item.title}
-              custom={index}
-              variants={itemVariants}
-              className={`flex flex-col items-stretch gap-5 sm:gap-6 lg:flex-row lg:items-center lg:gap-8 ${
+            key={item.title}
+            custom={index}
+            variants={itemVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{
+                once: true,
+                amount: 0.25,
+            }}
+            className={`flex flex-col items-stretch gap-5 sm:gap-6 lg:flex-row lg:items-center lg:gap-8 ${
                 index % 2 !== 0 ? "lg:flex-row-reverse" : ""
-              }`}
+            }`}
             >
+
 
               {/* IMAGE */}
               <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#223752]/10 bg-white p-0 shadow-sm sm:p-0 lg:w-[17%]">
@@ -140,7 +135,7 @@ const TenYearsJourney = () => {
               </div>
             </motion.div>
           ))}
-        </motion.div>
+       </div>
 
       </div>
     </section>
