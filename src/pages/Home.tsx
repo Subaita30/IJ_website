@@ -325,7 +325,7 @@ function Home() {
 
                         
             {/* Brands Marquee Section */}
-            <section className="mx-auto w-full max-w-[1340px] overflow-hidden py-10">
+            <section className="mx-auto w-full max-w-325 overflow-hidden py-10">
             {/* Section Heading */}
             <h2 className="mb-8 text-center text-xl italic text-[#D2223E] sm:text-2xl">
                 Brands I've worked with
