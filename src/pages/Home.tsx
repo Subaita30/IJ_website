@@ -23,7 +23,7 @@ import brand15 from "../assets/brand14.jpeg";
 import ij_about from "../assets/ij_about.jpg";
 import ij5 from "../assets/ij5.png";
 import ij6 from "../assets/ij6.png";
-import ctaBG from "../assets/newbg.jpg";
+import ctaBG from "../assets/ctaBG.jpg";
 
 import { Link } from "react-router-dom";
 const images= [
