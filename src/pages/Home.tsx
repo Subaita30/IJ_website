@@ -1,8 +1,9 @@
 import "../index.css";
+import FloatingButtons from "../components/FloatingButtons";
 import ConsultService from "./consultService";
 import ProjectWorks from "./projectworks";
 import SuccessStories from "./SuccessStories";
-import Footer from "./Footer";
+import Footer from "../components/Footer";
 import { useEffect, useState, useRef } from "react";
 
 import brand1 from "../assets/brand1.jpeg";
@@ -42,41 +43,6 @@ const images= [
                     { name: "Brand 14", src: brand15 },
                 ]
 function Home() {
-
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isFooterVisible, setIsFooterVisible] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-        setIsScrolled(window.scrollY > 100);
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        handleScroll();
-
-        return () => {
-        window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
-    useEffect(() => {
-    const footer = document.getElementById("site-footer");
-
-    if (!footer) return;
-
-    const observer = new IntersectionObserver(
-        ([entry]) => {
-            setIsFooterVisible(entry.isIntersecting);
-        },
-        {
-            threshold: 0.05,
-        }
-    );
-
-    observer.observe(footer);
-
-    return () => observer.disconnect();
-   }, []);
 
         const sectionRef = useRef<HTMLElement | null>(null);
         const [isVisible, setIsVisible] = useState(false);
@@ -140,8 +106,6 @@ function Home() {
             }, []);
 
            
-        
-
         const videoProjects = [
         {
             id: 1,
@@ -175,26 +139,8 @@ function Home() {
         },
         ];
 
-        const [isCtaVisible, setIsCtaVisible] = useState(false);
         const ctaRef = useRef<HTMLElement | null>(null);
-        useEffect(() => {
-        const ctaSection = ctaRef.current;
-
-        if (!ctaSection) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-            setIsCtaVisible(entry.isIntersecting);
-            },
-            {
-            threshold: 0.1,
-            }
-        );
-
-     observer.observe(ctaSection);
-
-    return () => observer.disconnect();
-    }, []);
+       
 
     return (
         <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
@@ -288,31 +234,7 @@ function Home() {
 
 
                   {/* CTA Buttons: normal position first, fixed after scrolling */}
-                  {!isFooterVisible && (
-                    <div
-                        className={
-                        isScrolled
-                            ? `fixed bottom-6 right-4 z-50 flex flex-col gap-3 sm:right-6 ${
-                                isCtaVisible ? "max-sm:hidden" : ""
-                            }`
-                            : "relative z-20 mx-4 flex flex-col items-end gap-3 sm:mx-8 lg:mx-12"
-                        }
-                    >
-                        <Link
-                            to="/services"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 lg:px-3 px-4 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold xl:text-black lg:text-semibold shadow-md transition duration-300 hover:bg-[#223752] hover:text-white"
-                        >
-                            Explore Services <span aria-hidden="true"></span>
-                        </Link>
-
-                        <Link
-                            to="/contact"
-                            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#223752] bg-[#F9FAFB] xl:px-5 xl:py-3 xl:text-sm lg:text-xs text-xs/4 font-semibold text-[#223752] shadow-md transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white"
-                        >
-                            Let's Talk <span aria-hidden="true"></span>
-                        </Link>
-                        </div>
-                    )}
+                  <FloatingButtons ctaRef={ctaRef} />
                 </div>
             </section>
 

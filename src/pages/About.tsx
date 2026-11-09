@@ -1,5 +1,7 @@
 
 import "../index.css";
+import { useRef } from "react";
+import FloatingButtons from "../components/FloatingButtons";
 import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import TenYearsJourney from "./TenYearsJourney";
@@ -9,6 +11,7 @@ import ij7 from "../assets/ij7.png";
 import ij_about from "../assets/ij_about.jpg";
 
 function About() {
+  const aboutCtaRef = useRef<HTMLElement | null>(null);
   return (
    <main className="relative text-[#223752]">
 
@@ -92,10 +95,13 @@ function About() {
 
         </div>
 
+        
       </section>
 
       {/* AS SEEN ON SECTION */}
       <AsSeenOn />
+
+      <FloatingButtons ctaRef={aboutCtaRef} />
 
       <HighlightsOf10years />
 
