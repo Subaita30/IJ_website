@@ -86,7 +86,7 @@ function Home() {
                     }
                 },
                 {
-                    threshold: 0.5,
+                    threshold: 0.2,
                 }
             );
 
@@ -224,7 +224,7 @@ function Home() {
                         </p>
 
                         {/* Supporting text - desktop */}
-                        <p className="hidden max-w-3xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-sm">
+                        <p className="hidden max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-sm">
                          <br/>
                         I am Imtiaj Jehad - a marketing strategist and entrepreneur
                         helping brands grow through creative thinking, strategic
@@ -271,7 +271,7 @@ function Home() {
                     </div>
 
                     {/* Statement in the upper-right space */}
-                    <div className="flex flex-col justify-center py-6 lg:pl-6">
+                    <div className="flex flex-col justify-center px-4 py-6 lg:pl-6">
                     
                         <h2 className="cardText text-xl text-justify max-w-sm xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
                             Turning innovative ideas into impactful results through creative marketing, technology, and strategic business solutions.
@@ -369,7 +369,7 @@ function Home() {
 
                         
             {/* About Introduction Section */}
-            <section className="px-4 py-14 lg:px-12">
+            <section className="px-6 py-14 lg:px-12">
             <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
 
                 {/* Left: Image */}
