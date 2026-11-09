@@ -17,7 +17,7 @@ function About() {
 
       {/* ABOUT HERO SECTION */}
       
-      <section className="relative px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12 lg:pt-20 lg:pb-10">
+      <section className="relative z-10 px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12 lg:pt-20 lg:pb-10">
 
 
         {/* Main Container */}
@@ -127,8 +127,8 @@ function About() {
       {/* brief of 10 years journey*/}
       <h2 className="text-base font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
 
-        <span className="inline font-serif text-3xl font-bold italic leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
-          The journey of the last 10 years
+        <span className="cardText inline font-style:italic text-3xl font-bold leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
+          The Journey of the last 10 years
         </span>
 
         {" "}

@@ -143,7 +143,7 @@ function Home() {
        
 
     return (
-        <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
+        <main className="min-h-screen overflow-hidden bg-transparent text-[#223752]">
 
 
             {/* Hero portrait */}
@@ -154,16 +154,15 @@ function Home() {
 
                     {/* Image with overlapping typography */}
 
-                    <div className="relative isolate h-[420px] w-full overflow-hidden sm:h-[500px] lg:h-[650px]">
-                        <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#D2223E]/20 blur-xl" />
-                        <div className="pointer-events-none absolute -right-10 bottom-0 h-80 w-80 rounded-full bg-[#223752]/20 blur-xl" />
+                    <div className="relative h-[420px] w-full overflow-hidden bg-transparent sm:h-[500px] lg:h-[650px]">
+                       
                         {/* Centered full portrait */}
                         <img
                             src={ij5}
                             alt="Portrait of Imtiaj Jehad"
                             
                             className="
-                            absolute inset-0 z-0
+                            absolute inset-0 z-[1]
                             h-full w-full
                             object-contain object-center
                             -translate-x-1 -translate-y-0
@@ -186,7 +185,7 @@ function Home() {
                             : "-translate-y-8 opacity-0"
                         }`}
                         >
-                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black xl:text-[clamp(2rem,6vw,5.5rem)]">
+                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black xl:text-[clamp(2rem,5.5vw,5.5rem)]">
                             Turning
                             <br />
                             <span className="text-[#D2223E]">Bold Ideas</span>
@@ -204,7 +203,7 @@ function Home() {
                             : "translate-y-8 opacity-0"
                         }`}
                         >
-                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black xl:text-[clamp(2rem,6vw,5.5rem)]">
+                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black xl:text-[clamp(2rem,5.5vw,5.5rem)]">
                             Into
                             <br />
                             Business
@@ -326,7 +325,7 @@ function Home() {
 
                         
             {/* Brands Marquee Section */}
-            <section className="overflow-hidden py-10">
+            <section className="mx-auto w-full max-w-[1340px] overflow-hidden py-10">
             {/* Section Heading */}
             <h2 className="mb-8 text-center text-xl italic text-[#D2223E] sm:text-2xl">
                 Brands I've worked with
@@ -375,16 +374,16 @@ function Home() {
 
                 {/* Left: Image */}
                 <div className="group relative">
-                <div className="overflow-hidden rounded-xl">
-                    <img
-                    src={ij_about}
-                    alt="Imtiaj Jehad"
-                    className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[600px]"
-                    />
-                </div>
+                    <div className="overflow-hidden rounded-xl">
+                        <img
+                        src={ij_about}
+                        alt="Imtiaj Jehad"
+                        className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[600px]"
+                        />
+                    </div>
 
-                {/* Decorative accent */}
-                <div className="absolute -bottom-3 -left-3 -z-10 h-24 w-24 rounded-2xl bg-[#D2223E]/15 sm:-bottom-4 sm:-left-4 sm:h-32 sm:w-32" />
+               
+                
                 </div>
 
                 {/* Right: Text */}

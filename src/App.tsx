@@ -9,6 +9,7 @@ function App() {
   const location = useLocation();
 
   const isAboutPage = location.pathname === "/about";
+  const isHomePage = location.pathname === "/";
 
   return (
     <div
@@ -23,20 +24,64 @@ function App() {
           className="pointer-events-none absolute inset-0 z-0"
           style={{
             
+          
           background: `
-            linear-gradient(
-              to bottom,
+            radial-gradient(
+              ellipse 85% 65% at 50% 0%,
               rgba(34, 55, 82, 0.48) 0%,
-              rgba(34, 55, 82, 0.18) 25%,
-              rgba(249, 250, 251, 0) 50%,
-              rgba(210, 34, 62, 0.32) 75%,
-              rgba(210, 34, 62, 0.48) 100%
+              rgba(34, 55, 82, 0.22) 35%,
+              rgba(34, 55, 82, 0.06) 65%,
+              transparent 100%
+            ),
+            radial-gradient(
+              ellipse 85% 65% at 50% 80%,
+              rgba(210, 34, 62, 0.50) 0%,
+              rgba(210, 34, 62, 0.20) 35%,
+              rgba(210, 34, 62, 0.06) 65%,
+              transparent 100%
             )
           `,
+
 
           }}
         />
       )}
+
+    {/* HOME PAGE GRADIENT */}
+    {isHomePage && (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        {/* Red Gradient */}
+        <div
+          className="
+            absolute
+            -left-20
+            top-[250px]
+            h-[500px]
+            w-[500px]
+            rounded-full
+            bg-[#D2223E]/30
+            blur-[120px]
+          "
+        />
+
+        {/* Navy Gradient */}
+        <div
+          className="
+            absolute
+            -right-20
+            top-0
+            h-[600px]
+            w-[600px]
+            rounded-full
+            bg-[#223752]/30
+            blur-[120px]
+          "
+        />
+      </div>
+    )}
 
       {/* NAVBAR */}
       <div className="relative z-20">

@@ -84,7 +84,7 @@ export default function ProjectWroks() {
       if (!isPaused) {
         setActiveIndex((current) => (current + 1) % projects.length);
       }
-    }, 2000);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, [isPaused]);
