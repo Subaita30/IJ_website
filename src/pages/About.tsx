@@ -5,7 +5,7 @@ import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import TenYearsJourney from "./TenYearsJourney";
 import VentureBrands from "./VentureBrands";
-import GrowthHackingMethod from "./GrowthHackingMethod";
+// import GrowthHackingMethod from "./GrowthHackingMethod";
 
 
 import { Link } from "react-router-dom";
@@ -180,7 +180,7 @@ function About() {
       <TenYearsJourney />
 
       <VentureBrands />
-      <GrowthHackingMethod />
+      {/* <GrowthHackingMethod /> */}
 
     </main>
   );
