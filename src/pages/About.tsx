@@ -1,4 +1,3 @@
-
 import "../index.css";
 import { useRef } from "react";
 import FloatingButtons from "../components/FloatingButtons";
@@ -6,6 +5,9 @@ import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import TenYearsJourney from "./TenYearsJourney";
 import VentureBrands from "./VentureBrands";
+import GrowthHackingMethod from "./GrowthHackingMethod";
+
+
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
 import ij_about from "../assets/ij_about.jpg";
@@ -178,6 +180,7 @@ function About() {
       <TenYearsJourney />
 
       <VentureBrands />
+      <GrowthHackingMethod />
 
     </main>
   );
