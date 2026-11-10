@@ -79,22 +79,27 @@ function About() {
 
 
 
-          {/* RIGHT SIDE: IMAGE */}
-          <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:ml-auto lg:-translate-y-10">
+        {/* RIGHT SIDE: IMAGE */}
+<div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:ml-auto lg:-translate-y-10">
 
-            {/* Image */}
-            <div className="relative overflow-hidden rounded-2xl">
+  {/* Image */}
+  <div className="relative h-[380px] w-full overflow-hidden sm:h-[480px] lg:h-[600px]">
 
-              <img
-                src={ij7}
-                alt="Imtiaj Jehad"
-                className="h-[380px] w-full object-cover object-center sm:h-[480px] lg:h-[600px]"
-              />
+    <img
+      src={ij7}
+      alt="Imtiaj Jehad"
+      className="
+        absolute inset-0
+        h-full w-full
+        object-cover object-center
+        [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
+        [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
+      "
+    />
 
-            </div>
+  </div>
 
-          </div>
-
+</div>
         </div>
 
         
