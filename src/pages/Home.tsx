@@ -185,7 +185,7 @@ function Home() {
                             : "-translate-y-8 opacity-0"
                         }`}
                         >
-                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.82] tracking-[-0.065em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.82] tracking-[-0.065em] max-sm:tracking-[0.01em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
                             Turning
                             <br />
                             <span className="text-[#D2223E]">Bold Ideas</span>
@@ -203,7 +203,7 @@ function Home() {
                             : "translate-y-8 opacity-0"
                         }`}
                         >
-                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.86] tracking-[-0.06em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.86] tracking-[-0.06em] max-sm:tracking-[0.02em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
                             Into
                             <br />
                             Business
