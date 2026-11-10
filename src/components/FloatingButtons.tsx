@@ -13,16 +13,16 @@ function FloatingButtons({ ctaRef, cardsRef }: FloatingButtonsProps) {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [isCtaVisible, setIsCtaVisible] = useState(false);
 
-  // Detect when the L-shaped cards section is reached
+  // Show floating buttons after Brands section
 useEffect(() => {
-  const cardsSection = cardsRef?.current;
+  const brandsSection = cardsRef?.current;
 
-  if (!cardsSection) return;
+  if (!brandsSection) return;
 
   const handleScroll = () => {
-    const sectionTop = cardsSection.getBoundingClientRect().top;
+    const sectionTop = brandsSection.getBoundingClientRect().top;
 
-    // Show floating buttons when cards section enters viewport
+    // Show buttons only after the Brands section has passed
     setIsScrolled(sectionTop <= window.innerHeight);
   };
 
@@ -83,7 +83,7 @@ useEffect(() => {
           ? `fixed bottom-6 right-4 z-50 flex flex-col gap-3 sm:right-6 ${
               isCtaVisible ? "max-sm:hidden" : ""
             }`
-          : "relative z-20 mx-4 flex flex-col items-end gap-3 sm:mx-8 lg:mx-12"
+          : "hidden"
       }
     >
       <Link

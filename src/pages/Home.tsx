@@ -140,7 +140,7 @@ function Home() {
         ];
 
         const ctaRef = useRef<HTMLElement | null>(null);
-        const cardsRef = useRef<HTMLElement | null>(null);
+        const introRef = useRef<HTMLElement | null>(null);
        
 
     return (
@@ -239,12 +239,9 @@ function Home() {
 
 
             {/* L-shaped cards section */}
-            <section ref={cardsRef} className="px-4 py-6 xl:px-12 xl:py-6">
+            <section className="px-4 py-6 xl:px-12 xl:py-6">
                 
-                {/* CTA Buttons: normal position first, fixed after scrolling */}
-                  <FloatingButtons
-                   ctaRef={ctaRef} 
-                   cardsRef={cardsRef}/>
+                
                 {/* Top row: two cards + statement */}
                 <div className="xl:mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 
@@ -330,6 +327,7 @@ function Home() {
                         
             {/* Brands Marquee Section */}
             <section className="mx-auto w-full max-w-325 overflow-hidden py-10">
+                
             {/* Section Heading */}
             <h2 className="mb-8 text-center text-xl italic text-[#D2223E] sm:text-2xl">
                 Brands I've worked with
@@ -373,7 +371,12 @@ function Home() {
 
                         
             {/* About Introduction Section */}
-            <section className="px-6 py-14 lg:px-12">
+            <section ref={introRef} className="px-6 py-14 lg:px-12">
+                {/* CTA Buttons: normal position first, fixed after scrolling */}
+                  <FloatingButtons
+                   ctaRef={ctaRef} 
+                   cardsRef={introRef}/>
+
             <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
 
                 {/* Left: Image */}
