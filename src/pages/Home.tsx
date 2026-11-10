@@ -140,6 +140,7 @@ function Home() {
         ];
 
         const ctaRef = useRef<HTMLElement | null>(null);
+        const cardsRef = useRef<HTMLElement | null>(null);
        
 
     return (
@@ -232,15 +233,18 @@ function Home() {
                         </p>
 
 
-                  {/* CTA Buttons: normal position first, fixed after scrolling */}
-                  <FloatingButtons ctaRef={ctaRef} />
+                  
                 </div>
             </section>
 
 
             {/* L-shaped cards section */}
-            <section className="px-4 py-6 xl:px-12 xl:py-6">
-
+            <section ref={cardsRef} className="px-4 py-6 xl:px-12 xl:py-6">
+                
+                {/* CTA Buttons: normal position first, fixed after scrolling */}
+                  <FloatingButtons
+                   ctaRef={ctaRef} 
+                   cardsRef={cardsRef}/>
                 {/* Top row: two cards + statement */}
                 <div className="xl:mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 

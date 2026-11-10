@@ -5,26 +5,34 @@ import { Link } from "react-router-dom";
 
 type FloatingButtonsProps = {
   ctaRef?: RefObject<HTMLElement | null>;
+  cardsRef?: RefObject<HTMLElement | null>;
 };
 
-function FloatingButtons({ ctaRef }: FloatingButtonsProps) {
+function FloatingButtons({ ctaRef, cardsRef }: FloatingButtonsProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [isCtaVisible, setIsCtaVisible] = useState(false);
 
-  // Detect scrolling
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
-    };
+  // Detect when the L-shaped cards section is reached
+useEffect(() => {
+  const cardsSection = cardsRef?.current;
 
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
+  if (!cardsSection) return;
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const handleScroll = () => {
+    const sectionTop = cardsSection.getBoundingClientRect().top;
+
+    // Show floating buttons when cards section enters viewport
+    setIsScrolled(sectionTop <= window.innerHeight);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+  handleScroll();
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, [cardsRef]);
 
   // Detect footer visibility
   useEffect(() => {
