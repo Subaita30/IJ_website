@@ -121,6 +121,9 @@ export default function ProjectWroks() {
 
           <h2 className="text-4xl font-bold leading-tight text-[#223752] sm:text-5xl lg:text-6xl">
             Real Projects {""}
+
+             <br className="sm:hidden" />
+               {" "}
              
             <span className="text-[#D2223E]">
               Real Impact
@@ -220,9 +223,9 @@ export default function ProjectWroks() {
         >
           <Link
             to="/case-study"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#223752] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#D2223E] sm:px-9"
+            className="group inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#223752] sm:px-9"
           >
-            Explore Case Studies
+            Explore Case Studies 
 
             <span className="transition-transform duration-300 group-hover:translate-x-1">
               

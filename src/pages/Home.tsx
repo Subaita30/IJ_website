@@ -169,7 +169,7 @@ function Home() {
                                 max-sm:scale-[0.97] max-sm:-translate-y-4
 
                                 xl:h-full xl:w-full
-                                xl:-translate-x-6 xl:-translate-y-0
+                                xl:-translate-x-2 xl:-translate-y-0
 
                                 [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
                                 [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
@@ -225,12 +225,15 @@ function Home() {
                         </p>
 
                         {/* Supporting text - desktop */}
-                        <p className="hidden max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:top-40 lg:block lg:text-lg xl:left-25 xl:top-55 xl:max-w-sm">
+                        <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:bottom-75 lg:block lg:text-lg xl:left-25 xl:bottom-55 xl:max-w-sm">
                          <br/>
                         I am Imtiaj Jehad - a marketing strategist and entrepreneur
                         helping brands grow through creative thinking, strategic
                         marketing, and technology.
                         </p>
+
+                        {/* Desktop hero buttons */}
+                        <FloatingButtons variant="hero" />
 
 
                   
@@ -418,9 +421,9 @@ function Home() {
 
                 <Link
                     to="/about"
-                    className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#223752] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#D2223E]"
+                    className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#223752]"
                 >
-                    Discover My Story
+                    Discover My Story 
                     <span aria-hidden="true"></span>
                 </Link>
                 </div>
@@ -511,8 +514,8 @@ function Home() {
                     <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
                         
 
-                        <h2 className="text-4xl font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
-                            From Insight <span className="text-[#D2223E]">to Impact</span>
+                        <h2 className="whitespace-nowrap text-center text-[clamp(2rem,5.5vw,2.5rem)] font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
+                            From Insight <span className="text-[#D2223E]">To Impact</span>
                         </h2>
 
                         <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg sm:leading-8">
@@ -540,7 +543,9 @@ function Home() {
                                     <img
                                         src={ij6}
                                         alt="Imtiaj Jehad"
-                                        className="absolute inset-0 h-full w-full object-contain object-top"
+                                        className="absolute inset-0 h-full w-full object-contain object-top
+                                        [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
+                                        [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]"
                                     />
                                 </div>
 
