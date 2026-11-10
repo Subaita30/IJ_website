@@ -168,7 +168,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2">
 
             <p className="max-w-md sm:max-w-sm text-sm text-justify leading-6 text-gray-400">
-              From branding to digital marketing, our expert team is here to elevateyour brand
+              From branding to digital marketing, our expert team is here to elevate your brand
               and connect you with your audience.
             </p>
 
