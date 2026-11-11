@@ -156,65 +156,65 @@ function Home() {
                     {/* Image with overlapping typography */}
 
                         <div className="relative h-[460px] w-full overflow-hidden bg-transparent sm:h-[500px] lg:h-[650px]">                       
-                        {/* Centered full portrait */}
-                        <img
-                            src={ij5}
-                            alt="Portrait of Imtiaj Jehad"
-                            className="
-                                absolute inset-0 z-[1]
-                                h-full w-full
-                                object-contain object-center
-                                -translate-x-1 -translate-y-0
+                            {/* Centered full portrait */}
+                            <img
+                                src={ij5}
+                                alt="Portrait of Imtiaj Jehad"
+                                className="
+                                    absolute inset-0 z-[1]
+                                    h-full w-full
+                                    object-contain object-center
+                                    -translate-x-0 -translate-y-0
 
-                                max-sm:scale-[0.97] max-sm:-translate-y-4
+                                    max-sm:scale-[0.97] max-sm:-translate-y-4
 
-                                xl:h-full xl:w-full
-                                xl:-translate-x-2 xl:-translate-y-0
+                                    xl:h-full xl:w-full
+                                    xl:translate-x-2 xl:-translate-y-0
 
-                                [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
-                                [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
-                            "
-                        />
+                                    [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
+                                    [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
+                                "
+                            />
 
-                        
-                        
-                        {/* Upper-left headline */}
-                        <div
-                        className={`absolute bottom-3 left-5 z-10 transition-all duration-700 ease-out max-sm:left-5 max-sm:top-auto max-sm:bottom-25 sm:left-8 sm:top-10 sm:bottom-auto lg:left-18 lg:top-16 xl:left-25 xl:top-14 ${
-                            heroLoaded
-                            ? "translate-y-0 opacity-100"
-                            : "-translate-y-8 opacity-0"
-                        }`}
-                        >
-                        <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.82] tracking-[-0.065em] max-sm:tracking-[0.01em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
-                            Turning
-                            <br />
-                            <span className="text-[#D2223E]">Bold Ideas</span>
                             
-                        </h1>
+                            
+                            {/* Upper-left headline */}
+                            <div
+                            className={`absolute bottom-3 left-5 z-10 transition-all duration-700 ease-out max-sm:left-5 max-sm:top-auto max-sm:bottom-25 sm:left-8 sm:top-10 sm:bottom-auto lg:left-18 lg:top-16 xl:left-30 xl:top-14 ${
+                                heroLoaded
+                                ? "translate-y-0 opacity-100"
+                                : "-translate-y-8 opacity-0"
+                            }`}
+                            >
+                            <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.82] tracking-[-0.065em] max-sm:tracking-[0.01em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                                Turning
+                                <br />
+                                <span className="text-[#D2223E]">Bold Ideas</span>
+                                
+                            </h1>
+                            </div>
+
+
+                            
+                            {/* Lower-right headline */}
+                            <div
+                            className={`absolute bottom-3 right-5 z-10 text-right transition-all duration-700 ease-out max-sm:right-5 max-sm:top-auto max-sm:bottom-0 sm:right-8 lg:bottom-75 lg:right-15 xl:bottom-55 xl:right-35 ${
+                                heroLoaded
+                                ? "translate-y-0 opacity-100 delay-500"
+                                : "translate-y-8 opacity-0"
+                            }`}
+                            >
+                            <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.86] tracking-[-0.06em] max-sm:tracking-[0.02em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                                Into
+                                <br />
+                                Business
+                                <br />
+                                <span className="text-[#D2223E]">Growth</span>
+                            </h2>
+                            </div>
+
+
                         </div>
-
-
-                        
-                        {/* Lower-right headline */}
-                        <div
-                        className={`absolute bottom-3 right-5 z-10 text-right transition-all duration-700 ease-out max-sm:right-5 max-sm:top-auto max-sm:bottom-0 sm:right-8 lg:bottom-75 lg:right-15 xl:bottom-55 xl:right-35 ${
-                            heroLoaded
-                            ? "translate-y-0 opacity-100 delay-500"
-                            : "translate-y-8 opacity-0"
-                        }`}
-                        >
-                        <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.86] tracking-[-0.06em] max-sm:tracking-[0.02em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
-                            Into
-                            <br />
-                            Business
-                            <br />
-                            <span className="text-[#D2223E]">Growth</span>
-                        </h2>
-                        </div>
-
-
-                    </div>
                         
                         {/* Supporting text beneath portrait - mobile */}
                         <p className="mx-auto mt-5 max-w-md px-5 text-center text-sm leading-6 text-[#223752] sm:mt-6 sm:text-base sm:leading-7 lg:hidden">
@@ -225,7 +225,7 @@ function Home() {
                         </p>
 
                         {/* Supporting text - desktop */}
-                        <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:bottom-75 lg:block lg:text-lg xl:left-25 xl:bottom-55 xl:max-w-sm">
+                        <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:bottom-75 lg:block lg:text-lg xl:left-32 xl:bottom-70 xl:max-w-sm">
                          <br/>
                         I am Imtiaj Jehad - a marketing strategist and entrepreneur
                         helping brands grow through creative thinking, strategic
