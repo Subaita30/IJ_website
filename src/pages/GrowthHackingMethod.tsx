@@ -82,8 +82,8 @@ const GrowthCard = ({
         <span className="text-sm font-semibold tracking-[0.2em] text-[#D2223E]">
           {stage.number}
         </span>
+  
 
-    
       </div>
 
       {/* CARD HEADING */}
@@ -132,7 +132,7 @@ const GrowthHackingMethod = () => {
   // Track the section's scroll progress.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 0.85", "end 0.35"],
+    offset: ["start 0.90", "end 0.80"],
   });
 
   return (
@@ -151,7 +151,7 @@ const GrowthHackingMethod = () => {
       <div className="absolute inset-0 bg-[#88a8cc]/60" />
 
       {/* SECTION CONTENT */}
-      <div className="relative z-10 mx-auto w-full max-w-[1400px]">
+      <div className="relative z-10 mx-auto w-full max-w-[1350px]">
 
         {/* CENTERED HEADER */}
         <div className="mx-auto mb-14 max-w-[750px] text-center sm:mb-20">

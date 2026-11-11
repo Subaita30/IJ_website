@@ -1,6 +1,7 @@
 import "../index.css";
 import { useRef } from "react";
 import FloatingButtons from "../components/FloatingButtons";
+import BrandsMarquee from "../components/BrandsMarquee";
 import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import TenYearsJourney from "./TenYearsJourney";
@@ -16,7 +17,7 @@ import ij_about from "../assets/ij_about.jpg";
 function About() {
   const aboutCtaRef = useRef<HTMLElement | null>(null);
   return (
-   <main className="relative text-[#223752]">
+   <main className="relative bg-[#F9FAFB] text-[#223752]">
 
       {/* ABOUT HERO SECTION */}
       
@@ -187,7 +188,8 @@ function About() {
 
       <VentureBrands />
       <GrowthHackingMethod/>
-
+      
+      {/* work philosophy*/}
       <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
       <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
@@ -268,7 +270,10 @@ function About() {
 
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* Brands Marquee Section */}
+            <BrandsMarquee />
      
 
     </main>
