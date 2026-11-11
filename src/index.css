@@ -233,5 +233,17 @@
   }
 }
 
+/* Mobile project card size */
+.project-card-wide {
+  width: 315px;
+  height: 255px;
+}
 
+/* Tablet and desktop project card size */
+@media (min-width: 640px) {
+  .project-card-wide {
+    width: 460px;
+    height: 375px;
+  }
+}
 

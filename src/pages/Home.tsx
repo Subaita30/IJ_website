@@ -302,7 +302,7 @@ function Home() {
                     </div>
 
                     {/* Card 4 */}
-                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#E9E9E9] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+                    <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ecbfbfd6] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
                     <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
                         50+
                     </h3>
@@ -477,7 +477,7 @@ function Home() {
                     <Link
                     key={item.service}
                     to={`/services#${item.service}`}
-                    className={`group flex min-h-[64px] items-center justify-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-center text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#D2223E] hover:bg-[#223752] hover:text-white sm:text-lg ${
+                    className={`group flex min-h-[64px] items-center justify-start text-left sm:justify-center sm:text-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#223752] hover:text-white sm:text-lg ${
                         isVisible
                         ? "translate-x-0 opacity-100"
                         : "translate-x-12 opacity-0"

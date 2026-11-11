@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
 
-import ijNews1 from "../assets/ijNews1.jpg";
+import ijNews1 from "../assets/ijNews1.jpeg";
 import ijNews2 from "../assets/ijNews2.jpg";
-import ijNews3 from "../assets/ijNews3.jpg";
+import ijNews3 from "../assets/ijNews3.jpeg";
 
 interface Story {
   id: number;

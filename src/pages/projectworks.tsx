@@ -14,6 +14,7 @@ const projects = [
     id: "01",
     image:project1,
     alt: "Roof Guard project",
+    size: "project-card-wide",
     position:
        "left-[2%] top-[35%] w-[48%] rotate-[-12deg] sm:left-[3%] sm:top-[35%] sm:w-[35%]",
     delay: "0ms",
@@ -22,6 +23,7 @@ const projects = [
     id: "02",
     image:project2,
     alt: "Billance project",
+    size: "project-card-wide",
     position:
       "right-[8%] top-[20%] w-[46%] rotate-[-7deg] sm:left-[36%] sm:top-[23%] sm:w-[42%] sm:rotate-[4deg]",
     delay: "250ms",
@@ -30,6 +32,7 @@ const projects = [
     id: "03",
     image: project3,
     alt: "Brand growth campaign",
+    size: "project-card-wide",
     position:
       "right-[4%] top-[48%] w-[48%] rotate-[7deg] sm:right-[3%] sm:top-[37%] sm:w-[33%]",
     delay: "500ms",
@@ -38,6 +41,7 @@ const projects = [
     id: "04",
     image: project4,
     alt: "Digital marketing project",
+    size: "project-card-wide",
     position:
       "left-[7%] top-[5%] w-[48%] rotate-[5deg] sm:left-[17%] sm:top-[7%] sm:w-[25%]",
     delay: "750ms",
@@ -46,6 +50,7 @@ const projects = [
     id: "05",
     image: project5,
     alt: "Creative branding project",
+    size: "project-card-wide",
     position:
         "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
     delay: "1000ms",
@@ -53,7 +58,7 @@ const projects = [
   
 ];
 
-export default function ProjectWroks() {
+export default function ProjectWorks() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -89,7 +94,7 @@ export default function ProjectWroks() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
-
+  
   return (
     <section
       ref={sectionRef}
@@ -139,7 +144,7 @@ export default function ProjectWroks() {
 
         {/* PROJECT GALLERY */}
         <div
-          className={`project-gallery relative mx-auto mt-8 sm:mt-16 ${
+          className={`project-gallery relative mx-auto mt-8 sm:mt-12 ${
             isVisible ? "gallery-visible" : ""
           }`}
           onPointerEnter={() => setIsPaused(true)}
@@ -169,7 +174,7 @@ export default function ProjectWroks() {
                 <Link
                   to="/case-study"
                   key={project.id}
-                  className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${
+                  className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${project.size || ""} ${
                     isCenter ? "project-card-center" : ""
                   } ${
                     isVisible
@@ -212,7 +217,7 @@ export default function ProjectWroks() {
 
         {/* EXPLORE BUTTON */}
         <div
-          className={`relative z-20 mt-6 flex justify-center transition-all duration-700 sm:-mt-10 ${
+          className={`relative z-20 mt-6 flex justify-center transition-all duration-700 sm:-mt-0 ${
             isVisible
               ? "translate-y-0 opacity-100"
               : "translate-y-6 opacity-0"
