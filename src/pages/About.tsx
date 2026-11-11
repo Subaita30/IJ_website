@@ -4,12 +4,13 @@ import FloatingButtons from "../components/FloatingButtons";
 import AsSeenOn from "./AsSeenOn";
 import HighlightsOf10years from "./HighlightsOf10years";
 import TenYearsJourney from "./TenYearsJourney";
-import VentureBrands from "./VentureBrands";
-// import GrowthHackingMethod from "./GrowthHackingMethod";
+import VentureBrands from "./VentureBrands"; 
+import GrowthHackingMethod from "./GrowthHackingMethod";
 
 
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
+import ij8 from "../assets/ij8.jpg";
 import ij_about from "../assets/ij_about.jpg";
 
 function About() {
@@ -185,6 +186,89 @@ function About() {
       <TenYearsJourney />
 
       <VentureBrands />
+      <GrowthHackingMethod/>
+
+      <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+
+        {/* LEFT SIDE - IMAGE */}
+        <div className="relative mx-auto w-full max-w-[650px] lg:mx-0">
+          <div className="relative overflow-hidden rounded-xl shadow-xl">
+            <img
+              src={ij8}
+              alt="Imtiaj Jehad's work philosophy"
+              className="h-[380px] w-full object-cover object-center sm:h-[480px] lg:h-[580px]"
+              loading="lazy"
+            />
+
+            {/* Subtle bottom overlay */}
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#223752]/30 to-transparent" />
+          </div>
+
+          {/* Decorative accent */}
+          <div className="absolute -bottom-3 -left-3 -z-10 h-28 w-28 rounded-bl-2xl border-b-4 border-l-4 border-[#D2223E] sm:-bottom-4 sm:-left-4" />
+        </div>
+
+        {/* RIGHT SIDE - PHILOSOPHY */}
+        <div className="flex flex-col justify-center">
+
+          
+
+          {/* MAIN HEADING */}
+          <h2 className="text-3xl font-black leading-tight tracking-tight text-[#223752] sm:text-4xl lg:text-5xl">
+            Smart Work
+            <span className="block text-[#D2223E]">
+              Meaningful Growth
+            </span>
+          </h2>
+
+          {/* QUOTE */}
+          <blockquote className="mt-7 border-l-4 border-[#D2223E] bg-white px-5 py-5 shadow-sm sm:px-6">
+            <p className="text-lg font-bold leading-8 text-[#223752] sm:text-xl sm:leading-9">
+              I believe in smart work, and my philosophy is,
+              <span className="text-[#D2223E]">
+                {" "}“Earn based on your expense, not the other way round.”
+              </span>
+            </p>
+          </blockquote>
+
+          {/* DESCRIPTION */}
+          <div className="mt-7 space-y-5 text-sm leading-7 text-justify text-[#526174] sm:text-base sm:leading-6">
+
+            <p>
+              First, you must believe in the importance of working effectively
+              to achieve results. Second, you need to have a clear goal that
+              you want to reach. It’s essential to understand the level you
+              aspire to achieve and calculate the expenses required to maintain
+              that lifestyle. Once you’ve done that, you can make plans and
+              work dedicatedly to earn and sustain it.
+            </p>
+
+            <p>
+              There are two ways to approach life. You can settle for what you
+              earn and adjust your lifestyle to fit within that limit. Or, you
+              can envision the lifestyle you desire, estimate the expenses it
+              requires, and work toward earning that amount to make it a
+              reality.
+            </p>
+
+          </div>
+
+          {/* FINAL STATEMENT */}
+          <div className="mt-7">
+            <p className="text-lg font-black text-[#223752] sm:text-xl">
+              The choice is yours:
+              <span className="ml-2 text-[#D2223E]">
+                Adjust or Aspire.
+              </span>
+            </p>
+
+            <div className="mt-4 h-[3px] w-20 bg-[#D2223E]" />
+          </div>
+
+        </div>
+      </div>
+    </section>
      
 
     </main>
