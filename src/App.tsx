@@ -17,35 +17,33 @@ function App() {
         isAboutPage ? "isolate" : ""
       }`}
     >
-      {/* ABOUT PAGE GRADIENT */}
-      {isAboutPage && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            
-          
-          background: `
-            radial-gradient(
-              ellipse 85% 65% at 50% 0%,
-              rgba(34, 55, 82, 0.48) 0%,
-              rgba(34, 55, 82, 0.22) 35%,
-              rgba(34, 55, 82, 0.06) 65%,
-              transparent 100%
-            ),
-            radial-gradient(
-              ellipse 85% 65% at 50% 80%,
-              rgba(210, 34, 62, 0.50) 0%,
-              rgba(210, 34, 62, 0.20) 35%,
-              rgba(210, 34, 62, 0.06) 65%,
-              transparent 100%
-            )
-          `,
+      
+{/* ABOUT PAGE GRADIENT */}
+{isAboutPage && (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute left-0 right-0 top-0 z-0 h-[850px]"
+    style={{
+      background: `
+        radial-gradient(
+          ellipse 85% 65% at 50% 0%,
+          rgba(34, 55, 82, 0.48) 0%,
+          rgba(34, 55, 82, 0.22) 35%,
+          rgba(34, 55, 82, 0.06) 65%,
+          transparent 100%
+        ),
+        radial-gradient(
+          ellipse 85% 65% at 50% 80%,
+          rgba(210, 34, 62, 0.50) 0%,
+          rgba(210, 34, 62, 0.20) 35%,
+          rgba(210, 34, 62, 0.06) 65%,
+          transparent 100%
+        )
+      `,
+    }}
+  />
+)}
 
-
-          }}
-        />
-      )}
 
     {/* HOME PAGE GRADIENT */}
     {isHomePage && (
