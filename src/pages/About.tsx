@@ -32,7 +32,7 @@ function About() {
           {/* LEFT SIDE: HEADING + DESCRIPTION + BUTTONS */}
           <div className="flex flex-col items-start lg:-translate-y-10">
             {/* HEADING */}
-            <h1 className="text-3xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-extrabold lg:font-black leading-[1.1] tracking-[0.px] sm:text-5xl lg:text-6xl">
               More Than <span className="text-[#D2223E]">Marketing,</span>
               <br />
               <span className="text-[#223752]">
