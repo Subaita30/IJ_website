@@ -165,7 +165,7 @@ export default function Footer() {
             View services
           </Link>
 
-          <div className="flex items-start md:justify-end">
+          <div className="flex items-start justify-end">
               <Link
                 to="/contact"
                 className="text-sm text-gray-400 transition hover:text-white"

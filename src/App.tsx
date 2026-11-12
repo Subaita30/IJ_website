@@ -33,7 +33,7 @@ function App() {
           transparent 100%
         ),
         radial-gradient(
-          ellipse 85% 65% at 50% 80%,
+          ellipse 85% 45% at 50% 60%,
           rgba(210, 34, 62, 0.40) 0%,
           rgba(210, 34, 62, 0.20) 35%,
           rgba(210, 34, 62, 0.06) 65%,

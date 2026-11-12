@@ -109,7 +109,7 @@ function About() {
           {/* RIGHT SIDE - CONTENT */}
           <div className="flex flex-col">
             {/* brief of 10 years journey*/}
-            <h2 className="text-base font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
+            <h2 className="text-lg font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
               <span className="cardText inline font-style:italic text-3xl font-bold leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
                 The Journey of the last 10 years
               </span>{" "}
