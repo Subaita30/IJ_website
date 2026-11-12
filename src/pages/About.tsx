@@ -17,12 +17,16 @@ import ij9 from "../assets/ij9.png";
 import ij_about from "../assets/ij_about.jpg";
 
 function About() {
+  const aboutHeroRef = useRef<HTMLElement | null>(null);
   const aboutCtaRef = useRef<HTMLElement | null>(null);
   return (
     <main className="relative text-[#223752]">
       {/* ABOUT HERO SECTION */}
 
-      <section className="relative z-10 px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12 lg:pt-20 lg:pb-10">
+      <section
+        ref={aboutHeroRef}
+        className="relative z-10 px-5 pt-12 pb-6 sm:px-8 sm:pt-16 sm:pb-8 lg:px-12 lg:pt-20 lg:pb-10"
+      >
         {/* Main Container */}
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 md:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE: HEADING + DESCRIPTION + BUTTONS */}
@@ -81,6 +85,7 @@ function About() {
           </div>
         </div>
       </section>
+      <FloatingButtons heroRef={aboutHeroRef} ctaRef={aboutCtaRef} />
 
       {/* AS SEEN ON SECTION */}
       <AsSeenOn />
@@ -226,14 +231,14 @@ function About() {
       <BrandsMarquee />
 
       <SuccessStories />
-      
 
-
-{/* CTA SECTION */}
-<section className="bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-
-  <div
-    className="
+      {/* CTA SECTION */}
+      <section
+        ref={aboutCtaRef}
+        className="bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      >
+        <div
+          className="
       relative mx-auto grid w-full max-w-[1300px]
       min-h-[560px] grid-cols-1 items-center
       overflow-hidden rounded-[28px]
@@ -243,46 +248,41 @@ function About() {
       md:grid-cols-2
       lg:min-h-[620px]
     "
-  >
+        >
+          {/* BACKGROUND GLOW */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-32 h-[420px] w-[420px] rounded-xl bg-[#D2223E]/20 blur-[110px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-40 left-0 h-[400px] w-[400px] rounded-full bg-[#5B9BD5]/20 blur-[110px]"
+          />
 
-    {/* BACKGROUND GLOW */}
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -right-20 -top-32 h-[420px] w-[420px] rounded-xl bg-[#D2223E]/20 blur-[110px]"
-    />
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -bottom-40 left-0 h-[400px] w-[400px] rounded-full bg-[#5B9BD5]/20 blur-[110px]"
-    />
+          {/* LEFT SIDE - CONTENT */}
+          <div className="relative z-10 flex flex-col items-start px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+            {/* HEADING */}
+            <h2 className="max-w-[650px] text-3xl font-black leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Let's have a chat to explore the{" "}
+              <span className="text-[#F05A70]">opportunities</span> we can work
+              on together!
+            </h2>
 
-    {/* LEFT SIDE - CONTENT */}
-    <div className="relative z-10 flex flex-col items-start px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+            {/* DESCRIPTION */}
+            <p className="mt-7 max-w-[600px] text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+              I'm not here to convince you to hire me or my agency. I genuinely
+              enjoy assisting in the growth of businesses and nonprofits. I will
+              share my thoughts and insights on your business, and from there,
+              it's entirely up to your situation and needs to decide if my
+              support or my agency's services are the right fit for you.
+            </p>
 
-    
-
-      {/* HEADING */}
-      <h2 className="max-w-[650px] text-3xl font-black leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
-        Let's have a chat to explore the{" "}
-        <span className="text-[#F05A70]">opportunities</span>{" "}
-        we can work on together!
-      </h2>
-
-      {/* DESCRIPTION */}
-      <p className="mt-7 max-w-[600px] text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
-        I'm not here to convince you to hire me or my agency. I genuinely
-        enjoy assisting in the growth of businesses and nonprofits. I will
-        share my thoughts and insights on your business, and from there,
-        it's entirely up to your situation and needs to decide if my
-        support or my agency's services are the right fit for you.
-      </p>
-
-      {/* BUTTONS */}
-      <div className="mt-9 flex flex-wrap items-center gap-4">
-
-        {/* SERVICES BUTTON */}
-        <Link
-          to="/services"
-          className="
+            {/* BUTTONS */}
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              {/* SERVICES BUTTON */}
+              <Link
+                to="/services"
+                className="
             rounded-full border border-white/40
             bg-white/5 px-7 py-3.5
             text-sm font-semibold text-white
@@ -291,14 +291,14 @@ function About() {
             hover:border-white hover:bg-white hover:text-[#223752]
             sm:text-base
           "
-        >
-          Explore Services
-        </Link>
+              >
+                Explore Services
+              </Link>
 
-        {/* LET'S TALK BUTTON */}
-        <Link
-          to="/contact"
-          className="
+              {/* LET'S TALK BUTTON */}
+              <Link
+                to="/contact"
+                className="
             rounded-full border border-[#D2223E]
             bg-[#D2223E] px-7 py-3.5
             text-sm font-bold text-white
@@ -308,42 +308,37 @@ function About() {
             hover:shadow-[0_12px_30px_rgba(210,34,62,0.40)]
             sm:text-base
           "
-        >
-          Let's Talk
-        </Link>
+              >
+                Let's Talk
+              </Link>
+            </div>
+          </div>
 
-      </div>
-    </div>
-
-    {/* RIGHT SIDE - IMAGE */}
-    <div className="
+          {/* RIGHT SIDE - IMAGE */}
+          <div
+            className="
       relative z-10 mx-auto flex h-[390px] w-full
       items-end justify-center
       md:absolute md:inset-y-0 md:right-0
       md:h-full md:w-[48%]
-    ">
+    "
+          >
+            {/* IMAGE BACKGROUND GLOW */}
+            <div className="absolute bottom-0 right-[10%] h-[65%] w-[75%] rounded-full bg-[#6FA6D8]/15 blur-[75px]" />
 
-      {/* IMAGE BACKGROUND GLOW */}
-      <div className="absolute bottom-0 right-[10%] h-[65%] w-[75%] rounded-full bg-[#6FA6D8]/15 blur-[75px]" />
-
-      <img
-        src={ij9}
-        alt="Imtiaj Jehad"
-        className="
+            <img
+              src={ij9}
+              alt="Imtiaj Jehad"
+              className="
           relative z-10 h-full w-full
           object-contain object-bottom
           drop-shadow-[0_18px_28px_rgba(0,0,0,0.35)]
         "
-        loading="lazy"
-      />
-
-    </div>
-
-    
-
-  </div>
-</section>
-
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
 
       <Footer />
     </main>
