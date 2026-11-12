@@ -32,7 +32,7 @@ function About() {
           {/* LEFT SIDE: HEADING + DESCRIPTION + BUTTONS */}
           <div className="flex flex-col items-start lg:-translate-y-10">
             {/* HEADING */}
-            <h1 className="text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               More Than <span className="text-[#D2223E]">Marketing,</span>
               <br />
               <span className="text-[#223752]">
@@ -109,8 +109,8 @@ function About() {
           {/* RIGHT SIDE - CONTENT */}
           <div className="flex flex-col">
             {/* brief of 10 years journey*/}
-            <h2 className="text-lg font-normal leading-7 text-[#223752] sm:text-2xl sm:leading-8">
-              <span className="cardText inline font-style:italic text-3xl font-bold leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
+            <h2 className="text-lg font-normal leading-7 text-[#223752] sm:text-xl sm:leading-8">
+              <span className="cardText inline text-3xl font-black leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
                 The Journey of the last 10 years
               </span>{" "}
               made me who I am today - a creative, result-driven, marketing
@@ -127,8 +127,8 @@ function About() {
               ].map((point, index) => (
                 <div key={index} className="group flex items-start gap-3">
                   {/* RED ARROW */}
-                  <span className="mt-1 shrink-0 text-lg text-[#D2223E] transition-transform duration-300 group-hover:translate-x-1">
-                    ↳
+                  <span className="mt-1 shrink-0 text-xl font-black text-[#D2223E] transition-transform duration-300 group-hover:translate-x-1">
+                    ➜
                   </span>
 
                   {/* POINT TEXT */}
@@ -140,7 +140,7 @@ function About() {
             </div>
 
             {/* FINAL PARAGRAPH */}
-            <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base text-justify font-medium leading-8 text-[#223752] sm:mt-10 sm:text-xl sm:leading-9">
+            <p className="mt-8 border-t border-[#223752]/15 pt-6 text-base text-justify font-medium leading-7 text-[#223752] sm:mt-10 sm:text-xl sm:leading-8">
               Marketing is not just what I do, it’s what I live and breathe. I
               dream in campaigns, strategize in my sleep, and wake up ready to
               turn ideas into impact.

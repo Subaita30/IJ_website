@@ -95,7 +95,7 @@ const HighlightsOf10years = () => {
         
           <h2 className="mb-12 -mt-2 text-3xl text-center font-black tracking-tight text-[#223752] sm:text-4xl lg:text-6xl">
             Highlights of the Last{" "}
-            <span className="text-[#D2223E]">10 Years</span>
+            <span className="text-[#D2223E] sm:inline">10 Years</span>
           </h2>
             
       
@@ -117,7 +117,7 @@ const HighlightsOf10years = () => {
               }}
 
                 
-            className="group relative flex min-h-[180px] flex-col justify-center overflow-hidden rounded-2xl border border-white/40 bg-white/30 p-5 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-6"
+            className="group relative flex min-h-[180px] flex-col justify-center overflow-hidden rounded-2xl bg-white/40 p-5 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-6"
 
             >
               
@@ -130,14 +130,14 @@ const HighlightsOf10years = () => {
             </span>
 
             {/* CARD TITLE */}
-            <h3 className="text-base font-bold text-[#364153] sm:text-lg lg:text-xl">
+            <h3 className="text-xl font-bold text-[#364153] sm:text-lg lg:text-xl">
                 {achievement.title}
             </h3>
 
             </div>
 
             {/* CARD DESCRIPTION */}
-            <p className="mt-4 text-sm text-[#364153] leading-7 sm:text-lg">
+            <p className="mt-4 text-sm text-[#364153] leading:5 sm:leading-7 sm:text-lg">
             {achievement.description}
             </p>
 

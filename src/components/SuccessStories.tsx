@@ -91,7 +91,7 @@ export default function SuccessStories() {
     <section className="w-full overflow-hidden bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-16">
       {/* Section Heading */}
       <div className="mx-auto mb-14 max-w-7xl text-center">
-        <h2 className="text-4xl font-black uppercase tracking-tight text-[#D2223E] sm:text-5xl lg:text-6xl">
+        <h2 className="text-3xl font-black uppercase tracking-tight text-[#D2223E] sm:text-5xl lg:text-6xl">
           News
         </h2>
       </div>
@@ -156,7 +156,7 @@ export default function SuccessStories() {
       <div className="mx-auto mt-30 lg:mt-24 max-w-7xl">
         <div className="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="mx-auto mb-14 max-w-7xl translate-y-5 text-center">
-            <h2 className="text-4xl font-black uppercase text-[#223752] lg:text-6xl">
+            <h2 className="text-3xl font-black uppercase text-[#223752] lg:text-6xl">
               Success <span className="text-[#D2223E]">Stories</span>
             </h2>
           </div>

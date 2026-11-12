@@ -47,8 +47,8 @@ const VentureBrands = () => {
 
           {/* HEADING */}
           <div className="mb-8 sm:mb-10">
-            <h2 className="text-2xl font-black tracking-tight text-[#223752] sm:text-3xl lg:text-4xl">
-              My <span className="text-[#D2223E]">Successfully</span> Ongoing{" "}
+            <h2 className="text-3xl font-black tracking-tight text-[#223752] sm:text-3xl lg:text-4xl">
+              <span className="text-[#D2223E]">Successfully</span> Ongoing{" "}
               <span className="text-[#D2223E]">Ventures</span>
             </h2>
 
@@ -83,7 +83,7 @@ const VentureBrands = () => {
 
           {/* HEADING */}
           <div className="mb-8 sm:mb-10">
-            <h2 className="text-2xl font-black tracking-tight text-[#223752] sm:text-3xl lg:text-4xl">
+            <h2 className="text-3xl font-black tracking-tight text-[#223752] sm:text-3xl lg:text-4xl">
               Ventures on{" "}
               <span className="text-[#D2223E]">Pause</span>
             </h2>
