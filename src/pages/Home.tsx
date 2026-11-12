@@ -2,7 +2,7 @@ import "../index.css";
 import FloatingButtons from "../components/FloatingButtons";
 import ConsultService from "./consultService";
 import ProjectWorks from "./projectworks";
-import SuccessStories from "./SuccessStories";
+import SuccessStories from "../components/SuccessStories";
 import Footer from "../components/Footer";
 import BrandsMarquee from "../components/BrandsMarquee";
 

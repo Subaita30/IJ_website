@@ -156,17 +156,15 @@ const GrowthHackingMethod = () => {
         {/* CENTERED HEADER */}
         <div className="mx-auto mb-14 max-w-[750px] text-center sm:mb-20">
 
-
-          <h2 className="text-3xl font-black leading-tight tracking-tight text-[#223752] sm:text-4xl lg:text-5xl">
-            My  <span className="text-[#D2223E]">Growth</span> Hacking{" "}
+          <h2 className="relative -translate-y-3 text-3xl font-black leading-tight tracking-tight text-[#223752] sm:-translate-y-4 sm:text-4xl lg:-translate-y-9 lg:text-5xl">
+            My <span className="text-[#D2223E]">Growth</span> Hacking{" "}
             <span className="text-[#D2223E]">Method</span>
           </h2>
-
-          <p className="mt-5 text-base leading-7 text-[#223752]/75 sm:text-lg sm:leading-8">
+          <p className="relative -translate-y-2 mt-5 text-base leading-7 text-[#223752]/75 sm:-translate-y-7 sm:text-lg sm:leading-8">
             Here is how I will crack growth for you.
           </p>
 
-          <div className="mx-auto mt-6 h-[3px] w-20 bg-[#D2223E]" />
+          <div className="mx-auto mt-1 h-[3px] w-20 bg-[#D2223E]" />
         </div>
 
         {/* FIVE GROWTH PROCESS CARDS */}
