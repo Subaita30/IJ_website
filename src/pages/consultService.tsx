@@ -1,5 +1,6 @@
-
 import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+
 import servicesBg from "../assets/consult_bg.jpg";
 
 const services = [
@@ -47,12 +48,7 @@ function ServiceIcon({ type }: { type: string }) {
   };
 
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-7 w-7"
-      {...common}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" className="h-7 w-7" {...common} aria-hidden="true">
       {type === "code" && (
         <>
           <path d="m8 8-4 4 4 4" />
@@ -86,6 +82,58 @@ function ServiceIcon({ type }: { type: string }) {
 }
 
 function ConsultService() {
+  const cardsRef = useRef<(HTMLElement | null)[]>([]);
+  const [activeMobileCard, setActiveMobileCard] = useState<number | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  // Detect desktop screen size.
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+
+    const updateScreenSize = () => {
+      setIsDesktop(mediaQuery.matches);
+    };
+
+    updateScreenSize();
+    mediaQuery.addEventListener("change", updateScreenSize);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateScreenSize);
+    };
+  }, []);
+
+  // Activate cards when they reach 40% from the bottom.
+  useEffect(() => {
+    if (isDesktop) return;
+
+    const handleScroll = () => {
+      const triggerPosition = window.innerHeight * 0.6;
+      let activeIndex: number | null = null;
+
+      cardsRef.current.forEach((card, index) => {
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+
+        if (rect.top <= triggerPosition && rect.bottom >= triggerPosition) {
+          activeIndex = index;
+        }
+      });
+
+      setActiveMobileCard(activeIndex);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, [isDesktop]);
+
   return (
     <section
       className="relative isolate overflow-hidden bg-cover bg-center px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[760px] lg:px-12 lg:py-20"
@@ -97,18 +145,16 @@ function ConsultService() {
       <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.95fr_1.65fr] lg:items-center lg:gap-8">
         {/* Left introduction */}
         <div className="max-w-[520px]">
-          
           <h2 className="text-5xl font-black leading-[0.86] tracking-[-0.055em] text-[#364153] lg:text-[clamp(3.5rem,5vw,5.8rem)]">
             One-on-One
             <br />
             <span className="text-[#D2223E]">Consultation</span>
             <br />
-            
           </h2>
 
           <p className="mt-8 max-w-lg text-base leading-8 text-[#263449] sm:text-lg">
-             I help entrepreneurs, businesses, and nonprofits streamline
-            their marketing efforts for business growth.
+            I help entrepreneurs, businesses, and nonprofits streamline their
+            marketing efforts for business growth.
           </p>
 
           <Link
@@ -122,10 +168,17 @@ function ConsultService() {
 
         {/* Right service cards */}
         <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <article
               key={service.id}
-              className="group min-h-[300px] rounded-2xl border border-white/40 bg-white/30 p-6 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-7"
+              ref={(element) => {
+                cardsRef.current[index] = element;
+              }}
+              className={`group min-h-[300px] rounded-2xl border p-6 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
+                activeMobileCard === index
+                  ? "border-white/70 bg-white/75"
+                  : "border-white/40 bg-white/30"
+              } lg:hover:bg-white/75`}
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFC8CD] text-[#D2223E]">
                 <ServiceIcon type={service.icon} />
@@ -139,14 +192,18 @@ function ConsultService() {
                 {service.description}
               </p>
 
-              <div className="mt-5">  
+              <div className="mt-5">
                 <Link
-                
-                to={service.path}
-                className="mt-6 px-3 py-1.5 text-sm font-semibold text-[#D2223E] opacity-100 transition-opacity duration-300 group-hover:opacity-100 group-hover:bg-[#D2223E] group-hover:text-white group-hover:rounded-full focus:opacity-100"
-              >
-                Explore<span aria-hidden="true"></span>
-              </Link></div>
+                  to={service.path}
+                  className={`mt-6 rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-300 ${
+                    activeMobileCard === index
+                      ? "bg-[#D2223E] text-white"
+                      : "bg-transparent text-[#D2223E]"
+                  } group-hover:bg-[#D2223E] group-hover:text-white`}
+                >
+                  Explore<span aria-hidden="true"></span>
+                </Link>
+              </div>
             </article>
           ))}
         </div>

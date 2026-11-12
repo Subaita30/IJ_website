@@ -1,5 +1,6 @@
 
 import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import ghBG from "../assets/ghBG.jpg";
 import {
   motion,
@@ -53,6 +54,9 @@ type GrowthCardProps = {
   index: number;
   scrollProgress: MotionValue<number>;
   isDesktop: boolean;
+  isActive: boolean;
+
+  cardsRef: RefObject<(HTMLElement | null)[]>;
 };
 
 const GrowthCard = ({
@@ -60,6 +64,8 @@ const GrowthCard = ({
   index,
   scrollProgress,
   isDesktop,
+  isActive,
+  cardsRef,
 }: GrowthCardProps) => {
   // Alternate the initial vertical positions.
   // Cards 1, 3, 5 start higher.
@@ -74,8 +80,15 @@ const GrowthCard = ({
 
   return (
     <motion.article
+      ref={(element) => {
+       cardsRef.current[index] = element;
+}}
       style={{ y }}
-      className="group relative flex h-[320px] flex-col overflow-hidden rounded-2xl border border-white/25 bg-white/10 p-5 shadow-lg backdrop-blur-md transition-colors duration-300 hover:border-[#D2223E]/70 hover:bg-[#D2223E]/20 sm:h-[300px] sm:p-6 lg:h-[350px] lg:p-6"
+     className={`group relative flex h-[320px] flex-col overflow-hidden rounded-2xl border p-5 shadow-lg backdrop-blur-md transition-colors duration-300 sm:h-[300px] sm:p-6 lg:h-[350px] lg:p-6 ${
+  isActive
+    ? "border-[#D2223E]/70 bg-[#D2223E]/20"
+    : "border-white/25 bg-white/10"
+} lg:hover:border-[#D2223E]/70 lg:hover:bg-[#D2223E]/20`}
     >
       {/* CARD NUMBER */}
       <div className="mb-8 flex items-center justify-between">
@@ -112,6 +125,9 @@ const GrowthHackingMethod = () => {
 
   const [isDesktop, setIsDesktop] = useState(false);
 
+  const [activeMobileCard, setActiveMobileCard] = useState<number | null>(null);
+
+const cardsRef = useRef<(HTMLElement | null)[]>([]);
   // Detect desktop screen size.
   useEffect(() => {
     const mediaQuery = window.matchMedia("(min-width: 1024px)");
@@ -128,6 +144,43 @@ const GrowthHackingMethod = () => {
       mediaQuery.removeEventListener("change", updateScreenSize);
     };
   }, []);
+
+// Activate mobile cards when they reach 40% from the bottom.
+useEffect(() => {
+  if (isDesktop) return;
+
+  const handleScroll = () => {
+    const triggerPosition = window.innerHeight * 0.60;
+
+    let activeIndex: number | null = null;
+
+    cardsRef.current.forEach((card, index) => {
+      if (!card) return;
+
+      const rect = card.getBoundingClientRect();
+
+      if (
+        rect.top <= triggerPosition &&
+        rect.bottom >= triggerPosition
+      ) {
+        activeIndex = index;
+      }
+    });
+
+    setActiveMobileCard(activeIndex);
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("resize", handleScroll);
+
+  handleScroll();
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+    window.removeEventListener("resize", handleScroll);
+  };
+}, [isDesktop]);
+
 
   // Track the section's scroll progress.
   const { scrollYProgress } = useScroll({
@@ -171,14 +224,17 @@ const GrowthHackingMethod = () => {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
 
           {growthSteps.map((stage, index) => (
-            <GrowthCard
-              key={stage.number}
-              stage={stage}
-              index={index}
-              scrollProgress={scrollYProgress}
-              isDesktop={isDesktop}
-            />
-          ))}
+  <GrowthCard
+    key={stage.number}
+    stage={stage}
+    index={index}
+    scrollProgress={scrollYProgress}
+    isDesktop={isDesktop}
+    isActive={activeMobileCard === index}
+    cardsRef={cardsRef}
+
+  />
+))}
 
         </div>
 
