@@ -165,14 +165,7 @@ export default function Footer() {
             View services
           </Link>
 
-          <div className="grid grid-cols-1 gap-5 pt-4 md:grid-cols-2">
-
-            <p className="max-w-md sm:max-w-sm text-sm text-justify leading-6 text-gray-400">
-              From branding to digital marketing, our expert team is here to elevate your brand
-              and connect you with your audience.
-            </p>
-
-            <div className="flex items-start md:justify-end">
+          <div className="flex items-start md:justify-end">
               <Link
                 to="/contact"
                 className="text-sm text-gray-400 transition hover:text-white"
@@ -181,7 +174,6 @@ export default function Footer() {
               </Link>
             </div>
 
-          </div>
         </div>
 
         

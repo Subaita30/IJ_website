@@ -27,14 +27,14 @@ function App() {
       background: `
         radial-gradient(
           ellipse 85% 65% at 50% 0%,
-          rgba(34, 55, 82, 0.48) 0%,
+          rgba(34, 55, 82, 0.50) 0%,
           rgba(34, 55, 82, 0.22) 35%,
           rgba(34, 55, 82, 0.06) 65%,
           transparent 100%
         ),
         radial-gradient(
           ellipse 85% 65% at 50% 80%,
-          rgba(210, 34, 62, 0.50) 0%,
+          rgba(210, 34, 62, 0.40) 0%,
           rgba(210, 34, 62, 0.20) 35%,
           rgba(210, 34, 62, 0.06) 65%,
           transparent 100%

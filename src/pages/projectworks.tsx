@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -12,16 +11,16 @@ import CSbg from "../assets/CSbg.avif";
 const projects = [
   {
     id: "01",
-    image:project1,
+    image: project1,
     alt: "Roof Guard project",
     size: "project-card-wide",
     position:
-       "left-[2%] top-[35%] w-[48%] rotate-[-12deg] sm:left-[3%] sm:top-[35%] sm:w-[35%]",
+      "left-[2%] top-[35%] w-[48%] rotate-[-12deg] sm:left-[3%] sm:top-[35%] sm:w-[35%]",
     delay: "0ms",
   },
   {
     id: "02",
-    image:project2,
+    image: project2,
     alt: "Billance project",
     size: "project-card-wide",
     position:
@@ -52,10 +51,9 @@ const projects = [
     alt: "Creative branding project",
     size: "project-card-wide",
     position:
-        "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
+      "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
     delay: "1000ms",
   },
-  
 ];
 
 export default function ProjectWorks() {
@@ -73,7 +71,7 @@ export default function ProjectWorks() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     observer.observe(section);
@@ -94,14 +92,12 @@ export default function ProjectWorks() {
     return () => clearInterval(interval);
   }, [isPaused]);
 
-  
   return (
     <section
       ref={sectionRef}
       className="relative isolate overflow-hidden bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
     >
-
-     {/* BACKGROUND IMAGE */}
+      {/* BACKGROUND IMAGE */}
       <div
         className="pointer-events-none absolute inset-0 -z-10 object-cover bg-cover bg-center bg-no-repeat opacity-[0.20]"
         style={{
@@ -113,34 +109,22 @@ export default function ProjectWorks() {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[#F9FAFB]/40" />
 
       <div className="mx-auto max-w-[1440px]">
-
         {/* HEADING */}
         <div
           className={`relative z-10 mx-auto max-w-3xl text-center transition-all duration-700 ${
-            isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-8 opacity-0"
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
           }`}
         >
-          
-
           <h2 className="text-4xl font-bold leading-tight text-[#223752] sm:text-5xl lg:text-6xl">
             Real Projects {""}
-
-             <br className="sm:hidden" />
-               {" "}
-             
-            <span className="text-[#D2223E]">
-              Real Impact
-            </span>
+            <br className="sm:hidden" />{" "}
+            <span className="text-[#D2223E]">Real Impact</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#526174] sm:text-base">
             A closer look at strategic thinking and meaningful results.
           </p>
         </div>
-
-        
 
         {/* PROJECT GALLERY */}
         <div
@@ -150,12 +134,9 @@ export default function ProjectWorks() {
           onPointerEnter={() => setIsPaused(true)}
           onPointerLeave={() => setIsPaused(false)}
         >
-
           {/* CAROUSEL FRAME */}
           <div className="project-carousel relative mx-auto">
-
             {projects.map((project, index) => {
-
               // Calculate position relative to the active project
               let distance = index - activeIndex;
 
@@ -176,11 +157,7 @@ export default function ProjectWorks() {
                   key={project.id}
                   className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${project.size || ""} ${
                     isCenter ? "project-card-center" : ""
-                  } ${
-                    isVisible
-                      ? "opacity-100"
-                      : "opacity-0"
-                  }`}
+                  } ${isVisible ? "opacity-100" : "opacity-0"}`}
                   style={{
                     transform: `
                       translate(calc(-50% + ${distance * 210}px), -50%)
@@ -192,52 +169,34 @@ export default function ProjectWorks() {
                     transitionDelay: isVisible ? "0ms" : "0ms",
                   }}
                 >
-
                   {/* PROJECT IMAGE */}
                   <img
                     src={project.image}
                     alt={project.alt}
-                  className="h-full w-full object-cover"
+                    className="h-full w-full object-cover"
                   />
 
                   {/* IMAGE OVERLAY */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/90 via-[#223752]/10 to-transparent" />
-
-                 
-
                 </Link>
               );
             })}
-
           </div>
-
         </div>
-
-
 
         {/* EXPLORE BUTTON */}
         <div
-          className={`relative z-20 mt-6 flex justify-center transition-all duration-700 sm:-mt-0 ${
-            isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-6 opacity-0"
-          }`}
-          style={{
-            transitionDelay: isVisible ? "1500ms" : "0ms",
-          }}
+          className="relative z-20 mt-6 flex justify-center sm:mt-4"
+            
         >
           <Link
             to="/case-study"
             className="group inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#223752] sm:px-9"
           >
-            Explore Case Studies 
-
-            <span className="transition-transform duration-300 group-hover:translate-x-1">
-              
-            </span>
+            Explore Case Studies
+            <span className="transition-transform duration-300 group-hover:translate-x-1"></span>
           </Link>
         </div>
-
       </div>
     </section>
   );
