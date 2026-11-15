@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./navigation/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Services from "./pages/Services";
 import Realtor from "./pages/Realtor";
 
 function App() {
@@ -92,9 +93,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route
-            path="/services"
-            element={<h1 className="p-10 text-3xl">Services Page</h1>}
-          />
+            path="/services" element={<Services />} />
           <Route
             path="/case-study"
             element={<h1 className="p-10 text-3xl">Case Study Page</h1>}
