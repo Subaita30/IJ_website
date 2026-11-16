@@ -1,10 +1,9 @@
-
 import { Link } from "react-router-dom";
 // import ConsultService from "./consultService";
+import { useEffect, useState, useRef } from "react";
 
 import ij10 from "../assets/ij10.png";
-
-
+import conBG2 from "../assets/conBG2.jpg";
 import consultation from "../assets/consultation.jpg";
 import strategy from "../assets/strategy.jpg";
 import digitalMarketing from "../assets/digitalMarketing.png";
@@ -12,95 +11,103 @@ import development from "../assets/development.png";
 import visual from "../assets/visual.png";
 import event from "../assets/event.jpg";
 
-
-
-
-
 const Services = () => {
+  const servicesOverview = [
+    {
+      title: "One-on-One Consultation",
+      description:
+        "I help entrepreneurs, businesses, and nonprofits streamline their marketing efforts for business growth.",
+      image: consultation,
+      cardStyle: "bg-[#B51F37]",
+    },
+    {
+      title: "Strategic Planning",
+      description:
+        "At Lead Bangladesh, we understand that a well-defined strategy is the foundation of any successful business.",
+      image: strategy,
+      cardStyle: "bg-[#32677A]",
+    },
+    {
+      title: "Digital Marketing",
+      description:
+        "We offer comprehensive digital marketing solutions tailored to help businesses thrive in the digital world.",
+      image: digitalMarketing,
+      cardStyle: "bg-[#223752]",
+    },
+    {
+      title: "App & Web Development",
+      description:
+        "We specialize in crafting intuitive, engaging, and user-friendly apps and websites that elevate your brand’s digital presence.",
+      image: development,
+      cardStyle: "bg-[#223752]",
+    },
+    {
+      title: "Visual Production",
+      description:
+        "We specialize in creating high-impact visual content that brings your brand’s story to life.",
+      image: visual,
+      cardStyle: "bg-[#32677A]",
+    },
+    {
+      title: "Event & Activation",
+      description:
+        "Our event and activation service is designed to create impactful engagements that connect with your audience.",
+      image: event,
+      cardStyle: "bg-[#B51F37]",
+    },
+  ];
 
-const servicesOverview = [
-  {
-    title: "One-on-One Consultation",
-    description:
-      "I help entrepreneurs, businesses, and nonprofits streamline their marketing efforts for business growth.",
-    image: consultation,
-    cardStyle: "bg-[#B51F37]",
-  },
-  {
-    title: "Strategic Planning",
-    description:
-      "At Lead Bangladesh, we understand that a well-defined strategy is the foundation of any successful business.",
-    image: strategy,
-    cardStyle: "bg-[#32677A]",
-  },
-  {
-    title: "Digital Marketing",
-    description:
-      "We offer comprehensive digital marketing solutions tailored to help businesses thrive in the digital world.",
-    image: digitalMarketing,
-    cardStyle: "bg-[#223752]",
-  },
-  {
-    title: "App & Web Development",
-    description:
-      "We specialize in crafting intuitive, engaging, and user-friendly apps and websites that elevate your brand’s digital presence.",
-    image: development,
-    cardStyle: "bg-[#223752]",
-  },
-  {
-    title: "Visual Production",
-    description:
-      "We specialize in creating high-impact visual content that brings your brand’s story to life.",
-    image: visual,
-    cardStyle: "bg-[#32677A]",
-  },
-  {
-    title: "Event & Activation",
-    description:
-      "Our event and activation service is designed to create impactful engagements that connect with your audience.",
-    image: event,
-    cardStyle: "bg-[#B51F37]",
-  },
-];
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      {
+        threshold: 0.3,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
-
       {/* SERVICES HERO */}
       <section className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 lg:pt-8">
-
         <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[#F1F2F4] px-6 py-6 sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-8">
-
           {/* LEFT SIDE: CONTENT */}
           <div className="flex flex-col items-start">
-
             {/* Heading */}
             <h1 className="text-4xl font-extrabold leading-[1.1] tracking-[0.px] sm:text-5xl lg:text-6xl">
-
               ONE VISION.
               <br />
-
               MULTIPLE
               <br />
-
-              <span className="text-[#D2223E]">
-                SOLUTIONS.
-              </span>
-
+              <span className="text-[#D2223E]">SOLUTIONS.</span>
               <br />
-
               LASTING GROWTH.
-
             </h1>
 
             {/* Description */}
             <p className="mt-7 max-w-[540px] text-base leading-7 text-[#223752]/80 sm:text-lg sm:leading-8 lg:mt-9">
-
-              From strategic planning and creative marketing to technology and business development, I bring together the right expertise to help businesses move forward.
-
+              From strategic planning and creative marketing to technology and
+              business development, I bring together the right expertise to help
+              businesses move forward.
             </p>
 
-           
-             {/* BUTTONS */}
+            {/* BUTTONS */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {/* SERVICES BUTTON */}
               <Link
@@ -118,96 +125,309 @@ const servicesOverview = [
                 Let's Talk
               </Link>
             </div>
-
           </div>
 
           {/* RIGHT SIDE: IMAGE */}
           <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
-
             <div className="relative aspect-[4/4.3] overflow-hidden rounded-[22px] sm:aspect-[4/3.5]">
-
               <img
                 src={ij10}
                 alt="Imtiaj Jehad"
                 className="h-full w-full object-cover object-center"
               />
-
             </div>
-
           </div>
-
         </div>
-
       </section>
 
+      {/* SERVICES OVERVIEW */}
+      <section
+        id="services-overview"
+        className="relative mx-auto w-full max-w-[1440px] px-5 py-20 pt-10 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+      >
+        {/* SECTION HEADING */}
+        <div className="mx-auto mb-12 flex max-w-4xl flex-col items-center text-center sm:mb-16">
+          <h2 className="text-4xl font-black leading-[1.1] tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
+            Services That
+            <br />
+            <span className="text-[#D2223E]"> Move You Forward.</span>
+          </h2>
 
-{/* SERVICES OVERVIEW */}
-<section
-  
-  id="services-overview"
-  className="relative mx-auto w-full max-w-[1440px] px-5 py-20 pt-10 sm:px-8 sm:py-24 lg:px-10 lg:py-28"
+          <p className="mt-5 max-w-md text-base leading-7 text-[#223752]/70 sm:text-lg">
+            Solutions for business growth
+          </p>
+        </div>
 
->
- 
+        {/* SERVICE CARDS */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {servicesOverview.map((service) => (
+            <div
+              key={service.title}
+              className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl p-5 text-white sm:min-h-[300px] sm:p-8 lg:min-h-[320px] ${service.cardStyle}`}
+            >
+              {/* PENTAGON-SHAPED IMAGE — UPPER RIGHT */}
+              <div
+                className="absolute -right-1 -top-1 h-[65%] w-[58%] overflow-hidden"
+                style={{
+                  clipPath: "polygon(28% 0, 100% 0, 100% 75%, 55% 100%, 0 45%)",
+                }}
+              >
+                <img
+                  src={service.image}
+                  alt=""
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+              </div>
+              {/* SERVICE TITLE */}
+              <div className="relative z-10 w-[40%] max-w-[220px] min-h-[100px]">
+                <h3 className="text-2xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[30px]">
+                  {service.title}
+                </h3>
+              </div>
 
-  {/* SECTION HEADING */}
-<div className="mx-auto mb-12 flex max-w-4xl flex-col items-center text-center sm:mb-16">
+              {/* SERVICE DESCRIPTION */}
+              <p className="relative z-10 mt-12 max-w-[65%] text-sm leading-6 text-white/90 sm:text-[16px] sm:leading-7">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-  <h2 className="text-4xl font-black leading-[1.1] tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
-    Services That
-    <br/>
-    <span className="text-[#D2223E]"> Move You Forward.</span>
-  </h2>
+      {/*services*/}
+      <section
+        ref={sectionRef}
+        className="bg-[#F9FAFB] px-5 py-16 sm:px-8 lg:px-12"
+      >
+        <div className="mx-auto grid xl:max-w-7xl items-center gap-10 xl:grid-cols-2 xl:gap-16">
+          {/* Left side */}
+          <div className="flex items-center gap-5">
+            <span className="text-[120px] font-bold leading-none text-[#223752] sm:text-[180px]">
+              3
+            </span>
 
-  <p className="mt-5 max-w-md text-base leading-7 text-[#223752]/70 sm:text-lg">
-    Solutions for business growth
-  </p>
+            <div>
+              <h2 className="text-xl lg:text-3xl font-bold text-[#D2223E] xl:text-4xl">
+                Ways I Can Help You
+              </h2>
 
-</div>
+              <p className="mt-5 xl:max-w-md text-justify leading-relaxed text-black">
+                Make your business growth 4x faster or build your brand's
+                sustainability with personalized consulting, creative marketing,
+                and tech services.
+              </p>
+            </div>
+          </div>
 
-  {/* SERVICE CARDS */}
-<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Right side: animated service cards */}
+          <div className="flex flex-col gap-5">
+            {[
+              {
+                title: "One-on-One Consultation",
+                service: "consultation",
+              },
+              {
+                title: "Build A Dedicated Team for You within My Team",
+                service: "dedicated-team",
+              },
+              {
+                title: "Partner as Your Full-Service Marketing Agency",
+                service: "marketing-agency",
+              },
+            ].map((item, index) => (
+              <div
+                className={`group flex min-h-[64px] items-center justify-start text-left sm:justify-center sm:text-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#223752] hover:text-white sm:text-lg ${
+                  isVisible
+                    ? "translate-x-0 opacity-100"
+                    : "translate-x-12 opacity-0"
+                }`}
+                style={{
+                  transitionDelay: isVisible ? `${index * 250}ms` : "0ms",
+                }}
+              >
+                <span className="shrink-0 font-bold text-[#D2223E] transition-colors group-hover:text-white">
+                  →
+                </span>
 
-  {servicesOverview.map((service) => (
-    <div
-      key={service.title}
-      className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl p-5 text-white sm:min-h-[300px] sm:p-8 lg:min-h-[320px] ${service.cardStyle}`}
-    >
+                <span>{item.title}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-     {/* PENTAGON-SHAPED IMAGE — UPPER RIGHT */}
-<div
-  className="absolute -right-1 -top-1 h-[65%] w-[58%] overflow-hidden"
-  style={{
-    clipPath:
-      "polygon(28% 0, 100% 0, 100% 75%, 55% 100%, 0 45%)",
-  }}
->
-  <img
-    src={service.image}
-    alt=""
-    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-  />
-</div>
-      {/* SERVICE TITLE */}
-      <div className="relative z-10 w-[40%] max-w-[220px] min-h-[100px]">
-        <h3 className="text-2xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[30px]">
-          {service.title}
-        </h3>
-      </div>
+      {/* ONE-ON-ONE CONSULTATION SECTION */}
+      <section
+        className="relative isolate overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+        style={{
+          backgroundImage: `url(${conBG2})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+        }}
+      >
+        {/* Background overlay */}
+        <div className="absolute inset-0 -z-10 bg-[#14263D]/65" />
 
-      {/* SERVICE DESCRIPTION */}
-      <p className="relative z-10 mt-12 max-w-[65%] text-sm leading-6 text-white/90 sm:text-[16px] sm:leading-7">
-        {service.description}
-      </p>
+        <div className="relative mx-auto max-w-7xl">
+          {/* Section heading */}
+          <div className="mb-16 text-center lg:mb-24">
+            <h2 className="text-3xl font-black leading-tight text-white sm:text-4xl lg:text-6xl">
+              One-on-One <br />
+              <span className="mt-3 inline-block rounded-md bg-[#B51F37] px-5 py-2 text-white">
+                Consultation
+              </span>
+            </h2>
 
-    </div>
-  ))}
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
+              Get the right guidance, strategies, and creative direction to move
+              your business forward.
+            </p>
+          </div>
 
-</div>
-</section>
+          {/* Consultation layers */}
+          <div className="space-y-8 lg:space-y-12">
+            {[
+              {
+                title: "Marketing & Communications Consultant",
+                duration: "28 Hours / Month · 7 Hours / Week",
+                price: "1,500 CAD",
+                subtitle:
+                  "To assist and guide your marketing team to reach organizational goals.",
+                description:
+                  "I will create a month-long 360-degree marketing strategy, guide the team to achieve the best results from social media platforms, build a sustainable brand identity, and assist in developing methods to maximize outputs from our efforts.",
+                processTitle: "Our approach to working together",
+                process: [
+                  "Conducting an audit",
+                  "Developing a strategy",
+                  "Streamlining communication methods and channels",
+                  "Organizing social media platforms",
+                  "Analyzing targets",
+                  "Creating a step-by-step plan to achieve the targets",
+                  "Executing the plan step-by-step",
+                ],
+              },
+              {
+                title: "Marketing Advisor",
+                duration: "2 Hours / Week",
+                price: "500 CAD / Month",
+                subtitle: (
+                  <>
+                    <span className="text-5xl font-extrabold">
+                      4
+                    </span>
+                    {" Months Contract Minimum"}
+                  </>
+                ),
+                description:
+                  "I offer expert advice to hire and train your marketing team and build a solid strategy to attract more customers/clients. Through weekly advisory sessions, I’ll help you streamline your marketing efforts and create a path to success. Results take time to materialize, and I believe in setting realistic expectations. Your patience and collaboration are key, and I’ll be dedicated to crafting and executing effective marketing plans to ensure success.",
+                processTitle: "",
+                process: [],
+              },
+              {
+                title: "Creative Campaign Planner",
+                duration: "5 Days / Week · Approx. 35–40 Hours",
+                price: "2,500 CAD",
+                subtitle:
+                  "Result-driven campaign planning for multi-channel or 360-degree marketing campaigns.",
+                description:
+                  "As a Creative Campaign Planner, I will develop result-driven and comprehensive campaigns for your business. These campaigns will cover multi-channel or 360-degree marketing strategies to ensure maximum reach and impact. Whether it’s for a product launch, seasonal promotion, or quarterly, half-yearly, or yearly campaigns, my focus will be on creating measurable outcomes and aligning efforts with your goals.",
+                processTitle: "How the process will work",
+                process: [
+                  "Understanding the Objectives",
+                  "Market Research",
+                  "Strategy Development",
+                  "Campaign Theme and Messaging",
+                  "Timeline and Execution Plan",
+                  "Guidance and Supervision",
+                  "Performance Tracking and Optimization",
+                ],
+              },
+              {
+                title: "Paid Media Growth Hacker",
+                duration: "15% of the Media Budget",
+                price: "Minimum Budget: 1,000 USD",
+                subtitle:
+                  "Driving measurable growth through strategic, data-driven paid media campaigns.",
+                description:
+                  "Whether you’re aiming to boost brand awareness, drive traffic, generate leads, or increase sales, I will help you maximize your media budget and achieve significant returns on investment.",
+                processTitle: "How the process will work",
+                process: [
+                  "Understanding Your Goals",
+                  "Audit and Analysis",
+                  "Channel Selection",
+                  "Ad Strategy and Planning",
+                  "Ad Creation and Setup",
+                  "Campaign Launch and Monitoring",
+                  "Optimization",
+                  "Reporting and Insights",
+                ],
+              },
+            ].map((item, index) => {
+              const reversed = index % 2 !== 0;
 
-{/* <ConsultService/> */}
+              return (
+                <div
+                  key={item.title}
+                  className={`grid items-stretch gap-5 lg:grid-cols-2 lg:gap-10 ${
+                    reversed ? "lg:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
+                  {/* Service heading side */}
+                  <div className="flex flex-col justify-center py-6 lg:py-12">
+                    <h3 className="max-w-xl text-3xl font-black uppercase leading-tight text-white sm:text-4xl lg:text-5xl">
+                      {item.title}
+                    </h3>
 
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      <span className="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white/85 sm:text-sm">
+                        {item.duration}
+                      </span>
+
+                      <span className="rounded-full bg-[#D2223E] px-4 py-2 text-xs font-bold text-white sm:text-sm">
+                        {item.price}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Transparent description card */}
+                  <div className="rounded-2xl border border-white/20 bg-white/[0.10] p-6 shadow-xl backdrop-blur-md sm:p-8 lg:p-10">
+                    <h4 className="mb-4 text-lg font-bold leading-snug text-white sm:text-2xl">
+                      {item.subtitle}
+                    </h4>
+
+                    <p className="text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+                      {item.description}
+                    </p>
+
+                    {item.process.length > 0 && (
+                      <div className="mt-7 border-t border-white/20 pt-6">
+                        <h5 className="mb-5 text-sm font-extrabold uppercase tracking-wider text-white">
+                          {item.processTitle}
+                        </h5>
+
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          {item.process.map((step, stepIndex) => (
+                            <div key={step} className="flex items-start gap-3">
+                              <span className="mt-0.5 text-sm font-bold text-white">
+                                {String(stepIndex + 1).padStart(2, "0")}
+                              </span>
+
+                              <p className="text-sm leading-6 text-white/85">
+                                {step}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </main>
   );
 };
