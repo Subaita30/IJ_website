@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+
+import BrandsMarquee from "../components/BrandsMarquee";
+import CTASection from "../components/CTASection";
+import Footer from "../components/Footer";
+
 import {
   Copy,
   BriefcaseBusiness,
@@ -754,7 +759,11 @@ useEffect(() => {
         </div>
       </section>
 
-      
+      {/* Brands Marquee Section */}
+      <BrandsMarquee />
+
+      <CTASection/>
+      <Footer/>
     </main>
   );
 };

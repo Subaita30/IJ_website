@@ -269,7 +269,7 @@
   justify-content: center;
 
   padding: 15px;
-  background: #EEF0F7;
+  background: #c3cae1;
 
   clip-path: polygon(
     25% 0,
@@ -288,7 +288,7 @@
 }
 
 .flower-step:hover {
-  background: #FCE8EC;
+  background: #f9cfd7;
 }
 
 .flower-step-content {
