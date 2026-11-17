@@ -91,6 +91,28 @@ const Services = () => {
     return () => observer.disconnect();
   }, []);
 
+
+  const planRef = useRef<HTMLElement | null>(null);
+const [isPlanVisible, setIsPlanVisible] = useState(false);
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        setIsPlanVisible(true);
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.3 }
+  );
+
+  if (planRef.current) {
+    observer.observe(planRef.current);
+  }
+
+  return () => observer.disconnect();
+}, []);
+
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
@@ -322,9 +344,7 @@ const Services = () => {
                 price: "500 CAD / Month",
                 subtitle: (
                   <>
-                    <span className="text-5xl font-extrabold">
-                      4
-                    </span>
+                    <span className="text-5xl font-extrabold">4</span>
                     {" Months Contract Minimum"}
                   </>
                 ),
@@ -438,125 +458,303 @@ const Services = () => {
         </div>
       </section>
 
-
-{/* WHY I AM THE BEST FIT */}
-<section className="relative overflow-hidden bg-gradient-to-br from-[#F0EFFA] via-[#E9E8F7] to-[#DCE7FA] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-
-  <div className="mx-auto max-w-7xl">
-
-    {/* SECTION HEADING */}
-    <div className="mb-14 text-center sm:mb-16">
-
-      <h2 className="text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
-        Why I Am the{" "}
-        <span className="mt-5 inline-block rounded-md bg-[#D2223E] px-3 py-1">
-          <span className="relative z-10 text-white">Best Fit</span>
-         
-        </span>
-      </h2>
-
-      <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#223752]/75 sm:text-base">
-        A combination of creativity, strategic thinking, and proven
-        experience to help businesses achieve meaningful growth.
-      </p>
-    </div>
-
-    {/* EXPERIENCE CARDS */}
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-      {[
-        {
-          icon: Copy,
-          title: "7,000+ Impactful Copies",
-          description:
-            "Wrote engaging and result-driven copies that connect brands with their audiences.",
-          color: "text-[#D2223E]",
-          iconBg: "bg-[#FCE3E8]",
-        },
-        {
-          icon: BriefcaseBusiness,
-          title: "400+ Brands",
-          description:
-            "Collaborated with brands across diverse industries to support their growth.",
-          color: "text-[#32677A]",
-          iconBg: "bg-[#DCEFF3]",
-        },
-        {
-          icon: Clapperboard,
-          title: "50+ AVs, OVCs & Films",
-          description:
-            "Directed audiovisual productions, online video commercials, and music films.",
-          color: "text-[#7654C8]",
-          iconBg: "bg-[#EAE3FC]",
-        },
-        {
-          icon: ChartNoAxesCombined,
-          title: "$6M+ Ad Budget Managed",
-          description:
-            "Managed and oversaw advertising budgets across Google, Meta, and other digital platforms.",
-          color: "text-[#168B72]",
-          iconBg: "bg-[#D9F4EA]",
-        },
-        {
-          icon: Megaphone,
-          title: "500+ Campaigns",
-          description:
-            "Executed successful marketing campaigns designed to create impact and drive results.",
-          color: "text-[#D2223E]",
-          iconBg: "bg-[#FCE3E8]",
-        },
-        {
-          icon: Globe2,
-          title: "Global Client Experience",
-          description:
-            "Worked with diverse international clients and understood different markets and audiences.",
-          color: "text-[#32677A]",
-          iconBg: "bg-[#DCEFF3]",
-        },
-        {
-          icon: CalendarDays,
-          title: "100+ Events Organized",
-          description:
-            "Organized events with precision, creativity, and attention to every detail.",
-          color: "text-[#7654C8]",
-          iconBg: "bg-[#EAE3FC]",
-        },
-        {
-          icon: Monitor,
-          title: "200+ Websites",
-          description:
-            "Developed engaging and impactful content for websites across different industries.",
-          color: "text-[#168B72]",
-          iconBg: "bg-[#D9F4EA]",
-        },
-      ].map((item) => (
+      {/* PROBLEM SECTION */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#F0F2F8] via-[#F9FAFB] to-[#FCECEF] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        {/* Subtle decorative gradient shades */}
         <div
-          key={item.title}
-          className="group flex min-h-[235px] flex-col items-center rounded-2xl border border-white/70 bg-white/65 px-5 py-7 text-center shadow-[0_8px_24px_rgba(34,55,82,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/90 hover:shadow-[0_16px_32px_rgba(34,55,82,0.16)]"
-        >
-          {/* ICON */}
-          <div
-            className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full ${item.iconBg} ${item.color} transition-transform duration-300 group-hover:scale-110`}
-          >
-            <item.icon size={27} strokeWidth={2.3} />
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-40 top-0 -z-10 h-[400px] w-[400px] rounded-full bg-[#223752]/[0.06] blur-[100px]"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -right-20 -z-10 h-[450px] w-[450px] rounded-full bg-[#D2223E]/[0.07] blur-[120px]"
+        />
+
+        <div className="relative mx-auto max-w-7xl">
+          {/* CENTERED HEADING */}
+          <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
+           
+
+            <h2 className="text-3xl font-black leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
+              The Cost of Marketing
+             
+                <span className="inline-block rounded-md bg-[#D2223E] px-4 py-1 text-white">
+                  Without a Strategy
+                </span>
+              
+            </h2>
+
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#223752]/70 sm:text-base">
+              Without a clear marketing direction, businesses can lose valuable
+              opportunities, waste resources, and struggle to achieve
+              sustainable growth.
+            </p>
           </div>
 
-          {/* BOLD HEADING */}
-          <h3 className="text-lg font-extrabold leading-snug text-[#223752] sm:text-xl">
-            {item.title}
-          </h3>
+          {/* FOUR MARKETING CHALLENGES */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-7">
+            {[
+              {
+                title: "Missing Audience Expectations",
+                description:
+                  "Marketing efforts fail to reach the people who are most likely to become your customers.",
+                number: "01",
+              },
+              {
+                title: "Lack of Strategic Direction",
+                description:
+                  "Without a clear marketing plan, businesses struggle to maintain consistency and achieve their goals.",
+                number: "02",
+              },
+              {
+                title: "Wasted Marketing Budget",
+                description:
+                  "Poor planning and targeting can lead to unnecessary spending and limited returns on marketing investments.",
+                number: "03",
+              },
+              {
+                title: "Substantial Long-Term Losses",
+                description:
+                  "Disconnected marketing activities make it difficult to build a sustainable path towards long-term growth.",
+                number: "04",
+              },
+            ].map((item) => (
+              <div
+                key={item.number}
+                className="group rounded-2xl border border-[#223752]/10 bg-white/70 p-6 shadow-[0_8px_25px_rgba(34,55,82,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D2223E]/25 hover:bg-white hover:shadow-[0_14px_30px_rgba(34,55,82,0.10)] sm:p-8"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <div className="h-1 w-12 rounded-full bg-[#D2223E]" />
 
-          {/* DESCRIPTION */}
-          <p className="mt-2 text-sm leading-6 text-[#223752]/70">
-            {item.description}
-          </p>
+                  <span className="text-sm font-bold tracking-widest text-[#223752]/35">
+                    {item.number}
+                  </span>
+                </div>
+
+                <h3 className="max-w-sm text-xl font-extrabold leading-snug text-[#223752] sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                <p className="mt-4 max-w-lg text-sm leading-7 text-[#223752]/70 sm:text-base">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      ))}
+      </section>
+
+{/* YEARLY STRATEGIC MARKETING PLAN */}
+<section
+  ref={planRef}
+  className="bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+>
+  <div className="mx-auto max-w-7xl">
+
+    <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+
+      {/* LEFT: HEADING AND DESCRIPTION */}
+      <div>
+        <h2 className="max-w-xl text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-5xl">
+          Get a Yearly
+          <span className="mt-2 block">
+            Strategic
+          </span>
+          <span className="text-[#D2223E]">
+            Marketing Plan
+          </span>
+        </h2>
+
+        <p className="mt-7 max-w-lg text-base leading-8 text-[#223752]/80 sm:text-lg">
+          Creating a yearly strategic marketing plan is essential for
+          achieving your business goals, and I’m here to guide and assist
+          you in this process. I will help you identify what needs to be
+          planned, what actions need to be taken, and develop an execution
+          plan for your team.
+        </p>
+
+        <div className="mt-7 h-1 w-16 rounded-full bg-[#D2223E]" />
+      </div>
+
+      {/* RIGHT: FLOWER-SHAPED MARKETING PLAN */}
+      <div
+        className={`marketing-flower ${
+          isPlanVisible ? "is-visible" : ""
+        }`}
+      >
+        {/* CENTRAL ELEMENT */}
+        <div className="marketing-center">
+        
+
+          <h3 className="mt-2 text-xl font-black uppercase leading-tight text-[#223752]">
+            Yearly
+            <span className="block">Marketing</span>
+            <span className="block">Plan</span>
+          </h3>
+        </div>
+
+        {[
+          {
+            number: "01",
+            title: "Understanding the Goal",
+          },
+          {
+            number: "02",
+            title: "Analyzing Competitors",
+          },
+          {
+            number: "03",
+            title: "Individual Planning for ATL, BTL, TTL",
+          },
+          {
+            number: "04",
+            title: "Organizing Social Handles",
+          },
+          {
+            number: "05",
+            title: "Paid Ads, Revenue",
+          },
+          {
+            number: "06",
+            title: "Generating Profit",
+          },
+        ].map((step, index) => (
+          <div
+            key={step.number}
+            className={`flower-step flower-step-${index + 1}`}
+            style={{ animationDelay: `${index * 400}ms` }}
+          >
+            <div className="flower-step-content">
+              <span className="text-3xl font-black text-[#D2223E]">
+                {step.number}
+              </span>
+
+              <h3 className="mt-2 text-base font-extrabold leading-tight text-[#223752] sm:text-lg">
+                {step.title}
+              </h3>
+            </div>
+          </div>
+        ))}
+      </div>
 
     </div>
   </div>
 </section>
 
+      {/* WHY I AM THE BEST FIT */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#F0EFFA] via-[#E9E8F7] to-[#DCE7FA] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          {/* SECTION HEADING */}
+          <div className="mb-14 text-center sm:mb-16">
+            <h2 className="text-3xl font-black leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
+              Why I Am the{" "}
+              <span className="mt-5 inline-block rounded-md bg-[#D2223E] px-3 py-1">
+                <span className="relative z-10 text-white">Best Fit</span>
+              </span>
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#223752]/75 sm:text-base">
+              A combination of creativity, strategic thinking, and proven
+              experience to help businesses achieve meaningful growth.
+            </p>
+          </div>
+
+          {/* EXPERIENCE CARDS */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: Copy,
+                title: "7,000+ Impactful Copies",
+                description:
+                  "Wrote engaging and result-driven copies that connect brands with their audiences.",
+                color: "text-[#D2223E]",
+                iconBg: "bg-[#FCE3E8]",
+              },
+              {
+                icon: BriefcaseBusiness,
+                title: "400+ Brands",
+                description:
+                  "Collaborated with brands across diverse industries to support their growth.",
+                color: "text-[#32677A]",
+                iconBg: "bg-[#DCEFF3]",
+              },
+              {
+                icon: Clapperboard,
+                title: "50+ AVs, OVCs & Films",
+                description:
+                  "Directed audiovisual productions, online video commercials, and music films.",
+                color: "text-[#7654C8]",
+                iconBg: "bg-[#EAE3FC]",
+              },
+              {
+                icon: ChartNoAxesCombined,
+                title: "$6M+ Ad Budget Managed",
+                description:
+                  "Managed digital advertising campaigns across Google, Meta, and other platforms.",
+                color: "text-[#168B72]",
+                iconBg: "bg-[#D9F4EA]",
+              },
+              {
+                icon: Megaphone,
+                title: "500+ Campaigns",
+                description:
+                  "Executed successful marketing campaigns designed to create impact and drive results.",
+                color: "text-[#D2223E]",
+                iconBg: "bg-[#FCE3E8]",
+              },
+              {
+                icon: Globe2,
+                title: "Global Client Experience",
+                description:
+                  "Worked with diverse international clients and understood different markets and audiences.",
+                color: "text-[#32677A]",
+                iconBg: "bg-[#DCEFF3]",
+              },
+              {
+                icon: CalendarDays,
+                title: "100+ Events Organized",
+                description:
+                  "Organized events with precision, creativity, and attention to every detail.",
+                color: "text-[#7654C8]",
+                iconBg: "bg-[#EAE3FC]",
+              },
+              {
+                icon: Monitor,
+                title: "200+ Websites",
+                description:
+                  "Developed engaging and impactful content for websites across different industries.",
+                color: "text-[#168B72]",
+                iconBg: "bg-[#D9F4EA]",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="group flex min-h-[235px] flex-col items-center rounded-2xl border border-white/70 bg-white/65 px-5 py-7 text-center shadow-[0_8px_24px_rgba(34,55,82,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/90 hover:shadow-[0_16px_32px_rgba(34,55,82,0.16)]"
+              >
+                {/* ICON */}
+                <div
+                  className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full ${item.iconBg} ${item.color} transition-transform duration-300 group-hover:scale-110`}
+                >
+                  <item.icon size={27} strokeWidth={2.3} />
+                </div>
+
+                {/* BOLD HEADING */}
+                <h3 className="text-lg font-extrabold leading-snug text-[#223752] sm:text-xl">
+                  {item.title}
+                </h3>
+
+                {/* DESCRIPTION */}
+                <p className="mt-2 text-sm leading-6 text-[#223752]/70">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      
     </main>
   );
 };

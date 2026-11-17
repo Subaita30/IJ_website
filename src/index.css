@@ -247,3 +247,191 @@
   }
 }
 
+
+/* FLOWER CONTAINER */
+.marketing-flower {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* SIX HEXAGON CARDS */
+.flower-step {
+  position: absolute;
+  width: 34%;
+  height: 30%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+  background: #EEF0F7;
+
+  clip-path: polygon(
+    25% 0,
+    75% 0,
+    100% 50%,
+    75% 100%,
+    25% 100%,
+    0 50%
+  );
+
+  opacity: 0;
+  transition: background 0.3s ease;
+
+  /* Keep each hexagon in its own rotated position */
+  transform: translate(-50%, -50%);
+}
+
+.flower-step:hover {
+  background: #FCE8EC;
+}
+
+.flower-step-content {
+  width: 82%;
+  text-align: center;
+}
+
+/* POSITION AND ROTATION OF EACH HEXAGON */
+
+/* TOP */
+.flower-step-1 {
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+/* TOP RIGHT */
+.flower-step-2 {
+  top: 35%;
+  left: 76%;
+  transform: translate(-50%, -50%) rotate(60deg);
+}
+
+/* BOTTOM RIGHT */
+.flower-step-3 {
+  top: 65%;
+  left: 76%;
+  transform: translate(-50%, -50%) rotate(120deg);
+}
+
+/* BOTTOM */
+.flower-step-4 {
+  top: 80%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* BOTTOM LEFT */
+.flower-step-5 {
+  top: 65%;
+  left: 24%;
+  transform: translate(-50%, -50%) rotate(240deg);
+}
+
+/* TOP LEFT */
+.flower-step-6 {
+  top: 35%;
+  left: 24%;
+  transform: translate(-50%, -50%) rotate(300deg);
+}
+
+/* KEEP TEXT UPRIGHT */
+.flower-step-1 .flower-step-content {
+  transform: rotate(0deg);
+}
+
+.flower-step-2 .flower-step-content {
+  transform: rotate(-60deg);
+}
+
+.flower-step-3 .flower-step-content {
+  transform: rotate(-120deg);
+}
+
+.flower-step-4 .flower-step-content {
+  transform: rotate(-180deg);
+}
+
+.flower-step-5 .flower-step-content {
+  transform: rotate(-240deg);
+}
+
+.flower-step-6 .flower-step-content {
+  transform: rotate(-300deg);
+}
+
+/* CENTER TEXT */
+.marketing-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+
+  width: 29%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* SEQUENTIAL ANIMATION */
+.marketing-flower.is-visible .flower-step {
+  animation: flowerReveal 0.7s ease forwards;
+}
+
+@keyframes flowerReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .marketing-flower {
+    max-width: 500px;
+  }
+
+  .flower-step {
+    padding: 10px;
+  }
+
+  .flower-step-content span {
+    font-size: 1.2rem;
+  }
+
+  .flower-step-content h3 {
+    font-size: 0.7rem;
+  }
+
+  .marketing-center {
+    width: 29%;
+  }
+
+  .marketing-center span {
+    font-size: 0.55rem;
+  }
+
+  .marketing-center h3 {
+    font-size: 0.8rem;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .flower-step {
+    opacity: 1;
+    animation: none !important;
+  }
+}
