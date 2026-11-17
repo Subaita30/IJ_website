@@ -51,7 +51,7 @@ function About() {
               {/* SERVICES BUTTON */}
               <Link
                 to="/services"
-                className="rounded-full border border-[#223752]/25 bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:bg-[#223752] hover:text-white sm:text-base"
+                className="rounded-full border border-[#223752] bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:bg-[#223752] hover:text-white sm:text-base"
               >
                 Services
               </Link>
@@ -59,7 +59,7 @@ function About() {
               {/* LET'S TALK BUTTON */}
               <Link
                 to="/contact"
-                className="rounded-full border border-[#223752]/25 bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white sm:text-base"
+                className="rounded-full border border-[#D2223E] bg-[#D2223E]/25 px-6 py-3 text-sm font-semibold text-[#D2223E] transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white sm:text-base"
               >
                 Let's Talk
               </Link>

@@ -96,27 +96,26 @@ const Services = () => {
     return () => observer.disconnect();
   }, []);
 
-
   const planRef = useRef<HTMLElement | null>(null);
-const [isPlanVisible, setIsPlanVisible] = useState(false);
+  const [isPlanVisible, setIsPlanVisible] = useState(false);
 
-useEffect(() => {
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        setIsPlanVisible(true);
-        observer.disconnect();
-      }
-    },
-    { threshold: 0.3 }
-  );
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsPlanVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
 
-  if (planRef.current) {
-    observer.observe(planRef.current);
-  }
+    if (planRef.current) {
+      observer.observe(planRef.current);
+    }
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
@@ -148,7 +147,7 @@ useEffect(() => {
               {/* SERVICES BUTTON */}
               <Link
                 to="/services"
-                className="rounded-full border border-[#223752]/25 bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:bg-[#223752] hover:text-white sm:text-base"
+                className="rounded-full border border-[#223752] bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:bg-[#223752] hover:text-white sm:text-base"
               >
                 Services
               </Link>
@@ -156,7 +155,7 @@ useEffect(() => {
               {/* LET'S TALK BUTTON */}
               <Link
                 to="/contact"
-                className="rounded-full border border-[#223752]/25 bg-transparent px-6 py-3 text-sm font-semibold text-[#223752] transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white sm:text-base"
+                className="rounded-full border border-[#D2223E] bg-[#D2223E]/25 px-6 py-3 text-sm font-semibold text-[#D2223E] transition duration-300 hover:border-[#D2223E] hover:bg-[#D2223E] hover:text-white sm:text-base"
               >
                 Let's Talk
               </Link>
@@ -479,15 +478,11 @@ useEffect(() => {
         <div className="relative mx-auto max-w-7xl">
           {/* CENTERED HEADING */}
           <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
-           
-
             <h2 className="text-3xl font-black leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
               The Cost of Marketing
-             
-                <span className="inline-block rounded-md bg-[#D2223E] px-4 py-1 text-white">
-                  Without a Strategy
-                </span>
-              
+              <span className="inline-block rounded-md bg-[#D2223E] px-4 py-1 text-white">
+                Without a Strategy
+              </span>
             </h2>
 
             <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#223752]/70 sm:text-base">
@@ -550,102 +545,93 @@ useEffect(() => {
         </div>
       </section>
 
-{/* YEARLY STRATEGIC MARKETING PLAN */}
-<section
-  ref={planRef}
-  className="bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
->
-  <div className="mx-auto max-w-7xl">
-
-    <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-
-      {/* LEFT: HEADING AND DESCRIPTION */}
-      <div>
-        <h2 className="max-w-xl text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-5xl">
-          Get a Yearly
-          <span className="mt-2 block">
-            Strategic
-          </span>
-          <span className="text-[#D2223E]">
-            Marketing Plan
-          </span>
-        </h2>
-
-        <p className="mt-7 max-w-lg text-base leading-8 text-[#223752]/80 sm:text-lg">
-          Creating a yearly strategic marketing plan is essential for
-          achieving your business goals, and I’m here to guide and assist
-          you in this process. I will help you identify what needs to be
-          planned, what actions need to be taken, and develop an execution
-          plan for your team.
-        </p>
-
-        <div className="mt-7 h-1 w-16 rounded-full bg-[#D2223E]" />
-      </div>
-
-      {/* RIGHT: FLOWER-SHAPED MARKETING PLAN */}
-      <div
-        className={`marketing-flower ${
-          isPlanVisible ? "is-visible" : ""
-        }`}
+      {/* YEARLY STRATEGIC MARKETING PLAN */}
+      <section
+        ref={planRef}
+        className="bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
       >
-        {/* CENTRAL ELEMENT */}
-        <div className="marketing-center">
-        
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+            {/* LEFT: HEADING AND DESCRIPTION */}
+            <div>
+              <h2 className="max-w-xl text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-5xl">
+                Get a Yearly
+                <span className="mt-2 block">Strategic</span>
+                <span className="text-[#D2223E]">Marketing Plan</span>
+              </h2>
 
-          <h3 className="mt-2 text-xl font-black uppercase leading-tight text-[#223752]">
-            Yearly
-            <span className="block">Marketing</span>
-            <span className="block">Plan</span>
-          </h3>
-        </div>
+              <p className="mt-7 max-w-lg text-base leading-8 text-[#223752]/80 sm:text-lg">
+                Creating a yearly strategic marketing plan is essential for
+                achieving your business goals, and I’m here to guide and assist
+                you in this process. I will help you identify what needs to be
+                planned, what actions need to be taken, and develop an execution
+                plan for your team.
+              </p>
 
-        {[
-          {
-            number: "01",
-            title: "Understanding the Goal",
-          },
-          {
-            number: "02",
-            title: "Analyzing Competitors",
-          },
-          {
-            number: "03",
-            title: "Individual Planning for ATL, BTL, TTL",
-          },
-          {
-            number: "04",
-            title: "Organizing Social Handles",
-          },
-          {
-            number: "05",
-            title: "Paid Ads, Revenue",
-          },
-          {
-            number: "06",
-            title: "Generating Profit",
-          },
-        ].map((step, index) => (
-          <div
-            key={step.number}
-            className={`flower-step flower-step-${index + 1}`}
-            style={{ animationDelay: `${index * 400}ms` }}
-          >
-            <div className="flower-step-content">
-              <span className="text-3xl font-black text-[#D2223E]">
-                {step.number}
-              </span>
+              <div className="mt-7 h-1 w-16 rounded-full bg-[#D2223E]" />
+            </div>
 
-              <h3 className="mt-2 text-base font-extrabold leading-tight text-[#223752] sm:text-lg">
-                {step.title}
-              </h3>
+            {/* RIGHT: FLOWER-SHAPED MARKETING PLAN */}
+            <div
+              className={`marketing-flower ${
+                isPlanVisible ? "is-visible" : ""
+              }`}
+            >
+              {/* CENTRAL ELEMENT */}
+              <div className="marketing-center">
+                <h3 className="mt-2 text-xl font-black uppercase leading-tight text-[#223752]">
+                  Yearly
+                  <span className="block">Marketing</span>
+                  <span className="block">Plan</span>
+                </h3>
+              </div>
+
+              {[
+                {
+                  number: "01",
+                  title: "Understanding the Goal",
+                },
+                {
+                  number: "02",
+                  title: "Analyzing Competitors",
+                },
+                {
+                  number: "03",
+                  title: "Individual Planning for ATL, BTL, TTL",
+                },
+                {
+                  number: "04",
+                  title: "Organizing Social Handles",
+                },
+                {
+                  number: "05",
+                  title: "Paid Ads, Revenue",
+                },
+                {
+                  number: "06",
+                  title: "Generating Profit",
+                },
+              ].map((step, index) => (
+                <div
+                  key={step.number}
+                  className={`flower-step flower-step-${index + 1}`}
+                  style={{ animationDelay: `${index * 400}ms` }}
+                >
+                  <div className="flower-step-content">
+                    <span className="text-3xl font-black text-[#D2223E]">
+                      {step.number}
+                    </span>
+
+                    <h3 className="mt-2 text-base font-bold leading-tight text-[#223752] sm:text-lg">
+                      {step.title}
+                    </h3>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-
-    </div>
-  </div>
-</section>
+        </div>
+      </section>
 
       {/* WHY I AM THE BEST FIT */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F0EFFA] via-[#E9E8F7] to-[#DCE7FA] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
@@ -762,8 +748,8 @@ useEffect(() => {
       {/* Brands Marquee Section */}
       <BrandsMarquee />
 
-      <CTASection/>
-      <Footer/>
+      <CTASection />
+      <Footer />
     </main>
   );
 };
