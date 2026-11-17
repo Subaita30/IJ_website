@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-// import ConsultService from "./consultService";
+import {
+  Copy,
+  BriefcaseBusiness,
+  Clapperboard,
+  ChartNoAxesCombined,
+  Megaphone,
+  Globe2,
+  CalendarDays,
+  Monitor,
+} from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 
 import ij10 from "../assets/ij10.png";
@@ -380,11 +389,11 @@ const Services = () => {
                     </h3>
 
                     <div className="mt-7 flex flex-wrap gap-3">
-                      <span className="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white/85 sm:text-sm">
+                      <span className="rounded-full border border-white/25 px-4 py-2 text-xs font-semibold text-white/85 sm:text-lg">
                         {item.duration}
                       </span>
 
-                      <span className="rounded-full bg-[#D2223E] px-4 py-2 text-xs font-bold text-white sm:text-sm">
+                      <span className="rounded-full bg-[#D2223E] px-4 py-2 text-xs font-bold text-white sm:text-lg">
                         {item.price}
                       </span>
                     </div>
@@ -396,7 +405,7 @@ const Services = () => {
                       {item.subtitle}
                     </h4>
 
-                    <p className="text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+                    <p className="text-sm leading-7 text-white/75 text-justify sm:text-base sm:leading-8">
                       {item.description}
                     </p>
 
@@ -428,6 +437,126 @@ const Services = () => {
           </div>
         </div>
       </section>
+
+
+{/* WHY I AM THE BEST FIT */}
+<section className="relative overflow-hidden bg-gradient-to-br from-[#F0EFFA] via-[#E9E8F7] to-[#DCE7FA] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+
+  <div className="mx-auto max-w-7xl">
+
+    {/* SECTION HEADING */}
+    <div className="mb-14 text-center sm:mb-16">
+
+      <h2 className="text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
+        Why I Am the{" "}
+        <span className="mt-5 inline-block rounded-md bg-[#D2223E] px-3 py-1">
+          <span className="relative z-10 text-white">Best Fit</span>
+         
+        </span>
+      </h2>
+
+      <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#223752]/75 sm:text-base">
+        A combination of creativity, strategic thinking, and proven
+        experience to help businesses achieve meaningful growth.
+      </p>
+    </div>
+
+    {/* EXPERIENCE CARDS */}
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+      {[
+        {
+          icon: Copy,
+          title: "7,000+ Impactful Copies",
+          description:
+            "Wrote engaging and result-driven copies that connect brands with their audiences.",
+          color: "text-[#D2223E]",
+          iconBg: "bg-[#FCE3E8]",
+        },
+        {
+          icon: BriefcaseBusiness,
+          title: "400+ Brands",
+          description:
+            "Collaborated with brands across diverse industries to support their growth.",
+          color: "text-[#32677A]",
+          iconBg: "bg-[#DCEFF3]",
+        },
+        {
+          icon: Clapperboard,
+          title: "50+ AVs, OVCs & Films",
+          description:
+            "Directed audiovisual productions, online video commercials, and music films.",
+          color: "text-[#7654C8]",
+          iconBg: "bg-[#EAE3FC]",
+        },
+        {
+          icon: ChartNoAxesCombined,
+          title: "$6M+ Ad Budget Managed",
+          description:
+            "Managed and oversaw advertising budgets across Google, Meta, and other digital platforms.",
+          color: "text-[#168B72]",
+          iconBg: "bg-[#D9F4EA]",
+        },
+        {
+          icon: Megaphone,
+          title: "500+ Campaigns",
+          description:
+            "Executed successful marketing campaigns designed to create impact and drive results.",
+          color: "text-[#D2223E]",
+          iconBg: "bg-[#FCE3E8]",
+        },
+        {
+          icon: Globe2,
+          title: "Global Client Experience",
+          description:
+            "Worked with diverse international clients and understood different markets and audiences.",
+          color: "text-[#32677A]",
+          iconBg: "bg-[#DCEFF3]",
+        },
+        {
+          icon: CalendarDays,
+          title: "100+ Events Organized",
+          description:
+            "Organized events with precision, creativity, and attention to every detail.",
+          color: "text-[#7654C8]",
+          iconBg: "bg-[#EAE3FC]",
+        },
+        {
+          icon: Monitor,
+          title: "200+ Websites",
+          description:
+            "Developed engaging and impactful content for websites across different industries.",
+          color: "text-[#168B72]",
+          iconBg: "bg-[#D9F4EA]",
+        },
+      ].map((item) => (
+        <div
+          key={item.title}
+          className="group flex min-h-[235px] flex-col items-center rounded-2xl border border-white/70 bg-white/65 px-5 py-7 text-center shadow-[0_8px_24px_rgba(34,55,82,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/90 hover:shadow-[0_16px_32px_rgba(34,55,82,0.16)]"
+        >
+          {/* ICON */}
+          <div
+            className={`mb-4 flex h-14 w-14 items-center justify-center rounded-full ${item.iconBg} ${item.color} transition-transform duration-300 group-hover:scale-110`}
+          >
+            <item.icon size={27} strokeWidth={2.3} />
+          </div>
+
+          {/* BOLD HEADING */}
+          <h3 className="text-lg font-extrabold leading-snug text-[#223752] sm:text-xl">
+            {item.title}
+          </h3>
+
+          {/* DESCRIPTION */}
+          <p className="mt-2 text-sm leading-6 text-[#223752]/70">
+            {item.description}
+          </p>
+        </div>
+      ))}
+
+    </div>
+  </div>
+</section>
+
     </main>
   );
 };

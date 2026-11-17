@@ -40,7 +40,7 @@ const achievements = [
   },
   {
     number: "200+",
-    title: "Websites Created",
+    title: "Website Content Projects",
     description: "Created engaging content for websites across different industries.",
   },
 ];
