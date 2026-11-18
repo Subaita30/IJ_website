@@ -15,8 +15,6 @@ import ij5 from "../assets/ij5.png";
 import ij6 from "../assets/ij6.png";
 
 import { Link } from "react-router-dom";
-import { Users, TrendingUp, Building2 } from "lucide-react";
-import group3_2 from "../assets/group3_2.jpeg";
 
 function Home() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -585,6 +583,7 @@ function Home() {
       {/* END VIDEO PRODUCTION SECTION */}
 
       <ProjectWorks />
+
       <Team/>
 
       

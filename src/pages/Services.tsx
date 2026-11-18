@@ -116,23 +116,45 @@ const Services = () => {
 
     return () => observer.disconnect();
   }, []);
+  const words = ["Growth.", "Visibility.", "Impact.", "Success."];
 
+  const [activeWord, setActiveWord] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveWord((prev) => (prev + 1) % words.length);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
       <section className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 lg:pt-8">
         <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[#F1F2F4] px-6 py-6 sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-8">
           {/* LEFT SIDE: CONTENT */}
-          <div className="flex flex-col items-start">
+          <div className="flex w-full flex-col items-start">
             {/* Heading */}
-            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-[0.px] sm:text-5xl lg:text-6xl">
-              ONE VISION.
+            {/* Heading */}
+            <h1 className="w-full text-4xl font-extrabold leading-[1.1] tracking-normal sm:text-5xl lg:text-6xl">
+              ONE <span className="text-[#D2223E]">VISION</span>
               <br />
-              MULTIPLE
+              <span className="whitespace-nowrap">
+                MULTIPLE <span className="text-[#D2223E]">SOLUTIONS.</span>
+              </span>
               <br />
-              <span className="text-[#D2223E]">SOLUTIONS.</span>
-              <br />
-              LASTING GROWTH.
+              <span className="inline-flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-[0.02em] text-5xl">
+                <span>Lasting</span>
+
+                <span
+                  key={activeWord}
+                  className="inline-block text-[#D2223E] animate-word-change"
+                >
+                  {words[activeWord]}
+                </span>
+              </span>
+            {/* Blended Curved Accent */}
+
             </h1>
 
             {/* Description */}

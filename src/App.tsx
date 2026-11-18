@@ -102,10 +102,7 @@ function App() {
             path="/photo-story"
             element={<h1 className="p-10 text-3xl">Photo Story Page</h1>}
           />
-          <Route
-            path="/blog"
-            element={<h1 className="p-10 text-3xl">Blog Page</h1>}
-          />
+          
           <Route
             path="/contact"
             element={<h1 className="p-10 text-3xl">Contact Page</h1>}

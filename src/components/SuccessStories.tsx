@@ -88,9 +88,9 @@ export default function SuccessStories() {
   };
 
   return (
-    <section className="w-full overflow-hidden bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-16">
+    <section className="w-full overflow-hidden bg-[#F9FAFB] px-5 pb-10 pt-0 sm:py-14 sm:px-8 lg:px-16">
       {/* Section Heading */}
-      <div className="mx-auto mb-14 max-w-7xl text-center">
+      <div className="mx-auto mb-12 max-w-7xl text-center">
         <h2 className="text-3xl font-black uppercase tracking-tight text-[#D2223E] sm:text-5xl lg:text-6xl">
           News
         </h2>
@@ -153,16 +153,16 @@ export default function SuccessStories() {
       </div>
 
       {/* Video Stories */}
-      <div className="mx-auto mt-30 lg:mt-24 max-w-7xl">
+      <div className="mx-auto mt-16 lg:mt-24 max-w-7xl">
         <div className="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="mx-auto mb-14 max-w-7xl translate-y-5 text-center">
+          <div className="mx-auto mb-8 max-w-7xl translate-y-5 text-center">
             <h2 className="text-3xl font-black uppercase text-[#223752] lg:text-6xl">
               Success <span className="text-[#D2223E]">Stories</span>
             </h2>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {videos.map((video) => (
             <div key={video.id} className="group">
               <div className="overflow-hidden rounded-2xl bg-[#223752] shadow-lg">

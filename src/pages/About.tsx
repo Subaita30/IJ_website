@@ -158,7 +158,7 @@ function About() {
       <VentureBrands />
 
       {/* TEAM SECTION */}
-      <section className="relative overflow-hidden bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="relative overflow-hidden bg-transparent px-5 py-10 sm:px-8 lg:px-12 lg:py-15">
         <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* LEFT - GROUP PHOTO */}
           <div className="relative">
@@ -184,7 +184,7 @@ function About() {
               <span className="text-[#D2223E]"> Never Built Alone.</span>
             </h2>
 
-            <p className="mb-8 max-w-xl text-base leading-8 text-[#223752]/75 sm:text-lg">
+            <p className="mb-8 max-w-xl text-base leading-8 text-justify text-[#223752]/75 sm:text-lg">
               Behind every successful brand, creative idea, and growing business
               is a team of passionate people working together to make things
               happen. It's the collaboration, creativity, and shared ambition
@@ -225,7 +225,7 @@ function About() {
             <div>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-[#223752] px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-[#D2223E] hover:shadow-lg"
+                className="inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-[#223752] hover:shadow-lg"
               >
                 Let's Work Together
                 <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">

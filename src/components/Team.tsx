@@ -1,7 +1,7 @@
 
 import group1 from "../assets/group1.jpeg";
 import group4_2 from "../assets/group4_2.png";
-import leadbdgroup from "../assets/leadbdgroup.jpeg";
+import leadteam from "../assets/leadteam.jpeg";
 import group2 from "../assets/group2.jpeg";
 
 const Team = () => {
@@ -44,7 +44,7 @@ const Team = () => {
               Bigger Possibilities.
             </h3>
 
-            <p className="text-sm leading-7 text-[#223752]/75 sm:text-base">
+            <p className="text-sm leading-7 text-justify text-[#223752]/75 sm:text-base">
               Every journey is shaped by the people we meet, the teams we
               build, and the experiences we share. I've had the opportunity to
               work alongside talented individuals and dedicated teams who turn
@@ -64,7 +64,7 @@ const Team = () => {
           {/* PHOTO 4 - BOTTOM LEFT */}
           <div className="group relative min-h-[200px] overflow-hidden rounded-2xl sm:min-h-[250px] lg:col-span-2">
             <img
-              src={leadbdgroup}
+              src={leadteam}
               alt="Team members working together"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
