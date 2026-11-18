@@ -13,8 +13,9 @@ import ij_about from "../assets/ij_about.jpg";
 import ij5 from "../assets/ij5.png";
 import ij6 from "../assets/ij6.png";
 
-
 import { Link } from "react-router-dom";
+import { Users, TrendingUp, Building2 } from "lucide-react";
+import group3_2 from "../assets/group3_2.jpeg";
 
 function Home() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -161,7 +162,7 @@ function Home() {
             <div
               className={`absolute bottom-3 right-5 z-10 text-right transition-all duration-700 ease-out max-sm:right-5 max-sm:top-auto max-sm:bottom-0 sm:right-8 lg:bottom-75 lg:right-15 xl:bottom-55 xl:right-35 ${
                 heroLoaded
-                  ? "translate-y-0 opacity-100 delay-500"
+                  ? "translate-y-0 opacity-100 delay-400"
                   : "translate-y-8 opacity-0"
               }`}
             >
@@ -584,10 +585,88 @@ function Home() {
 
       <ProjectWorks />
 
+      {/* TEAM SECTION */}
+      <section className="relative overflow-hidden bg-transparent px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          {/* LEFT - GROUP PHOTO */}
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-[24px] border-[4px] border-[#223752]/10">
+              <img
+                src={group3_2}
+                alt="Imtiaj Jehad's team"
+                className="h-[320px] w-full object-cover sm:h-[430px] lg:h-[470px]"
+              />
+
+              {/* Subtle image overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/20 via-transparent to-transparent" />
+            </div>
+
+            {/* Decorative accent */}
+            <div className="absolute -bottom-4 -left-4 -z-10 h-28 w-28 rounded-full bg-[#D2223E]/10 blur-2xl" />
+          </div>
+
+          {/* RIGHT - CONTENT */}
+          <div className="flex flex-col justify-center">
+            <h2 className="mb-6 text-3xl font-extrabold leading-tight text-[#223752] sm:text-4xl lg:text-5xl">
+              Great Results Are
+              <span className="text-[#D2223E]"> Never Built Alone.</span>
+            </h2>
+
+            <p className="mb-8 max-w-xl text-base leading-8 text-[#223752]/75 sm:text-lg">
+              Behind every successful brand, creative idea, and growing business
+              is a team of passionate people working together to make things
+              happen. It's the collaboration, creativity, and shared ambition
+              that turn great ideas into meaningful results.
+            </p>
+
+            {/* TEAM HIGHLIGHTS */}
+            <div className="mb-9 flex flex-col gap-5">
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D2223E]/10">
+                  <Users size={21} className="text-[#D2223E]" />
+                </div>
+                <span className="font-semibold text-[#223752]">
+                  Creative Minds.
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D2223E]/10">
+                  <TrendingUp size={21} className="text-[#D2223E]" />
+                </div>
+                <span className="font-semibold text-[#223752]">
+                  Collaborative Execution.
+                </span>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D2223E]/10">
+                  <Building2 size={21} className="text-[#D2223E]" />
+                </div>
+                <span className="font-semibold text-[#223752]">
+                  Shared Ambition.
+                </span>
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-3 rounded-full bg-[#223752] px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-[#D2223E] hover:shadow-lg"
+              >
+                Let's Work Together
+                <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
       <SuccessStories />
 
-      
-      <CTASection/>
+      <CTASection />
       <Footer />
     </main>
   );
