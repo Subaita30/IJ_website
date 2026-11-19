@@ -293,7 +293,7 @@ const Services = () => {
       {/*services*/}
       <section
         ref={sectionRef}
-        className="bg-[#F9FAFB] px-5 py-16 sm:px-8 lg:px-12"
+        className="bg-[#F9FAFB] px-5 py-7 sm:py-14 sm:px-8 lg:px-12"
       >
         <div className="mx-auto grid xl:max-w-7xl items-center gap-10 xl:grid-cols-2 xl:gap-16">
           {/* Left side */}
