@@ -127,6 +127,9 @@ const Services = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+
+
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
@@ -134,16 +137,16 @@ const Services = () => {
         <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[#F1F2F4] px-6 py-6 sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-8">
           {/* LEFT SIDE: CONTENT */}
           <div className="flex w-full flex-col items-start">
+           
             {/* Heading */}
-            {/* Heading */}
-            <h1 className="w-full text-4xl font-extrabold leading-[1.1] tracking-normal sm:text-5xl lg:text-6xl">
+            <h1 className="w-full text-4xl font-extrabold leading-[1.1] tracking-normal  lg:text-6xl">
               ONE <span className="text-[#D2223E]">VISION</span>
               <br />
-              <span className="whitespace-nowrap">
+              <span className="sm:whitespace-nowrap">
                 MULTIPLE <span className="text-[#D2223E]">SOLUTIONS.</span>
               </span>
               <br />
-              <span className="inline-flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-[0.02em] text-5xl">
+              <span className="inline-flex flex-wrap items-baseline gap-x-2 font-extrabold tracking-[0.02em] text-3xl lg:text-5xl">
                 <span>Lasting</span>
 
                 <span
@@ -204,7 +207,7 @@ const Services = () => {
       >
         {/* SECTION HEADING */}
         <div className="mx-auto mb-12 flex max-w-4xl flex-col items-center text-center sm:mb-16">
-          <h2 className="text-4xl font-black leading-[1.1] tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
             Services That
             <br />
             <span className="text-[#D2223E]"> Move You Forward.</span>
@@ -237,7 +240,7 @@ const Services = () => {
               </div>
               {/* SERVICE TITLE */}
               <div className="relative z-10 w-[40%] max-w-[220px] min-h-[100px]">
-                <h3 className="text-2xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[30px]">
+                <h3 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[30px]">
                   {service.title}
                 </h3>
               </div>
@@ -430,7 +433,7 @@ const Services = () => {
                 >
                   {/* Service heading side */}
                   <div className="flex flex-col justify-center py-6 lg:py-12">
-                    <h3 className="max-w-xl text-3xl font-black uppercase leading-tight text-white sm:text-4xl lg:text-5xl">
+                    <h3 className="max-w-xl text-2xl font-black uppercase leading-tight text-white sm:text-3xl lg:text-5xl">
                       {item.title}
                     </h3>
 
@@ -502,7 +505,7 @@ const Services = () => {
           <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
             <h2 className="text-3xl font-black leading-tight text-[#223752] sm:text-4xl lg:text-6xl">
               The Cost of Marketing
-              <span className="inline-block rounded-md bg-[#D2223E] px-4 py-1 text-white">
+              <span className="mt-2 inline-block rounded-md bg-[#D2223E] px-4 py-1 text-white">
                 Without a Strategy
               </span>
             </h2>
@@ -558,7 +561,7 @@ const Services = () => {
                   {item.title}
                 </h3>
 
-                <p className="mt-4 max-w-lg text-sm leading-7 text-[#223752]/70 sm:text-base">
+                <p className="mt-4 max-w-lg text-sm leading-7 text-justify text-[#223752]/70 sm:text-base">
                   {item.description}
                 </p>
               </div>
@@ -578,11 +581,11 @@ const Services = () => {
             <div>
               <h2 className="max-w-xl text-3xl font-black uppercase leading-tight text-[#223752] sm:text-4xl lg:text-5xl">
                 Get a Yearly
-                <span className="mt-2 block">Strategic</span>
-                <span className="text-[#D2223E]">Marketing Plan</span>
+                <span className="block">Strategic</span>
+                <span className="block text-[#D2223E]">Marketing Plan</span>
               </h2>
 
-              <p className="mt-7 max-w-lg text-base leading-8 text-[#223752]/80 sm:text-lg">
+              <p className="mt-7 max-w-lg text-base text-justify leading-8 text-[#223752]/80 sm:text-lg">
                 Creating a yearly strategic marketing plan is essential for
                 achieving your business goals, and I’m here to guide and assist
                 you in this process. I will help you identify what needs to be
@@ -644,7 +647,7 @@ const Services = () => {
                       {step.number}
                     </span>
 
-                    <h3 className="mt-2 text-base font-bold leading-tight text-[#223752] sm:text-lg">
+                    <h3 className="mt-2 text-sm font-semibold sm:font-bold leading-tight text-[#223752] sm:text-lg">
                       {step.title}
                     </h3>
                   </div>
