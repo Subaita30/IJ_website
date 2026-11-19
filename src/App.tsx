@@ -4,7 +4,7 @@ import Navbar from "./navigation/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
-import Realtor from "./pages/Realtor";
+
 
 function App() {
   const location = useLocation();
@@ -107,7 +107,7 @@ function App() {
             path="/contact"
             element={<h1 className="p-10 text-3xl">Contact Page</h1>}
           />
-          <Route path="/realtor" element={<Realtor />} />
+          
           <Route
             path="*"
             element={<h1 className="p-10 text-3xl">404 - Page Not Found</h1>}

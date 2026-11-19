@@ -9,7 +9,6 @@ const navItems = [
   { label: "Services", path: "/services" },
   { label: "Case Study", path: "/case-study" },
   { label: "Photo Story", path: "/photo-story" },
-  { label: "Realtor", path: "/realtor" },
   { label: "Contact", path: "/contact" },
 ];
 

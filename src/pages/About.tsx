@@ -17,7 +17,7 @@ import ij9 from "../assets/ij9.png";
 import ij_about from "../assets/ij_about.jpg";
 
 import { Users, TrendingUp, Building2 } from "lucide-react";
-import group3_2 from "../assets/group3_2.jpeg";
+import group3 from "../assets/group3.jpeg";
 
 function About() {
   const aboutHeroRef = useRef<HTMLElement | null>(null);
@@ -162,11 +162,11 @@ function About() {
         <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* LEFT - GROUP PHOTO */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-[24px] border-[4px] border-[#223752]/10">
+            <div className="relative overflow-hidden rounded-xl border-[4px] border-[#223752]/10">
               <img
-                src={group3_2}
+                src={group3}
                 alt="Imtiaj Jehad's team"
-                className="h-[320px] w-full object-cover sm:h-[430px] lg:h-[470px]"
+                className="h-[200px] w-full sm:h-[430px] object-cover lg:h-[470px]"
               />
 
               {/* Subtle image overlay */}
