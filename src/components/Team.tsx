@@ -1,7 +1,7 @@
 
 import group1 from "../assets/group1.jpeg";
 import group4_2 from "../assets/group4_2.png";
-import leadteam from "../assets/leadteam.jpeg";
+import leadbdgroup from "../assets/leadbdgroup.jpeg";
 import group2 from "../assets/group2.jpeg";
 
 const Team = () => {
@@ -57,16 +57,16 @@ const Team = () => {
             <img
               src={group4_2}
               alt="Team gathering"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
             />
           </div>
 
           {/* PHOTO 4 - BOTTOM LEFT */}
           <div className="group relative min-h-[200px] overflow-hidden rounded-2xl sm:min-h-[250px] lg:col-span-2">
             <img
-              src={leadteam}
+              src={leadbdgroup}
               alt="Team members working together"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/35 to-transparent" />
           </div>

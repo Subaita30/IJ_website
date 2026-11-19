@@ -29,43 +29,72 @@ const Services = () => {
   const servicesOverview = [
     {
       title: "One-on-One Consultation",
-      description:
-        "I help entrepreneurs, businesses, and nonprofits streamline their marketing efforts for business growth.",
+      services: [
+        "Marketing & Communications Consultant",
+        "Marketing Advisor",
+        "Creative Campaign Planner",
+        "Paid Media Growth Hacker",
+      ],
       image: consultation,
       cardStyle: "bg-[#B51F37]",
     },
     {
       title: "Strategic Planning",
-      description:
-        "At Lead Bangladesh, we understand that a well-defined strategy is the foundation of any successful business.",
+      services: [
+        "Business Strategy & Planning",
+        "Marketing Strategy",
+        "Business Development",
+        "Growth Planning",
+        "Market Research",
+      ],
       image: strategy,
       cardStyle: "bg-[#32677A]",
     },
     {
       title: "Digital Marketing",
-      description:
-        "We offer comprehensive digital marketing solutions tailored to help businesses thrive in the digital world.",
+      services: [
+        "Social Media Marketing",
+        "Paid Advertising",
+        "SEO & Performance Optimization",
+        "Digital Campaign Management",
+        "Marketing Analytics",
+      ],
       image: digitalMarketing,
       cardStyle: "bg-[#223752]",
     },
     {
-      title: "App & Web Development",
-      description:
-        "We specialize in crafting intuitive, engaging, and user-friendly apps and websites that elevate your brand’s digital presence.",
+      title: "Web & App Development",
+      services: [
+        "Website Design & Development",
+        "User Experience (UX) & Interface (UI)",
+        "E-commerce Solutions",
+        "Web Application Development",
+        "Ongoing Support & Maintenance",
+      ],
       image: development,
       cardStyle: "bg-[#223752]",
     },
     {
       title: "Visual Production",
-      description:
-        "We specialize in creating high-impact visual content that brings your brand’s story to life.",
+      services: [
+        "Commercial Photography",
+        "Video Production",
+        "Promotional Videos",
+        "Social Media Content",
+        "Creative Storytelling",
+      ],
       image: visual,
       cardStyle: "bg-[#32677A]",
     },
     {
       title: "Event & Activation",
-      description:
-        "Our event and activation service is designed to create impactful engagements that connect with your audience.",
+      services: [
+        "Event Planning & Management",
+        "Brand Activation",
+        "Corporate Events",
+        "Product Launches",
+        "Promotional Campaigns",
+      ],
       image: event,
       cardStyle: "bg-[#B51F37]",
     },
@@ -128,8 +157,6 @@ const Services = () => {
     return () => clearInterval(interval);
   }, []);
 
-
-
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
@@ -137,7 +164,6 @@ const Services = () => {
         <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[#F1F2F4] px-6 py-6 sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-8">
           {/* LEFT SIDE: CONTENT */}
           <div className="flex w-full flex-col items-start">
-           
             {/* Heading */}
             <h1 className="w-full text-4xl font-extrabold leading-[1.1] tracking-normal  lg:text-6xl">
               ONE <span className="text-[#D2223E]">VISION</span>
@@ -156,8 +182,7 @@ const Services = () => {
                   {words[activeWord]}
                 </span>
               </span>
-            {/* Blended Curved Accent */}
-
+              {/* Blended Curved Accent */}
             </h1>
 
             {/* Description */}
@@ -223,7 +248,7 @@ const Services = () => {
           {servicesOverview.map((service) => (
             <div
               key={service.title}
-              className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-xl p-5 text-white sm:min-h-[300px] sm:p-8 lg:min-h-[320px] ${service.cardStyle}`}
+              className={`group relative flex min-h-[280px] flex-col justify-start overflow-hidden rounded-xl p-5 text-white sm:min-h-[300px] sm:p-8 lg:min-h-[320px] ${service.cardStyle}`}
             >
               {/* PENTAGON-SHAPED IMAGE — UPPER RIGHT */}
               <div
@@ -239,16 +264,27 @@ const Services = () => {
                 />
               </div>
               {/* SERVICE TITLE */}
-              <div className="relative z-10 w-[40%] max-w-[220px] min-h-[100px]">
-                <h3 className="text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-[30px]">
+              <div className="relative z-10 mt-5 ml-1 w-[30%] max-w-[220px] sm:mt-7 sm:ml-2 lg:h-[120px]">
+                <h3
+                  className={`text-xl font-bold leading-tight tracking-tight sm:text-2xl ${
+                    service.title === "WEB & APP DEVELOPMENT"
+                      ? "lg:text-[26px]"
+                      : "lg:text-[30px]"
+                  }`}
+                >
                   {service.title}
                 </h3>
               </div>
 
-              {/* SERVICE DESCRIPTION */}
-              <p className="relative z-10 mt-12 max-w-[65%] text-sm leading-6 text-white/90 sm:text-[16px] sm:leading-7">
-                {service.description}
-              </p>
+              {/* SERVICE LIST */}
+              <ul className="relative z-10 mt-8 max-w-[65%] space-y-0 text-sm leading-6 text-white/95 sm:mt-10 sm:max-w-[70%] sm:text-[15px] sm:leading-7">
+                {service.services.map((item, index) => (
+                  <li key={index} className="flex items-start gap-2">
+                    <span className="mt-1 text-white">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
