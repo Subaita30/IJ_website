@@ -51,7 +51,7 @@ const projects = [
   },
   {
     id: "05",
-    image: AWU,
+    image: microlife,
     alt: "Creative branding project",
     size: "project-card-wide",
     position:
@@ -69,7 +69,7 @@ const projects = [
   },
   {
     id: "07",
-    image: microlife,
+    image: AWU, 
     alt: "Additional branding project",
     size: "project-card-wide",
     position:
@@ -168,19 +168,24 @@ export default function ProjectWorks() {
           {/* CAROUSEL FRAME */}
           <div className="project-carousel relative mx-auto">
             {projects.map((project, index) => {
-              // Calculate position relative to the active project
-              let distance = index - activeIndex;
+            // Calculate position relative to the active project
+let distance = index - activeIndex;
 
-              // Wrap projects around the carousel
-              if (distance > 2) {
-                distance -= projects.length;
-              }
+// Dynamically wrap projects around the carousel
+const totalProjects = projects.length;
 
-              if (distance < -2) {
-                distance += projects.length;
-              }
+if (distance > totalProjects / 2) {
+  distance -= totalProjects;
+} else if (distance < -totalProjects / 2) {
+  distance += totalProjects;
+}
 
-              const isCenter = distance === 0;
+const isCenter = distance === 0;
+
+// Show only 5 projects at a time
+if (Math.abs(distance) > 2) {
+  return null;
+}
 
               return (
                 <Link

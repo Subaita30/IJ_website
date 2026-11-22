@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 const usefulLinks = [
@@ -8,21 +7,18 @@ const usefulLinks = [
   { name: "Case Studies", path: "/case-study" },
   { name: "Photo Story", path: "/photo-story" },
   { name: "Blog", path: "/blog" },
-  { name: "Contact", path: "/contact" }, 
+  { name: "Contact", path: "/contact" },
 ];
 
 export default function Footer() {
   return (
     <footer
-    id="site-footer"
-    className="relative w-full overflow-hidden bg-[#223752] text-white"
+      id="site-footer"
+      className="relative w-full overflow-hidden bg-[#223752] text-white"
     >
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-14 sm:px-10 lg:px-16">
-
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 gap-12 pb-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_0.6fr] lg:gap-16">
-
+        <div className="grid grid-cols-1 gap-10 pb-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_0.6fr] lg:gap-16">
           {/* Profile and Organizations */}
           <div>
             <h2 className="text-3xl font-black uppercase tracking-tight sm:text-4xl">
@@ -33,8 +29,7 @@ export default function Footer() {
               Creative Marketing Professional
             </p>
 
-            <div className="mt-5 space-y-7 sm:mt-10">
-
+            <div className="mt-5 space-y-3 sm:mt-10 sm:space-y-7">
               {/* Lead Bangladesh */}
               <div>
                 <p className="text-sm font-semibold text-white">
@@ -74,30 +69,25 @@ export default function Footer() {
                 </p>
 
                 <a
-                  
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-1 inline-block text-sm text-gray-400"
                 >
-                  Team Chittagong 
+                  Team Chittagong
                 </a>
               </div>
-
             </div>
           </div>
 
           {/* Address */}
           <div>
-            <h3 className="mb-8 text-sm font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-white">
               Address
             </h3>
 
-            <div className="mt-5 space-y-7 sm:mt-10">
-
+            <div className="mt-5 space-y-3 sm:mt-10 sm:space-y-7">
               <div>
-                <p className="mb-2 text-sm font-semibold text-white">
-                  Canada
-                </p>
+                <p className="mb-2 text-sm font-semibold text-white">Canada</p>
 
                 <p className="max-w-sm text-sm leading-7 text-gray-400">
                   136 Bonaventure Ave,
@@ -112,30 +102,23 @@ export default function Footer() {
                 </p>
 
                 <p className="text-sm leading-7 text-gray-400">
-                  <span className="font-medium text-gray-300">
-                    Chittagong:
-                  </span>
+                  <span className="font-medium text-gray-300">Chittagong:</span>
                   <br />
-                  O.R. Nizam Road, Road 1,
-                  House 8, GEC.
+                  O.R. Nizam Road, Road 1, House 8, GEC.
                 </p>
 
-                <p className="mt-4 text-sm leading-7 text-gray-400">
-                  <span className="font-medium text-gray-300">
-                    Dhaka:
-                  </span>
+                <p className="mt-2 text-sm leading-7 text-gray-400">
+                  <span className="font-medium text-gray-300">Dhaka:</span>
                   <br />
-                  House 751 (Lift: 2), Road 11,
-                  Avenue 04, Mirpur DOHS.
+                  House 751 (Lift: 2), Road 11, Avenue 04, Mirpur DOHS.
                 </p>
               </div>
-
             </div>
           </div>
 
           {/* Useful Links */}
           <div>
-            <h3 className="mb-8 text-sm font-semibold uppercase tracking-[0.2em] text-white">
+            <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.2em] text-white">
               Useful Links
             </h3>
 
@@ -152,12 +135,10 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
         </div>
 
         {/* Divider and Get Started Button */}
         <div className="relative border-t border-white/30 pt-7 pb-0">
-
           <Link
             to="/services"
             className="absolute -top-5 right-0 rounded-full bg-white px-7 py-2 text-sm font-semibold text-black transition duration-300 hover:bg-[#D2223E] hover:text-white"
@@ -166,27 +147,23 @@ export default function Footer() {
           </Link>
 
           <div className="flex items-start justify-end">
-              <Link
-                to="/contact"
-                className="text-sm text-gray-400 transition hover:text-white"
-              >
-                Let's Talk ↗
-              </Link>
-            </div>
-
+            <Link
+              to="/contact"
+              className="text-sm text-gray-400 transition hover:text-white"
+            >
+              Let's Talk ↗
+            </Link>
+          </div>
         </div>
 
-        
         {/* Oversized Footer Name */}
-        <div className="relative mt-0 h-[clamp(75px,17vw,230px)] overflow-hidden flex justify-center">
-
-          <h2 className="absolute bottom-[-0.02em] left-1/2 -translate-x-1/2 sm:pr-5 whitespace-nowrap text-[clamp(3rem,11vw,13rem)] sm:text-[clamp(4rem,13vw,13rem)] font-black uppercase leading-[0.8] tracking-[-0.07em] text-[#cf364f]">
+        <div className="relative mt-0 flex h-[clamp(40px,17vw,300px)] sm:h-[clamp(75px,17vw,230px)] justify-center overflow-hidden">
+          <h2 className="absolute bottom-[-0.02em] left-1/2 z-0 -translate-x-1/2 scale-x-[0.80] sm:scale-x-[0.98] whitespace-nowrap text-[clamp(3.5rem,14vw,7rem)] font-black uppercase leading-[0.8] tracking-[-0.04em] text-[#cf364f] drop-shadow-[0_2px_4px_rgba(0,0,0,0.06)] sm:pr-5 sm:text-[clamp(4rem,13vw,13rem)] sm:tracking-[-0.07em] sm:drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)]">
             IMTIAJ JEHAD
           </h2>
-
+          {/* Bottom fading effect */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#223752]/35 to-[#223752] sm:h-16 sm:via-[#223752]/70" />
         </div>
-
-
       </div>
     </footer>
   );
