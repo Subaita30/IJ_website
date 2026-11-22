@@ -6,6 +6,10 @@ import jeansFellow from "../assets/jeansFellow.jpg";
 import BSRM from "../assets/BSRM.jpg";
 import gravity from "../assets/gravity.webp";
 import AWU from "../assets/AWU.jpg";
+import friolento from "../assets/friolento.webp";
+import microlife from "../assets/microlife.webp";
+import buildTest from "../assets/buildTest.webp";
+
 import CSbg from "../assets/CSbg.avif";
 
 const projects = [
@@ -53,6 +57,33 @@ const projects = [
     position:
       "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
     delay: "1000ms",
+  },
+    {
+    id: "06",
+    image: friolento,
+    alt: "Additional marketing project",
+    size: "project-card-wide",
+    position:
+      "left-[2%] top-[35%] w-[48%] rotate-[-12deg] sm:left-[3%] sm:top-[35%] sm:w-[35%]",
+    delay: "1250ms",
+  },
+  {
+    id: "07",
+    image: microlife,
+    alt: "Additional branding project",
+    size: "project-card-wide",
+    position:
+      "right-[8%] top-[20%] w-[46%] rotate-[-7deg] sm:left-[36%] sm:top-[23%] sm:w-[42%]",
+    delay: "1500ms",
+  },
+  {
+    id: "08",
+    image: buildTest,
+    alt: "Additional creative project",
+    size: "project-card-wide",
+    position:
+      "right-[4%] top-[48%] w-[48%] rotate-[7deg] sm:right-[3%] sm:top-[37%] sm:w-[33%]",
+    delay: "1750ms",
   },
 ];
 
