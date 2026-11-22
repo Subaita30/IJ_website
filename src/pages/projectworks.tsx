@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import project1 from "../assets/project1.jpg";
-import project2 from "../assets/project2.jpg";
-import project3 from "../assets/project3.jpg";
-import project4 from "../assets/project4.jpg";
-import project5 from "../assets/project5.jpg";
+import jeansFellow from "../assets/jeansFellow.jpg";
+import BSRM from "../assets/BSRM.jpg";
+import gravity from "../assets/gravity.webp";
+import AWU from "../assets/AWU.jpg";
 import CSbg from "../assets/CSbg.avif";
 
 const projects = [
@@ -20,7 +20,7 @@ const projects = [
   },
   {
     id: "02",
-    image: project2,
+    image: jeansFellow,
     alt: "Billance project",
     size: "project-card-wide",
     position:
@@ -29,7 +29,7 @@ const projects = [
   },
   {
     id: "03",
-    image: project3,
+    image: BSRM,
     alt: "Brand growth campaign",
     size: "project-card-wide",
     position:
@@ -38,7 +38,7 @@ const projects = [
   },
   {
     id: "04",
-    image: project4,
+    image: gravity,
     alt: "Digital marketing project",
     size: "project-card-wide",
     position:
@@ -47,7 +47,7 @@ const projects = [
   },
   {
     id: "05",
-    image: project5,
+    image: AWU,
     alt: "Creative branding project",
     size: "project-card-wide",
     position:
