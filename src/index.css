@@ -432,3 +432,22 @@
 .animate-word-change {
   animation: wordChange 0.5s ease-out;
 }
+
+/* MOBILE SCROLL-TRIGGERED RED GLOW */
+@media (max-width: 767px) {
+  .problem-card {
+    transition:
+      box-shadow 0.5s ease,
+      border-color 0.5s ease,
+      background-color 0.5s ease;
+  }
+
+  .problem-card.is-glowing {
+    border-color: rgba(210, 34, 62, 0.45);
+    background-color: #ffffff;
+    box-shadow:
+      0 0 12px rgba(210, 34, 62, 0.16),
+      0 0 30px rgba(210, 34, 62, 0.12),
+      0 12px 30px rgba(34, 55, 82, 0.08);
+  }
+}

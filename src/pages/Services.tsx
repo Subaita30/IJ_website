@@ -156,7 +156,36 @@ const Services = () => {
 
     return () => clearInterval(interval);
   }, []);
+  
+  useEffect(() => {
+  const isMobile = window.matchMedia("(max-width: 767px)");
 
+  if (!isMobile.matches) return;
+
+  const cards = document.querySelectorAll(".problem-card");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          cards.forEach((card) => {
+            card.classList.remove("is-glowing");
+          });
+
+          entry.target.classList.add("is-glowing");
+        }
+      });
+    },
+    {
+      rootMargin: "-49% 0px -49% 0px",
+      threshold: 0,
+    }
+  );
+
+  cards.forEach((card) => observer.observe(card));
+
+  return () => observer.disconnect();
+}, []);
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
@@ -583,7 +612,7 @@ const Services = () => {
             ].map((item) => (
               <div
                 key={item.number}
-                className="group rounded-2xl border border-[#223752]/10 bg-white/70 p-6 shadow-[0_8px_25px_rgba(34,55,82,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D2223E]/25 hover:bg-white hover:shadow-[0_14px_30px_rgba(34,55,82,0.10)] sm:p-8"
+                className="problem-card group rounded-2xl border border-[#223752]/10 bg-white/70 p-6 shadow-[0_8px_25px_rgba(34,55,82,0.06)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#D2223E]/25 hover:bg-white hover:shadow-[0_14px_30px_rgba(34,55,82,0.10)] sm:p-8"
               >
                 <div className="mb-5 flex items-center justify-between">
                   <div className="h-1 w-12 rounded-full bg-[#D2223E]" />
