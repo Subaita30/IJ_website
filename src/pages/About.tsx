@@ -15,6 +15,7 @@ import ij7 from "../assets/ij7.png";
 import ij8 from "../assets/ij8.jpg";
 import ij9_2 from "../assets/ij9_2.png";
 import ij_about from "../assets/ij_about.jpg";
+import CSbg from "../assets/CSbg.avif";
 
 import { Users, TrendingUp, Building2 } from "lucide-react";
 import group3 from "../assets/group3.jpeg";
@@ -318,9 +319,7 @@ function About() {
       <div className="mt-10 sm:mt-0">
         <SuccessStories />
       </div>
-      
 
-      
       {/* CTA SECTION */}
       <section
         ref={aboutCtaRef}
@@ -330,14 +329,22 @@ function About() {
           className="
       relative mx-auto grid w-full max-w-[1300px]
       min-h-[560px] grid-cols-1 items-center
-      overflow-hidden rounded-[28px]
+      overflow-hidden rounded-2xl
       border border-white/20
-      bg-gradient-to-br from-[#375476] via-[#365072] to-[#132641]
+      bg-[#132641] md:bg-gradient-to-br md:from-[#375476] md:via-[#365072] md:to-[#132641]
       shadow-[0_20px_35px_rgba(34,55,82,0.20),0_35px_80px_rgba(34,55,82,0.30),0_0_25px_rgba(210,34,62,0.12)]
       md:grid-cols-2
       lg:min-h-[620px]
     "
         >
+          {/* MOBILE BACKGROUND IMAGE */}
+          <div
+            className="absolute inset-0 bg-cover bg-center md:hidden"
+            style={{ backgroundImage: `url(${CSbg})` }}
+          />
+
+          {/* MOBILE DARK OVERLAY */}
+          <div className="absolute inset-0 bg-[#132641]/75 md:hidden" />
           {/* BACKGROUND GLOW */}
           <div
             aria-hidden="true"
@@ -352,9 +359,10 @@ function About() {
           <div className="relative z-10 flex flex-col items-start px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 lg:pl-32">
             {/* HEADING */}
             <h2 className="max-w-[650px] text-3xl font-black leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Let's have a chat to {" "}
-              <span className="sm:whitespace-nowrap"> 
-              explore the{" "} <span className="text-[#F05A70]">Opportunities</span> 
+              Let's have a chat to{" "}
+              <span className="sm:whitespace-nowrap">
+                explore the{" "}
+                <span className="text-[#F05A70]">Opportunities</span>
               </span>
             </h2>
 
@@ -405,14 +413,7 @@ function About() {
           </div>
 
           {/* RIGHT SIDE - IMAGE */}
-          <div
-            className="
-      relative z-10 mx-auto flex h-[390px] w-full
-      items-end justify-center
-      md:absolute md:inset-y-0 md:right-0
-      md:h-full md:w-[48%]
-    "
-          >
+          <div className="relative z-10 mx-auto hidden h-[390px] w-full items-end justify-center md:absolute md:inset-y-0 md:right-0 md:flex md:h-full md:w-[48%]">
             {/* IMAGE BACKGROUND GLOW */}
             <div className="absolute bottom-0 right-[10%] h-[65%] w-[75%] rounded-full bg-[#6FA6D8]/15 blur-[75px]" />
 
