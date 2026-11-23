@@ -26,7 +26,7 @@ function Navbar() {
         />
       </Link>
 
-      <div className="hidden flex-wrap items-center gap-x-7 gap-y-3 lg:flex">
+      <div className="hidden flex-wrap items-center gap-x-7 gap-y-3 lg:flex lg:-translate-x-8">
         {navItems.map(({ label, path }) => (
           <NavLink
             key={path}

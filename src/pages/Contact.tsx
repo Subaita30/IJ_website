@@ -26,6 +26,7 @@ const services = [
 export default function Contact() {
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [status, setStatus] = useState("");
+  const [message, setMessage] = useState("");
 
   const toggleService = (service: string) => {
     setSelectedServices((current) =>
@@ -47,8 +48,6 @@ export default function Contact() {
 
   return (
     <main className="relative isolate overflow-hidden bg-[#F9FAFB] text-[#223752]">
-    
-
       {/* HERO SECTION */}
       <section className="relative isolate mt-5 overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] px-5 py-24 sm:px-8 sm:py-32 lg:px-12 lg:py-36">
         {/* GRADIENT ACCENTS */}
@@ -283,8 +282,9 @@ export default function Contact() {
                   >
                     Where can I help you the most?
                   </label>
-                  <span className="text-xs text-gray-400">
-                    Maximum 180 characters
+
+                  <span className="text-xs font-medium tabular-nums text-gray-400">
+                    {message.length} / 180
                   </span>
                 </div>
 
@@ -293,6 +293,8 @@ export default function Contact() {
                   name="message"
                   rows={5}
                   maxLength={180}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me a little about your goals..."
                   className="w-full resize-none rounded-xl border border-[#223752]/15 bg-[#F9FAFB] px-4 py-3.5 text-sm text-[#223752] outline-none transition placeholder:text-gray-400 focus:border-[#D2223E] focus:ring-2 focus:ring-[#D2223E]/10"
                 />
