@@ -397,7 +397,7 @@ function Home() {
         <div className="mx-auto max-w-[1440px]">
           {/* Heading and introduction */}
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <h2 className="whitespace-nowrap text-center text-[clamp(2rem,5.5vw,2.5rem)] font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl whitespace-nowrap text-center text-[clamp(2rem,5.5vw,2.5rem)] font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
               From Insight <span className="text-[#D2223E]">To Impact</span>
             </h2>
 
@@ -529,7 +529,7 @@ function Home() {
         <div className="mx-auto max-w-[1440px]">
           {/* Section Heading */}
           <div className="mb-12 text-center sm:mb-16">
-            <h2 className="text-3xl font-bold tracking-tight text-[#D2223E] sm:text-4xl md:text-5xl lg:text-6xl">
+            <h2 className="text-4xl font-bold tracking-tight text-[#D2223E] sm:text-4xl md:text-5xl lg:text-6xl">
               Video <span className="text-[#223752]">Productions</span>
             </h2>
 

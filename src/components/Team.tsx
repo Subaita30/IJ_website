@@ -68,7 +68,7 @@ const Team = () => {
               alt="Team members working together"
               className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/35 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t object-cover from-[#223752]/35 to-transparent" />
           </div>
 
           {/* PHOTO 5 - BOTTOM RIGHT */}

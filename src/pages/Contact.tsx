@@ -116,7 +116,7 @@ export default function Contact() {
                 <span className="text-[#D2223E]">Project.</span>
               </h2>
 
-              <p className="mt-4 text-sm leading-7 text-[#64748B] sm:text-base">
+              <p className="mt-4 text-sm text-justify leading-7 text-[#64748B] sm:text-base">
                 Share a few details about yourself and what you're looking to
                 achieve. This will help me understand how I can best support
                 you.

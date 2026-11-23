@@ -13,7 +13,7 @@ import SuccessStories from "../components/SuccessStories";
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
 import ij8 from "../assets/ij8.jpg";
-import ij9 from "../assets/ij9.png";
+import ij9_2 from "../assets/ij9_2.png";
 import ij_about from "../assets/ij_about.jpg";
 
 import { Users, TrendingUp, Building2 } from "lucide-react";
@@ -35,7 +35,7 @@ function About() {
           {/* LEFT SIDE: HEADING + DESCRIPTION + BUTTONS */}
           <div className="flex flex-col items-start lg:-translate-y-10">
             {/* HEADING */}
-            <h1 className="text-4xl font-extrabold lg:font-black leading-[1.1] tracking-[0.px] sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl uppercase font-extrabold lg:font-black leading-[1.1] sm:text-5xl lg:text-6xl">
               More Than <span className="text-[#D2223E]">Marketing,</span>
               <br />
               <span className="text-[#223752]">
@@ -70,7 +70,7 @@ function About() {
           </div>
 
           {/* RIGHT SIDE: IMAGE */}
-          <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:ml-auto lg:-translate-y-10">
+          <div className="relative mx-auto w-full max-w-[520px] md:mx-0 md:ml-auto md:-translate-x-8 lg:-translate-y-10">
             {/* Image */}
             <div className="relative h-[380px] w-full overflow-hidden sm:h-[480px] lg:h-[600px]">
               <img
@@ -240,7 +240,7 @@ function About() {
       <GrowthHackingMethod />
 
       {/* work philosophy*/}
-      <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="bg-[#F9FAFB] px-5 pt-16 pb-6 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE - IMAGE */}
           <div className="relative mx-auto w-full max-w-[650px] lg:mx-0">
@@ -315,8 +315,12 @@ function About() {
       {/* Brands Marquee Section */}
       <BrandsMarquee />
 
-      <SuccessStories />
+      <div className="mt-10 sm:mt-0">
+        <SuccessStories />
+      </div>
+      
 
+      
       {/* CTA SECTION */}
       <section
         ref={aboutCtaRef}
@@ -345,16 +349,17 @@ function About() {
           />
 
           {/* LEFT SIDE - CONTENT */}
-          <div className="relative z-10 flex flex-col items-start px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative z-10 flex flex-col items-start px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 lg:pl-32">
             {/* HEADING */}
             <h2 className="max-w-[650px] text-3xl font-black leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Let's have a chat to explore the{" "}
-              <span className="text-[#F05A70]">opportunities</span> we can work
-              on together!
+              Let's have a chat to {" "}
+              <span className="sm:whitespace-nowrap"> 
+              explore the{" "} <span className="text-[#F05A70]">Opportunities</span> 
+              </span>
             </h2>
 
             {/* DESCRIPTION */}
-            <p className="mt-7 max-w-[600px] text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+            <p className="mt-7 max-w-[600px] text-sm text-justify leading-7 text-white/75 sm:text-base sm:leading-8">
               I'm not here to convince you to hire me or my agency. I genuinely
               enjoy assisting in the growth of businesses and nonprofits. I will
               share my thoughts and insights on your business, and from there,
@@ -412,7 +417,7 @@ function About() {
             <div className="absolute bottom-0 right-[10%] h-[65%] w-[75%] rounded-full bg-[#6FA6D8]/15 blur-[75px]" />
 
             <img
-              src={ij9}
+              src={ij9_2}
               alt="Imtiaj Jehad"
               className="
           relative z-10 h-full w-full
