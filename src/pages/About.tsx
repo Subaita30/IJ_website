@@ -376,7 +376,7 @@ function About() {
             </p>
 
             {/* BUTTONS */}
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               {/* SERVICES BUTTON */}
               <Link
                 to="/services"

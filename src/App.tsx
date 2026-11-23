@@ -1,17 +1,23 @@
 
 import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect} from "react";
 import Navbar from "./navigation/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
 import CaseStudy from "./pages/CaseStudy";
 import Contact from "./pages/Contact";
+// import PhotoStory from "./pages/PhotoStory";
 
 function App() {
   const location = useLocation();
 
   const isAboutPage = location.pathname === "/about";
   const isHomePage = location.pathname === "/";
+  // Scroll to top whenever the page route changes
+useEffect(() => {
+  window.scrollTo(0, 0);
+}, [location.pathname]);
 
   return (
     <div
@@ -98,10 +104,9 @@ function App() {
           <Route
             path="/case-study" element={<CaseStudy/>}
           />
-          <Route
-            path="/photo-story"
-            element={<h1 className="p-10 text-3xl">Photo Story Page</h1>}
-          />
+          {/* <Route
+            path="/photo-story" element={<PhotoStory/>}
+          />   */}
           
           <Route
             path="/contact"
