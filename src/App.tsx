@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
 import CaseStudy from "./pages/CaseStudy";
+import Contact from "./pages/Contact";
 
 function App() {
   const location = useLocation();
@@ -95,8 +96,7 @@ function App() {
           <Route
             path="/services" element={<Services />} />
           <Route
-            path="/case-study"
-            element={<CaseStudy/>}
+            path="/case-study" element={<CaseStudy/>}
           />
           <Route
             path="/photo-story"
@@ -105,7 +105,7 @@ function App() {
           
           <Route
             path="/contact"
-            element={<h1 className="p-10 text-3xl">Contact Page</h1>}
+            element={<Contact />}
           />
           
           <Route
