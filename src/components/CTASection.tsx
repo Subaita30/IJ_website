@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import type { Ref } from "react";
 
-import ctabg2 from "../assets/ctabg2.jpg";
+import ctabg5 from "../assets/ctabg5.jpeg";
 
 interface CTASectionProps {
   sectionRef?: Ref<HTMLElement>;
@@ -16,7 +16,7 @@ const CTASection = ({ sectionRef }: CTASectionProps) => {
     >
       {/* Background Image */}
       <img
-        src={ctabg2}
+        src={ctabg5}
         alt="Imtiaj Jehad"
         className="absolute inset-0 h-full w-full object-cover object-[10%_center] sm:object-center"
       />
