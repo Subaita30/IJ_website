@@ -12,7 +12,7 @@ const CTASection = ({ sectionRef }: CTASectionProps) => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[520px] w-full items-center overflow-hidden"
+      className="relative flex min-h-[600px] w-full items-center overflow-hidden"
     >
       {/* Background Image */}
       <img
