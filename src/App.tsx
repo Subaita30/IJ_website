@@ -6,7 +6,7 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import CaseStudy from "./pages/CaseStudy";
 import Contact from "./pages/Contact";
-// import PhotoStory from "./pages/PhotoStory";
+import PhotoStory from "./pages/PhotoStory";
 
 function App() {
   const location = useLocation();
@@ -115,9 +115,8 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
           <Route path="/case-study" element={<CaseStudy />} />
-          {/* <Route
-            path="/photo-story" element={<PhotoStory/>}
-          />   */}
+          <Route path="/photo-story" element={<PhotoStory/>} />  
+          
 
           <Route path="/contact" element={<Contact />} />
 
