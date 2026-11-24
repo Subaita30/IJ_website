@@ -9,7 +9,7 @@ const services = [
     title: "Marketing & Communications",
     description:
       "Build a clear marketing message and connect your brand with the right audience through strategic communication.",
-    path: "/services/marketing-communications",
+    path: "/services#marketing-communications",
     icon: "code",
   },
   {
@@ -17,7 +17,7 @@ const services = [
     title: "Marketing Advisor",
     description:
       "Get practical marketing guidance, strategic direction, and a clear plan to support sustainable business growth.",
-    path: "/services/marketing-advisor",
+    path: "/services#marketing-advisor",
     icon: "brain",
   },
   {
@@ -25,7 +25,7 @@ const services = [
     title: "Creative Campaign Planner",
     description:
       "Turn creative ideas into memorable campaigns that strengthen your brand and engage your audience.",
-    path: "/services/creative-campaign",
+    path: "/services#creative-campaign",
     icon: "chart",
   },
   {
@@ -33,7 +33,7 @@ const services = [
     title: "Paid Media Growth Hacker ",
     description:
       "Plan smarter advertising campaigns, reach the right people, and improve your marketing return on investment.",
-    path: "/services/paid-media",
+    path: "/services#paid-media",
     icon: "megaphone",
   },
 ];
@@ -137,6 +137,7 @@ function ConsultService() {
   return (
     
     <section
+      
       className="relative isolate overflow-hidden bg-cover bg-center px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[760px] lg:px-12 lg:py-20"
       style={{ backgroundImage: `url(${servicesBg})` }}
     >
@@ -159,7 +160,7 @@ function ConsultService() {
           </p>
 
           <Link
-            to="/services"
+            to="/services#one-on-one-consultation"
             className="mt-8 inline-flex min-h-16 w-full max-w-[480px] items-center justify-center gap-4 rounded-xl border-2 border-[#D2223E] bg-white px-6 py-4 text-base font-semibold text-[#D2223E] transition duration-300 hover:bg-[#D2223E] hover:text-white sm:text-lg"
           >
             Explore All Services

@@ -156,36 +156,36 @@ const Services = () => {
 
     return () => clearInterval(interval);
   }, []);
-  
+
   useEffect(() => {
-  const isMobile = window.matchMedia("(max-width: 767px)");
+    const isMobile = window.matchMedia("(max-width: 767px)");
 
-  if (!isMobile.matches) return;
+    if (!isMobile.matches) return;
 
-  const cards = document.querySelectorAll(".problem-card");
+    const cards = document.querySelectorAll(".problem-card");
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          cards.forEach((card) => {
-            card.classList.remove("is-glowing");
-          });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            cards.forEach((card) => {
+              card.classList.remove("is-glowing");
+            });
 
-          entry.target.classList.add("is-glowing");
-        }
-      });
-    },
-    {
-      rootMargin: "-49% 0px -49% 0px",
-      threshold: 0,
-    }
-  );
+            entry.target.classList.add("is-glowing");
+          }
+        });
+      },
+      {
+        rootMargin: "-49% 0px -49% 0px",
+        threshold: 0,
+      },
+    );
 
-  cards.forEach((card) => observer.observe(card));
+    cards.forEach((card) => observer.observe(card));
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
@@ -381,8 +381,9 @@ const Services = () => {
         </div>
       </section>
 
-      {/* ONE-ON-ONE CONSULTATION SECTION */}
+      {/* ONE-ON-ONE CONSULTATION SECTION Detailed*/}
       <section
+        id="one-on-one-consultation"
         className="relative isolate overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
         style={{
           backgroundImage: `url(${conBG2})`,
@@ -492,6 +493,14 @@ const Services = () => {
               return (
                 <div
                   key={item.title}
+                  id={
+                    [
+                      "marketing-communications",
+                      "marketing-advisor",
+                      "creative-campaign",
+                      "paid-media",
+                    ][index]
+                  }
                   className={`grid items-stretch gap-5 lg:grid-cols-2 lg:gap-10 ${
                     reversed ? "lg:[&>*:first-child]:order-2" : ""
                   }`}

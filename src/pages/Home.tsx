@@ -363,9 +363,8 @@ function Home() {
                 service: "marketing-agency",
               },
             ].map((item, index) => (
-              <Link
+              <div
                 key={item.service}
-                to={`/services#${item.service}`}
                 className={`group flex min-h-[64px] items-center justify-start text-left sm:justify-center sm:text-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#223752] hover:text-white sm:text-lg ${
                   isVisible
                     ? "translate-x-0 opacity-100"
@@ -380,7 +379,7 @@ function Home() {
                 </span>
 
                 <span>{item.title}</span>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
