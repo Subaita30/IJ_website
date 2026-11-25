@@ -593,6 +593,47 @@
   }
 }
 
+
+/* PHONE - ALTERNATING HORIZONTAL STORY ANIMATIONS */
+@media (max-width: 639px) {
+  /* YEAR ON RIGHT */
+  .photo-story-motion-ready
+    [data-story-side="image-left"]
+    .photo-story-image {
+    transform: translateX(35px);
+  }
+
+  .photo-story-motion-ready
+    [data-story-side="image-left"]
+    .photo-story-copy {
+    transform: translateX(-35px);
+  }
+
+  /* YEAR ON LEFT */
+  .photo-story-motion-ready
+    [data-story-side="image-right"]
+    .photo-story-image {
+    transform: translateX(-35px);
+  }
+
+  .photo-story-motion-ready
+    [data-story-side="image-right"]
+    .photo-story-copy {
+    transform: translateX(35px);
+  }
+
+  /* FINAL VISIBLE POSITION */
+  .photo-story-motion-ready
+    [data-story-row].is-visible
+    .photo-story-image,
+  .photo-story-motion-ready
+    [data-story-row].is-visible
+    .photo-story-copy {
+    transform: translateX(0);
+  }
+}
+
+
 /* ACCESSIBILITY - REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   .photo-story-motion-ready [data-hero-photo],
@@ -604,4 +645,18 @@
     opacity: 1 !important;
     animation: none !important;
   }
+}
+
+/* STATIC GRADIENT YEAR TEXT */
+.photo-story-year {
+  background: linear-gradient(
+    270deg,
+    #D2223E 20%,
+    #223752 80%  
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 0 5px rgba(30, 144, 215, 0.15));
 }

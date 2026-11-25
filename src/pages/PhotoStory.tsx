@@ -258,74 +258,72 @@ const photoStories: PhotoStoryItem[] = [
 ];
 
 const PhotoStory = () => {
+  useEffect(() => {
+    const page = document.querySelector("[data-photo-story-page]");
+    if (!page) return;
 
-useEffect(() => {
-  const page = document.querySelector("[data-photo-story-page]");
-  if (!page) return;
+    page.classList.add("photo-story-motion-ready");
 
-  page.classList.add("photo-story-motion-ready");
+    // HERO PHOTO LIFT
+    const heroPhoto = page.querySelector("[data-hero-photo]");
 
-  // HERO PHOTO LIFT
-  const heroPhoto = page.querySelector("[data-hero-photo]");
+    const handleScroll = () => {
+      if (window.scrollY > 40) {
+        heroPhoto?.classList.add("is-lifted");
+      } else {
+        heroPhoto?.classList.remove("is-lifted");
+      }
+    };
 
-  const handleScroll = () => {
-    if (window.scrollY > 40) {
-      heroPhoto?.classList.add("is-lifted");
-    } else {
-      heroPhoto?.classList.remove("is-lifted");
-    }
-  };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  handleScroll();
+    // EYEBROW LINE HIGHLIGHT
+    const eyebrow = page.querySelector("[data-gallery-eyebrow]");
 
-  // EYEBROW LINE HIGHLIGHT
-  const eyebrow = page.querySelector("[data-gallery-eyebrow]");
+    const eyebrowObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-highlighted");
+            eyebrowObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0,
+        rootMargin: "0px 0px -12% 0px",
+      },
+    );
 
-  const eyebrowObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-highlighted");
-          eyebrowObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0,
-      rootMargin: "0px 0px -12% 0px",
-    }
-  );
+    if (eyebrow) eyebrowObserver.observe(eyebrow);
 
-  if (eyebrow) eyebrowObserver.observe(eyebrow);
+    // KEEP YOUR EXISTING GALLERY REVEAL
+    const yearObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.95) {
+            const story = entry.target.closest("[data-story-row]");
+            story?.classList.add("is-visible");
+            yearObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: [0.95],
+        rootMargin: "0px",
+      },
+    );
 
-  // KEEP YOUR EXISTING GALLERY REVEAL
-  const yearObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.95) {
-          const story = entry.target.closest("[data-story-row]");
-          story?.classList.add("is-visible");
-          yearObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: [0.95],
-      rootMargin: "0px",
-    }
-  );
+    const years = page.querySelectorAll("[data-story-year]");
+    years.forEach((year) => yearObserver.observe(year));
 
-  const years = page.querySelectorAll("[data-story-year]");
-  years.forEach((year) => yearObserver.observe(year));
-
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-    eyebrowObserver.disconnect();
-    yearObserver.disconnect();
-  };
-}, []);
-
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      eyebrowObserver.disconnect();
+      yearObserver.disconnect();
+    };
+  }, []);
 
   return (
     <main
@@ -333,7 +331,7 @@ useEffect(() => {
       className="relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]"
     >
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden px-5 pb-8 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-10 lg:pt-28">
+      <section className="mt-5 relative isolate overflow-hidden px-5 pb-8 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-10 lg:pt-28">
         {/* BACKGROUND GRADIENTS */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#6E94C4]/15 blur-[120px]" />
@@ -345,7 +343,7 @@ useEffect(() => {
           {/* HERO TEXT */}
           <div className="mx-auto max-w-[1000px] text-center">
             {/* HEADING */}
-            <h1 className="text-[clamp(2rem,4.2vw,6.8rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.055em] text-[#223752]">
+            <h1 className="text-4xl font-extrabold uppercase leading-[0.95] tracking-[-0.055em] text-[#223752] sm:text-6xl lg:text-7xl ">
               LIFE IN
               <span className="mt-2 block text-[#D2223E]">MOMENTS.</span>
             </h1>
@@ -362,7 +360,7 @@ useEffect(() => {
           <div className="relative mx-auto mt-12 max-w-full sm:mt-16 lg:mt-10">
             <div
               data-hero-photo
-              className="relative w-full h-full overflow-hidden rounded-xl"
+              className="rounded-lg relative w-full h-full overflow-hidden sm:rounded-xl"
             >
               {" "}
               <img
@@ -372,7 +370,6 @@ useEffect(() => {
               />
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243B]/70 via-transparent to-[#10243B]/10" />
-              
             </div>
           </div>
         </div>
@@ -384,8 +381,9 @@ useEffect(() => {
         >
           <span className="photo-story-eyebrow-line h-px w-8 bg-[#D2223E] sm:w-12" />
 
-          <h2 className="text-2xl font-bold uppercase tracking-[0.25em] text-[#223752]/55 sm:tracking-[0.35em]">
-            The Journey · Through The Years
+          <h2 className="text-xl text-center font-bold uppercase tracking-[0.25em] text-[#223752]/55 sm:tracking-[0.35em] sm:text-2xl">
+            The Journey <span className="hidden sm:inline">·</span> Through The
+            Years
           </h2>
 
           <span className="photo-story-eyebrow-line h-px w-8 bg-[#D2223E] sm:w-12" />
@@ -394,8 +392,7 @@ useEffect(() => {
 
       {/* PHOTO STORY GALLERY */}
       <section>
-        <div className="mx-auto mt-16 w-full max-w-[1300px] lg:mt-17">
-          {/* TIMELINE */}
+<div className="mx-auto mt-12 w-full max-w-[1300px] px-4 sm:px-0 lg:mt-17">          {/* TIMELINE */}
           <div className="relative">
             {/* DESKTOP TIMELINE LINE */}
             <div className="absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 bg-[#D2223E]/20 lg:block" />
@@ -408,17 +405,24 @@ useEffect(() => {
                   data-story-side={
                     index % 2 === 0 ? "image-left" : "image-right"
                   }
-                  className="relative grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] lg:gap-8"
+
+className={`relative grid items-start gap-x-0 gap-y-4 ${
+  index % 2 === 0
+    ? "grid-cols-[minmax(0,1fr)_26px]"
+    : "grid-cols-[26px_minmax(0,1fr)]"
+} sm:grid-cols-1 sm:items-center sm:gap-7 lg:grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] lg:gap-8`}
                 >
                   {/* IMAGE */}
                   <div
                     className={`photo-story-image w-full ${
-                      index % 2 === 1 ? "lg:col-start-3" : "lg:col-start-1"
-                    } lg:row-start-1`}
+                      index % 2 === 0
+                        ? "col-start-1 row-start-1"
+                        : "col-start-2 row-start-1 lg:col-start-3"
+                    } sm:col-start-auto sm:row-start-auto lg:row-start-1`}
                   >
                     <div
-                      className={`relative overflow-hidden rounded-xl bg-[#223752]/10 sm:rounded-2xl ${
-                        story.imageClass || "aspect-[4/3]"
+                      className={`relative overflow-hidden rounded-xl bg-[#223752]/10 sm:rounded-xl ${
+                        story.imageClass || "aspect-[5/4] sm:aspect-[4/3]"
                       }`}
                     >
                       <img
@@ -441,12 +445,28 @@ useEffect(() => {
                       </div>
                     </div>
                   </div>
-
-                  {/* YEAR IN THE MIDDLE */}
-                  <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1">
+                  {/* YEAR */}
+                  <div
+                    className={`flex items-center justify-center ${
+                      index % 2 === 0
+                        ? "col-start-2 row-start-1"
+                        : "col-start-1 row-start-1"
+                    } sm:col-start-auto sm:row-start-auto lg:col-start-2 lg:row-start-1`}
+                  >
+                    {/* MOBILE YEAR — STACKED DIGITS */}
                     <span
                       data-story-year
-                      className="text-4xl font-bold tracking-[0.2em] text-[#D2223E]/85 sm:text-4xl lg:-rotate-90 lg:whitespace-nowrap lg:text-7xl"
+                      className="photo-story-year flex flex-col items-center text-[33px] font-bold leading-[0.9] sm:hidden"
+                    >
+                      {story.year.split("").map((digit, digitIndex) => (
+                        <span key={digitIndex}>{digit}</span>
+                      ))}
+                    </span>
+
+                    {/* TABLET AND DESKTOP YEAR — ORIGINAL DESIGN */}
+                    <span
+                      data-story-year
+                      className="photo-story-year hidden text-4xl font-bold tracking-[0.2em] sm:block lg:-rotate-90 lg:whitespace-nowrap lg:text-7xl"
                     >
                       {story.year}
                     </span>
@@ -454,7 +474,7 @@ useEffect(() => {
 
                   {/* STORY DESCRIPTION */}
                   <div
-                    className={`photo-story-copy w-full lg:row-start-1 ${
+                    className={`photo-story-copy col-span-2 row-start-2 w-full sm:col-span-1 sm:row-start-auto lg:row-start-1 ${
                       index % 2 === 1 ? "lg:col-start-1" : "lg:col-start-3"
                     }`}
                   >
@@ -477,15 +497,17 @@ useEffect(() => {
               The Journey Continues
             </p>
 
-            <h3 className="mx-auto mt-4 max-w-[750px] text-2xl font-bold leading-tight tracking-[-0.035em] text-[#223752] sm:text-4xl">
-              Every chapter brings a new perspective.
+            <h3 className="mx-auto mt-4 max-w-[750px] text-xl font-bold leading-tight tracking-[-0.035em] text-[#223752] sm:text-3xl">
+              Every chapter brings a {" "}
+              <span className="mt-3 inline-block rounded-md bg-[#D2223E] px-5 py-2 text-white">
+                New Perspective.
+              </span> 
             </h3>
           </div>
         </div>
       </section>
 
-      <Footer/>
-
+      <Footer />
     </main>
   );
 };
