@@ -1,5 +1,6 @@
 import "../index.css";
 import { useEffect } from "react";
+import Footer from "../components/Footer";
 
 import ij11 from "../assets/ij11.webp";
 
@@ -340,7 +341,7 @@ useEffect(() => {
           <div className="absolute bottom-0 right-[-10%] h-[350px] w-[450px] rounded-full bg-[#D2223E]/[0.07] blur-[110px]" />
         </div>
 
-        <div className="mx-auto w-full max-w-[1400px]">
+        <div className="mx-auto w-full max-w-[1500px]">
           {/* HERO TEXT */}
           <div className="mx-auto max-w-[1000px] text-center">
             {/* HEADING */}
@@ -434,7 +435,7 @@ useEffect(() => {
 
                       {/* CATEGORY ON IMAGE */}
                       <div className="absolute bottom-4 left-4 z-10 sm:bottom-6 sm:left-6">
-                        <span className="inline-flex px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md sm:px-4 sm:text-xl">
+                        <span className="inline-flex px-3 py-2 text-[9px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md sm:px-4 sm:text-xl">
                           {story.category}
                         </span>
                       </div>
@@ -445,7 +446,7 @@ useEffect(() => {
                   <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1">
                     <span
                       data-story-year
-                      className="text-4xl font-bold tracking-[-0.05em] text-[#D2223E] sm:text-4xl lg:-rotate-90 lg:whitespace-nowrap lg:text-7xl"
+                      className="text-4xl font-bold tracking-[0.2em] text-[#D2223E]/85 sm:text-4xl lg:-rotate-90 lg:whitespace-nowrap lg:text-7xl"
                     >
                       {story.year}
                     </span>
@@ -471,7 +472,7 @@ useEffect(() => {
           </div>
 
           {/* CLOSING TEXT */}
-          <div className="mt-20 border-t border-[#223752]/10 pt-10 text-center sm:mt-28 sm:pt-14">
+          <div className="mb-25 border-t border-[#223752]/10 pt-10 text-center sm:mt-15 sm:pt-12">
             <p className="text-lg font-semibold uppercase tracking-[0.3em] text-[#D2223E] ">
               The Journey Continues
             </p>
@@ -482,6 +483,9 @@ useEffect(() => {
           </div>
         </div>
       </section>
+
+      <Footer/>
+
     </main>
   );
 };

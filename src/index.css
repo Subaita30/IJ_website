@@ -496,7 +496,7 @@
 .photo-story-eyebrow.is-highlighted .photo-story-eyebrow-line {
   animation:
     eyebrowLineReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    eyebrowLinePulse 1.2s ease-in-out 1.15s 2;
+    eyebrowLinePulse 3.2s ease-in-out 1.15s 3;
 }
 
 @keyframes eyebrowLineReveal {
@@ -517,7 +517,7 @@
   }
 
   50% {
-    transform: scaleX(1.12);
+    transform: scaleX(3.25);
   }
 
   100% {
