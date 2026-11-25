@@ -257,75 +257,74 @@ const photoStories: PhotoStoryItem[] = [
 ];
 
 const PhotoStory = () => {
-  useEffect(() => {
-    const page = document.querySelector("[data-photo-story-page]");
-    if (!page) return;
 
-    page.classList.add("photo-story-motion-ready");
+useEffect(() => {
+  const page = document.querySelector("[data-photo-story-page]");
+  if (!page) return;
 
- // HERO PHOTO LIFT
-const heroPhoto = page.querySelector("[data-hero-photo]");
+  page.classList.add("photo-story-motion-ready");
 
-const handleScroll = () => {
-  if (window.scrollY > 10) {
-    heroPhoto?.classList.add("is-lifted");
-  } else {
-    heroPhoto?.classList.remove("is-lifted");
-  }
-};
+  // HERO PHOTO LIFT
+  const heroPhoto = page.querySelector("[data-hero-photo]");
 
-window.addEventListener("scroll", handleScroll, { passive: true });
-handleScroll();
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      heroPhoto?.classList.add("is-lifted");
+    } else {
+      heroPhoto?.classList.remove("is-lifted");
+    }
+  };
 
-    // EYEBROW LINE HIGHLIGHT
-    const eyebrow = page.querySelector("[data-gallery-eyebrow]");
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
+
+  // EYEBROW LINE HIGHLIGHT
+  const eyebrow = page.querySelector("[data-gallery-eyebrow]");
 
   const eyebrowObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-highlighted");
-        eyebrowObserver.unobserve(entry.target);
-      }
-    });
-  },
-  {
-    threshold: 0.1,
-    rootMargin: "0px 0px -10% 0px",
-  }
-);
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-highlighted");
+          eyebrowObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0,
+      rootMargin: "0px 0px -12% 0px",
+    }
+  );
 
-    if (eyebrow) eyebrowObserver.observe(eyebrow);
+  if (eyebrow) eyebrowObserver.observe(eyebrow);
 
-    // STORY REVEAL WHEN YEAR IS FULLY VISIBLE
-    const yearObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.95) {
-            const story = entry.target.closest("[data-story-row]");
+  // KEEP YOUR EXISTING GALLERY REVEAL
+  const yearObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.95) {
+          const story = entry.target.closest("[data-story-row]");
+          story?.classList.add("is-visible");
+          yearObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: [0.95],
+      rootMargin: "0px",
+    }
+  );
 
-            story?.classList.add("is-visible");
+  const years = page.querySelectorAll("[data-story-year]");
+  years.forEach((year) => yearObserver.observe(year));
 
-            yearObserver.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: [0.95],
-        rootMargin: "0px",
-      },
-    );
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+    eyebrowObserver.disconnect();
+    yearObserver.disconnect();
+  };
+}, []);
 
-    const years = page.querySelectorAll("[data-story-year]");
-
-    years.forEach((year) => yearObserver.observe(year));
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      eyebrowObserver.disconnect();
-      yearObserver.disconnect();
-    };
-  }, []);
 
   return (
     <main
@@ -372,24 +371,7 @@ handleScroll();
               />
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243B]/70 via-transparent to-[#10243B]/10" />
-              {/* IMAGE LABELS
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8 lg:p-10">
-
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70 sm:text-xs">
-                    A Personal Collection
-                  </p>
-
-                  <h2 className="mt-2 text-xl font-semibold tracking-wide text-white sm:text-2xl lg:text-3xl">
-                    Moments That Made Me
-                  </h2>
-                </div>
-
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/75 sm:text-xs">
-                  Memories · Experiences · Growth
-                </p>
-
-              </div> */}
+              
             </div>
           </div>
         </div>
