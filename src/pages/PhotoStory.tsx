@@ -1,4 +1,5 @@
 import "../index.css";
+import { useEffect } from "react";
 
 import ij11 from "../assets/ij11.webp";
 
@@ -36,6 +37,8 @@ type PhotoStoryItem = {
   description: string;
   image: string;
   imageAlt: string;
+  imageClass?: string;
+  imagePosition?: string;
 };
 
 const photoStories: PhotoStoryItem[] = [
@@ -56,6 +59,8 @@ const photoStories: PhotoStoryItem[] = [
       "One of Shining Youth Club's largest initiatives took us to a rural community, where we distributed winter clothing to more than 1,000 people. It was a meaningful reminder of what a committed team can accomplish together.",
     image: ij15,
     imageAlt: "Winter clothing distribution initiative",
+    imageClass: "aspect-[16/9]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2013",
@@ -74,6 +79,8 @@ const photoStories: PhotoStoryItem[] = [
       "My first event as president of BYLC Graduate Network was titled Exploring Leadership with Ejaj Ahmed. Around 70 participants joined the workshop, led by the founder and chair of Bangladesh Youth Leadership Centre.",
     image: ij24,
     imageAlt: "Leadership workshop",
+    imageClass: "aspect-[16/9]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2015",
@@ -83,6 +90,8 @@ const photoStories: PhotoStoryItem[] = [
       "I co-founded Team Chittagong in 2015. What began as an initiative to help young people develop their skills grew into a community that has trained more than 500 youths for their professional journeys.",
     image: ij35,
     imageAlt: "Team Chittagong members",
+    imageClass: "aspect-[16/9]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2015",
@@ -119,6 +128,8 @@ const photoStories: PhotoStoryItem[] = [
       "A three-day hiking journey from Bandarban to Keokradong and back. Beyond the destination, it was the experience, the people, and the memories along the way that made this adventure unforgettable.",
     image: ij25,
     imageAlt: "Hiking journey in Bandarban",
+    imageClass: "aspect-[4/5]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2018",
@@ -182,6 +193,8 @@ const photoStories: PhotoStoryItem[] = [
       "A memorable celebration of Team Chittagong's seventh anniversary with the co-founders, captains, and associates who helped shape the organization and its journey.",
     image: ij23,
     imageAlt: "Team Chittagong anniversary celebration",
+    imageClass: "aspect-[8/6]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2022",
@@ -209,6 +222,8 @@ const photoStories: PhotoStoryItem[] = [
       "Working on the second day of Eid was simply part of my routine. It reflected the commitment and consistency that had shaped my work across different ventures over the years.",
     image: ij37,
     imageAlt: "A personal moment at work",
+    imageClass: "aspect-[4/4]",
+    imagePosition: "object-[center_30%]",
   },
   {
     year: "2023",
@@ -236,14 +251,89 @@ const photoStories: PhotoStoryItem[] = [
       "A reminder to keep looking ahead. Patience, consistency, and hard work remain important parts of the journey toward meaningful goals. Every experience adds another chapter to the story.",
     image: ij13,
     imageAlt: "A reflective personal moment",
+    imageClass: "aspect-[4/5]",
+    imagePosition: "object-[center_30%]",
   },
 ];
 
 const PhotoStory = () => {
+  useEffect(() => {
+    const page = document.querySelector("[data-photo-story-page]");
+    if (!page) return;
+
+    page.classList.add("photo-story-motion-ready");
+
+ // HERO PHOTO LIFT
+const heroPhoto = page.querySelector("[data-hero-photo]");
+
+const handleScroll = () => {
+  if (window.scrollY > 10) {
+    heroPhoto?.classList.add("is-lifted");
+  } else {
+    heroPhoto?.classList.remove("is-lifted");
+  }
+};
+
+window.addEventListener("scroll", handleScroll, { passive: true });
+handleScroll();
+
+    // EYEBROW LINE HIGHLIGHT
+    const eyebrow = page.querySelector("[data-gallery-eyebrow]");
+
+  const eyebrowObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-highlighted");
+        eyebrowObserver.unobserve(entry.target);
+      }
+    });
+  },
+  {
+    threshold: 0.1,
+    rootMargin: "0px 0px -10% 0px",
+  }
+);
+
+    if (eyebrow) eyebrowObserver.observe(eyebrow);
+
+    // STORY REVEAL WHEN YEAR IS FULLY VISIBLE
+    const yearObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.95) {
+            const story = entry.target.closest("[data-story-row]");
+
+            story?.classList.add("is-visible");
+
+            yearObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: [0.95],
+        rootMargin: "0px",
+      },
+    );
+
+    const years = page.querySelectorAll("[data-story-year]");
+
+    years.forEach((year) => yearObserver.observe(year));
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      eyebrowObserver.disconnect();
+      yearObserver.disconnect();
+    };
+  }, []);
+
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
+    <main
+      data-photo-story-page
+      className="relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]"
+    >
       {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden px-5 pb-12 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-20 lg:pt-28">
+      <section className="relative isolate overflow-hidden px-5 pb-8 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-10 lg:pt-28">
         {/* BACKGROUND GRADIENTS */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#6E94C4]/15 blur-[120px]" />
@@ -270,16 +360,18 @@ const PhotoStory = () => {
 
           {/* FEATURED IMAGE */}
           <div className="relative mx-auto mt-12 max-w-full sm:mt-16 lg:mt-10">
-            <div className="group relative w-full h-full overflow-hidden rounded-xl">
+            <div
+              data-hero-photo
+              className="relative w-full h-full overflow-hidden rounded-xl"
+            >
+              {" "}
               <img
                 src={ij11}
                 alt="A memorable moment from Imtiaj Jehad's journey"
-                className="h-full w-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.025]"
+                className="h-full w-full object-cover object-center"
               />
-
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#10243B]/70 via-transparent to-[#10243B]/10" />
-
               {/* IMAGE LABELS
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8 lg:p-10">
 
@@ -303,85 +395,93 @@ const PhotoStory = () => {
         </div>
 
         {/* EYEBROW */}
-        <div className="mt-22 mb-6 flex items-center justify-center gap-3 sm:mb-8">
-          <span className="h-px w-8 bg-[#D2223E] sm:w-12" />
+        <div
+          data-gallery-eyebrow
+          className="photo-story-eyebrow mt-22 mb-4 flex items-center justify-center gap-3"
+        >
+          <span className="photo-story-eyebrow-line h-px w-8 bg-[#D2223E] sm:w-12" />
 
           <h2 className="text-2xl font-bold uppercase tracking-[0.25em] text-[#223752]/55 sm:tracking-[0.35em]">
             The Journey · Through The Years
           </h2>
 
-          <span className="h-px w-8 bg-[#D2223E] sm:w-12" />
+          <span className="photo-story-eyebrow-line h-px w-8 bg-[#D2223E] sm:w-12" />
         </div>
+      </section>
 
-        {/* PHOTO STORY GALLERY */}
-        <div className="mx-auto mt-16 w-full max-w-[1300px] sm:mt-20 lg:mt-24">
+      {/* PHOTO STORY GALLERY */}
+      <section>
+        <div className="mx-auto mt-16 w-full max-w-[1300px] lg:mt-17">
           {/* TIMELINE */}
           <div className="relative">
             {/* DESKTOP TIMELINE LINE */}
-            <div className="absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 bg-[#223752]/10 lg:block" />
+            <div className="absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 bg-[#D2223E]/20 lg:block" />
 
             <div className="space-y-14 sm:space-y-20 lg:space-y-24">
               {photoStories.map((story, index) => (
                 <article
                   key={`${story.year}-${index}`}
-                  className={`group relative flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:gap-20 ${
-                    index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                  }`}
+                  data-story-row
+                  data-story-side={
+                    index % 2 === 0 ? "image-left" : "image-right"
+                  }
+                  className="relative grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] lg:gap-8"
                 >
-                  {/* TIMELINE DOT */}
-                  <span className="absolute left-1/2 top-1/2 z-10 hidden h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-[#F9FAFB] bg-[#D2223E] shadow-[0_0_0_5px_rgba(210,34,62,0.10)] lg:block" />
-
                   {/* IMAGE */}
-                  <div className="w-full lg:w-1/2">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#223752]/10 sm:rounded-2xl">
+                  <div
+                    className={`photo-story-image w-full ${
+                      index % 2 === 1 ? "lg:col-start-3" : "lg:col-start-1"
+                    } lg:row-start-1`}
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-xl bg-[#223752]/10 sm:rounded-2xl ${
+                        story.imageClass || "aspect-[4/3]"
+                      }`}
+                    >
                       <img
                         src={story.image}
                         alt={story.imageAlt}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        className={`h-full w-full object-cover ${
+                          story.imagePosition || "object-center"
+                        }`}
                       />
 
-                      {/* IMAGE OVERLAY */}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10243B]/25 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-30" />
+                      {/* IMAGE GRADIENT */}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#10243B]/70 via-transparent to-transparent" />
 
-                      {/* YEAR LABEL */}
-                      <div className="absolute bottom-4 left-4 rounded-full border border-white/30 bg-[#10243B]/50 px-4 py-2 backdrop-blur-md sm:bottom-6 sm:left-6">
-                        <span className="text-xs font-semibold tracking-[0.18em] text-white">
-                          {story.year}
+                      {/* CATEGORY ON IMAGE */}
+                      <div className="absolute bottom-4 left-4 z-10 sm:bottom-6 sm:left-6">
+                        <span className="inline-flex px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md sm:px-4 sm:text-xl">
+                          {story.category}
                         </span>
-                      </div>
-
-                      {/* IMAGE NUMBER */}
-                      <div className="absolute right-4 top-4 text-xs font-medium tracking-[0.2em] text-white/80 sm:right-6 sm:top-6">
-                        {String(index + 1).padStart(2, "0")} /{" "}
-                        {String(photoStories.length).padStart(2, "0")}
                       </div>
                     </div>
                   </div>
 
-                  {/* STORY CONTENT */}
-                  <div className="w-full lg:w-1/2 lg:px-5">
-                    <div className="mb-4 flex flex-wrap items-center gap-3">
-                      <span className="text-sm font-bold tracking-[0.12em] text-[#D2223E]">
-                        {story.year}
-                      </span>
+                  {/* YEAR IN THE MIDDLE */}
+                  <div className="flex items-center justify-center lg:col-start-2 lg:row-start-1">
+                    <span
+                      data-story-year
+                      className="text-4xl font-bold tracking-[-0.05em] text-[#D2223E] sm:text-4xl lg:-rotate-90 lg:whitespace-nowrap lg:text-7xl"
+                    >
+                      {story.year}
+                    </span>
+                  </div>
 
-                      <span className="h-px w-8 bg-[#D2223E]/50" />
-
-                      <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#223752]/50 sm:text-[10px]">
-                        {story.category}
-                      </span>
-                    </div>
-
-                    <h3 className="max-w-[520px] text-2xl font-bold leading-tight tracking-[-0.035em] text-[#223752] transition-colors duration-300 group-hover:text-[#D2223E] sm:text-3xl lg:text-[2.5rem]">
+                  {/* STORY DESCRIPTION */}
+                  <div
+                    className={`photo-story-copy w-full lg:row-start-1 ${
+                      index % 2 === 1 ? "lg:col-start-1" : "lg:col-start-3"
+                    }`}
+                  >
+                    <h3 className="max-w-[520px] text-2xl font-bold leading-tight tracking-[-0.035em] text-[#223752] sm:text-3xl lg:text-[2.5rem]">
                       {story.title}
                     </h3>
 
-                    <p className="mt-5 max-w-[540px] text-sm leading-7 text-[#223752]/70 sm:text-base sm:leading-8">
+                    <p className="mt-5 max-w-[540px] text-justify text-sm leading-7 text-[#223752]/70 sm:text-lg sm:leading-8">
                       {story.description}
                     </p>
-
-                   
                   </div>
                 </article>
               ))}
@@ -394,7 +494,7 @@ const PhotoStory = () => {
               The Journey Continues
             </p>
 
-            <h3 className="mx-auto mt-4 max-w-[750px] text-2xl font-bold leading-tight tracking-[-0.035em] text-[#223752] sm:text-4xl lg:text-5xl">
+            <h3 className="mx-auto mt-4 max-w-[750px] text-2xl font-bold leading-tight tracking-[-0.035em] text-[#223752] sm:text-4xl">
               Every chapter brings a new perspective.
             </h3>
           </div>

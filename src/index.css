@@ -451,3 +451,135 @@
       0 12px 30px rgba(34, 55, 82, 0.08);
   }
 }
+
+
+/* =========================================
+   PHOTO STORY SCROLL ANIMATIONS
+========================================= */
+
+
+/* =========================================
+   PHOTO STORY - HERO PHOTO LIFT
+========================================= */
+
+.photo-story-motion-ready [data-hero-photo] {
+  transform: translateY(0);
+  will-change: transform;
+}
+
+.photo-story-motion-ready [data-hero-photo].is-lifted {
+  animation: photoStoryHeroLift 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes photoStoryHeroLift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-22px);
+  }
+}
+
+
+/* =========================================
+   PHOTO STORY - EYEBROW HIGHLIGHT
+========================================= */
+
+.photo-story-eyebrow-line {
+  transform: scaleX(0);
+}
+
+.photo-story-eyebrow.is-highlighted
+.photo-story-eyebrow-line:first-child {
+  transform-origin: right center;
+  animation: photoStoryLineReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.photo-story-eyebrow.is-highlighted
+.photo-story-eyebrow-line:last-child {
+  transform-origin: left center;
+  animation: photoStoryLineReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes photoStoryLineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* STORY REVEAL - INITIAL STATE */
+.photo-story-motion-ready [data-story-row] .photo-story-image,
+.photo-story-motion-ready [data-story-row] .photo-story-copy {
+  opacity: 0;
+  transition:
+    opacity 0.9s ease,
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+/* IMAGE ON LEFT - MOVE OUTWARD */
+.photo-story-motion-ready
+[data-story-side="image-left"] .photo-story-image {
+  transform: translateX(45px);
+}
+
+.photo-story-motion-ready
+[data-story-side="image-left"] .photo-story-copy {
+  transform: translateX(-45px);
+}
+
+/* IMAGE ON RIGHT - MOVE OUTWARD */
+.photo-story-motion-ready
+[data-story-side="image-right"] .photo-story-image {
+  transform: translateX(-45px);
+}
+
+.photo-story-motion-ready
+[data-story-side="image-right"] .photo-story-copy {
+  transform: translateX(45px);
+}
+
+/* STORY BECOMES VISIBLE */
+.photo-story-motion-ready [data-story-row].is-visible .photo-story-image,
+.photo-story-motion-ready [data-story-row].is-visible .photo-story-copy {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* MOBILE - MOVE AWAY FROM THE YEAR VERTICALLY */
+@media (max-width: 1023px) {
+  .photo-story-motion-ready
+  [data-story-row] .photo-story-image {
+    transform: translateY(25px);
+  }
+
+  .photo-story-motion-ready
+  [data-story-row] .photo-story-copy {
+    transform: translateY(-25px);
+  }
+
+  .photo-story-motion-ready
+  [data-story-row].is-visible .photo-story-image,
+  .photo-story-motion-ready
+  [data-story-row].is-visible .photo-story-copy {
+    transform: translateY(0);
+  }
+}
+
+/* ACCESSIBILITY - REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .photo-story-motion-ready [data-hero-photo],
+  .photo-story-motion-ready [data-story-row] .photo-story-image,
+  .photo-story-motion-ready [data-story-row] .photo-story-copy,
+  .photo-story-eyebrow-line {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
