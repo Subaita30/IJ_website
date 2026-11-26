@@ -189,8 +189,16 @@ const Services = () => {
   return (
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 lg:pt-8">
-        <div className="grid grid-cols-1 items-center gap-10 rounded-[28px] bg-[#F1F2F4] px-6 py-6 sm:px-10 sm:py-12 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-8">
+      
+      <section className="relative isolate mt-5 w-full overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] px-5 pt-5 sm:px-8 lg:px-10 lg:pt-8">
+        {/* BACKGROUND GRADIENTS */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          <div className="absolute -top-32 left-1/2 h-[400px] w-[650px] -translate-x-1/2 rounded-full bg-[#223752]/10 blur-[120px]" />
+
+          <div className="absolute bottom-[-180px] right-[-5%] h-[400px] w-[400px] rounded-full bg-[#D2223E]/15 blur-[120px]" />
+        </div>
+        
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE: CONTENT */}
           <div className="flex w-full flex-col items-start">
             {/* Heading */}

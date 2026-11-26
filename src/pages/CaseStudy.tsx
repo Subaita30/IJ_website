@@ -192,9 +192,13 @@ const CaseStudy = () => {
   return (
     <main className="min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]">
       {/* CASE STUDY HERO SECTION */}
-      <section className="relative isolate mt-5 flex min-h-[520px] items-center justify-center overflow-hidden px-5 py-24 sm:px-8 sm:py-28 lg:min-h-[620px] lg:px-12 lg:py-36">
-        {/* Subtle Gradient Background */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_rgba(110,148,196,0.15),_transparent_55%),radial-gradient(ellipse_at_bottom,_rgba(210,34,62,0.08),_transparent_55%)]" />
+      <section className="relative isolate mt-5 flex min-h-[520px] items-center justify-center overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] px-5 py-24 sm:px-8 sm:py-28 lg:min-h-[620px] lg:px-12 lg:py-36">
+        {/* BACKGROUND GRADIENTS */}
+<div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+  <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#223752]/10 blur-[120px]" />
+
+  <div className="absolute bottom-0 right-[-10%] h-[350px] w-[450px] rounded-full bg-[#D2223E]/15 blur-[110px]" />
+</div>
 
         {/* Hero Content */}
         <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center text-center">

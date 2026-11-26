@@ -456,12 +456,12 @@ if (mobileLine && mobileYearLabel) {
       className="relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752]"
     >
       {/* HERO SECTION */}
-      <section className="mt-5 relative isolate overflow-hidden px-5 pb-8 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-10 lg:pt-28">
+      <section className="mt-5 relative isolate overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] px-5 pb-8 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:px-12 lg:pb-10 lg:pt-28">
         {/* BACKGROUND GRADIENTS */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#6E94C4]/15 blur-[120px]" />
+          <div className="absolute -top-40 left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-[#223752]/10 blur-[120px]" />
 
-          <div className="absolute bottom-0 right-[-10%] h-[350px] w-[450px] rounded-full bg-[#D2223E]/[0.07] blur-[110px]" />
+          <div className="absolute bottom-0 right-[-10%] h-[350px] w-[450px] rounded-full bg-[#D2223E]/15 blur-[110px]" />
         </div>
 
         <div className="mx-auto w-full max-w-[1500px]">
