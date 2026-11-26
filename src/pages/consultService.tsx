@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 
+
+
 import servicesBg from "../assets/consult_bg.jpg";
 
 const services = [
@@ -135,81 +137,81 @@ function ConsultService() {
   }, [isDesktop]);
 
   return (
-    
     <section
-      
       className="relative isolate overflow-hidden bg-cover bg-center px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[760px] lg:px-12 lg:py-20"
       style={{ backgroundImage: `url(${servicesBg})` }}
     >
       {/* Soft overlay keeps text readable */}
       <div className="absolute inset-0 -z-10 bg-[#E9EDF5]/45 backdrop-blur-[2px]" />
 
-      <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.95fr_1.65fr] lg:items-center lg:gap-8">
-        {/* Left introduction */}
-        <div className="max-w-[520px]">
-          <h2 className="text-5xl font-black leading-[0.86] tracking-[-0.055em] text-[#364153] lg:text-[clamp(3.5rem,5vw,5.8rem)]">
-            One-on-One
-            <br />
-            <span className="text-[#D2223E]">Consultation</span>
-            <br />
-          </h2>
+      
+        <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.95fr_1.65fr] lg:items-center lg:gap-8">
+          {/* Left introduction */}
+          <div className="max-w-[520px]">
+            <h2 className="text-5xl font-black leading-[0.86] tracking-[-0.055em] text-[#364153] lg:text-[clamp(3.5rem,5vw,5.8rem)]">
+              One-on-One
+              <br />
+              <span className="text-[#D2223E]">Consultation</span>
+              <br />
+            </h2>
 
-          <p className="mt-8 max-w-lg text-base leading-8 text-[#263449] sm:text-lg">
-            I help entrepreneurs, businesses, and nonprofits streamline their
-            marketing efforts for business growth.
-          </p>
+            <p className="mt-8 max-w-lg text-base leading-8 text-[#263449] sm:text-lg">
+              I help entrepreneurs, businesses, and nonprofits streamline their
+              marketing efforts for business growth.
+            </p>
 
-          <Link
-            to="/services#one-on-one-consultation"
-            className="mt-8 inline-flex min-h-16 w-full max-w-[480px] items-center justify-center gap-4 rounded-xl border-2 border-[#D2223E] bg-white px-6 py-4 text-base font-semibold text-[#D2223E] transition duration-300 hover:bg-[#D2223E] hover:text-white sm:text-lg"
-          >
-            Explore All Services
-            <span className="text-2xl" aria-hidden="true"></span>
-          </Link>
-        </div>
-
-        {/* Right service cards */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
-          {services.map((service, index) => (
-            <article
-              key={service.id}
-              ref={(element) => {
-                cardsRef.current[index] = element;
-              }}
-              className={`group min-h-[300px] rounded-2xl border p-6 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
-                activeMobileCard === index
-                  ? "border-white/70 bg-white/75"
-                  : "border-white/40 bg-white/30"
-              } lg:hover:bg-white/75`}
+            <Link
+              to="/services#one-on-one-consultation"
+              className="mt-8 inline-flex min-h-16 w-full max-w-[480px] items-center justify-center gap-4 rounded-xl border-2 border-[#D2223E] bg-white px-6 py-4 text-base font-semibold text-[#D2223E] transition duration-300 hover:bg-[#D2223E] hover:text-white sm:text-lg"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFC8CD] text-[#D2223E]">
-                <ServiceIcon type={service.icon} />
-              </div>
+              Explore All Services
+              <span className="text-2xl" aria-hidden="true"></span>
+            </Link>
+          </div>
 
-              <h3 className="mt-6 border-b border-[#8792A3]/70 pb-3 text-xl font-bold tracking-tight text-[#364153] sm:text-2xl">
-                {service.title}
-              </h3>
+          {/* Right service cards */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:gap-6">
+            {services.map((service, index) => (
+              <article
+                key={service.id}
+                ref={(element) => {
+                  cardsRef.current[index] = element;
+                }}
+                className={`group min-h-[300px] rounded-2xl border p-6 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7 ${
+                  activeMobileCard === index
+                    ? "border-white/70 bg-white/75"
+                    : "border-white/40 bg-white/30"
+                } lg:hover:bg-white/75`}
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFC8CD] text-[#D2223E]">
+                  <ServiceIcon type={service.icon} />
+                </div>
 
-              <p className="mt-5 text-base leading-6 text-[#364153]">
-                {service.description}
-              </p>
+                <h3 className="mt-6 border-b border-[#8792A3]/70 pb-3 text-xl font-bold tracking-tight text-[#364153] sm:text-2xl">
+                  {service.title}
+                </h3>
 
-              <div className="mt-5">
-                <Link
-                  to={service.path}
-                  className={`mt-6 rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-300 ${
-                    activeMobileCard === index
-                      ? "bg-[#D2223E] text-white"
-                      : "bg-transparent text-[#D2223E]"
-                  } group-hover:bg-[#D2223E] group-hover:text-white`}
-                >
-                  Explore<span aria-hidden="true"></span>
-                </Link>
-              </div>
-            </article>
-          ))}
+                <p className="mt-5 text-base leading-6 text-[#364153]">
+                  {service.description}
+                </p>
+
+                <div className="mt-5">
+                  <Link
+                    to={service.path}
+                    className={`mt-6 rounded-full px-3 py-1.5 text-sm font-semibold transition-all duration-300 ${
+                      activeMobileCard === index
+                        ? "bg-[#D2223E] text-white"
+                        : "bg-transparent text-[#D2223E]"
+                    } group-hover:bg-[#D2223E] group-hover:text-white`}
+                  >
+                    Explore<span aria-hidden="true"></span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      
     </section>
   );
 }

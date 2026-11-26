@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import BrandsMarquee from "../components/BrandsMarquee";
 import CTASection from "../components/CTASection";
 import Team from "../components/Team";
+import Container from "../components/Container";
 
 import { useEffect, useState, useRef } from "react";
 
@@ -268,9 +269,9 @@ function Home() {
 
       {/* Brands Marquee Section */}
       <BrandsMarquee />
-
+<Container className="py-5 lg:py-8">
       {/* About Introduction Section */}
-      <section ref={introRef} className="px-6 py-14 lg:px-12">
+      <section ref={introRef} >
         {/* CTA Buttons: normal position first, fixed after scrolling */}
         <FloatingButtons ctaRef={ctaRef} cardsRef={introRef} />
 
@@ -321,6 +322,7 @@ function Home() {
           </div>
         </div>
       </section>
+      
 
       {/*services*/}
       <section
@@ -384,9 +386,10 @@ function Home() {
           </div>
         </div>
       </section>
-
+</Container>
       <ConsultService />
 
+<Container className="py-5 lg:py-8">
       {/* MY APPROACH SECTION */}
       <section
         ref={approachRef}
@@ -519,12 +522,16 @@ function Home() {
         </div>
       </section>
       {/* END MY APPROACH SECTION */}
+</Container>
+
 
       {/* VIDEO PRODUCTION SECTION */}
       <section
         id="video-productions"
         className="overflow-hidden bg-gradient-to-br from-[#F9FAFB] via-[#E8EDF3] to-[#738CAB]/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
       >
+
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto max-w-[1440px]">
           {/* Section Heading */}
           <div className="mb-12 text-center sm:mb-16">
@@ -578,6 +585,7 @@ function Home() {
             </p>
           </div>
         </div>
+        </Container>
       </section>
       {/* END VIDEO PRODUCTION SECTION */}
 

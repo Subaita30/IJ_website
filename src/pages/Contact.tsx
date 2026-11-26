@@ -1,4 +1,5 @@
 import Footer from "../components/Footer";
+import Container from "../components/Container";
 
 import { useState } from "react";
 import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
@@ -102,6 +103,8 @@ export default function Contact() {
         id="contact-form"
         className="relative px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
       >
+
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto grid max-w-[1440px] items-start gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
           {/* LEFT - CONTACT FORM */}
           <div className="rounded-2xl border border-[#223752]/10 bg-white p-6 shadow-[0_15px_60px_rgba(34,55,82,0.07)] sm:p-9 lg:p-12">
@@ -423,6 +426,7 @@ export default function Contact() {
             </div>
           </aside>
         </div>
+        </Container>
       </section>
 
       <Footer />

@@ -2,6 +2,7 @@ import "../index.css";
 import { useEffect, useRef, useState } from "react";
 import Footer from "../components/Footer";
 
+
 import BSRMcover from "../assets/BSRMcover.png";
 import BSRM from "../assets/BSRM.jpg";
 import cattleCover from "../assets/cattleCover.jpg";

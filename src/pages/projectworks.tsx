@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import Container from "../components/Container";
 
 import project1 from "../assets/project1.jpg";
 import jeansFellow from "../assets/jeansFellow.jpg";
@@ -58,7 +59,7 @@ const projects = [
       "left-[4%] top-[62%] w-[48%] rotate-[-5deg] sm:left-auto sm:right-[14%] sm:top-[9%] sm:w-[23%]",
     delay: "1000ms",
   },
-    {
+  {
     id: "06",
     image: friolento,
     alt: "Additional marketing project",
@@ -69,7 +70,7 @@ const projects = [
   },
   {
     id: "07",
-    image: AWU, 
+    image: AWU,
     alt: "Additional branding project",
     size: "project-card-wide",
     position:
@@ -138,102 +139,102 @@ export default function ProjectWorks() {
 
       {/* LIGHT BACKGROUND OVERLAY */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[#F9FAFB]/40" />
+      <Container className="py-5 lg:py-8">
+        <div className="mx-auto max-w-[1440px]">
+          {/* HEADING */}
+          <div
+            className={`relative z-10 mx-auto max-w-3xl text-center transition-all duration-700 ${
+              isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+            }`}
+          >
+            <h2 className="text-4xl font-bold leading-tight text-[#223752] sm:text-5xl lg:text-6xl">
+              Real Projects {""}
+              <br className="sm:hidden" />{" "}
+              <span className="text-[#D2223E]">Real Impact</span>
+            </h2>
 
-      <div className="mx-auto max-w-[1440px]">
-        {/* HEADING */}
-        <div
-          className={`relative z-10 mx-auto max-w-3xl text-center transition-all duration-700 ${
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-          }`}
-        >
-          <h2 className="text-4xl font-bold leading-tight text-[#223752] sm:text-5xl lg:text-6xl">
-            Real Projects {""}
-            <br className="sm:hidden" />{" "}
-            <span className="text-[#D2223E]">Real Impact</span>
-          </h2>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#526174] sm:text-base">
+              A closer look at strategic thinking and meaningful results.
+            </p>
+          </div>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#526174] sm:text-base">
-            A closer look at strategic thinking and meaningful results.
-          </p>
-        </div>
+          {/* PROJECT GALLERY */}
+          <div
+            className={`project-gallery relative mx-auto mt-8 sm:mt-12 ${
+              isVisible ? "gallery-visible" : ""
+            }`}
+            onPointerEnter={() => setIsPaused(true)}
+            onPointerLeave={() => setIsPaused(false)}
+          >
+            {/* CAROUSEL FRAME */}
+            <div className="project-carousel relative mx-auto">
+              {projects.map((project, index) => {
+                // Calculate position relative to the active project
+                let distance = index - activeIndex;
 
-        {/* PROJECT GALLERY */}
-        <div
-          className={`project-gallery relative mx-auto mt-8 sm:mt-12 ${
-            isVisible ? "gallery-visible" : ""
-          }`}
-          onPointerEnter={() => setIsPaused(true)}
-          onPointerLeave={() => setIsPaused(false)}
-        >
-          {/* CAROUSEL FRAME */}
-          <div className="project-carousel relative mx-auto">
-            {projects.map((project, index) => {
-            // Calculate position relative to the active project
-let distance = index - activeIndex;
+                // Dynamically wrap projects around the carousel
+                const totalProjects = projects.length;
 
-// Dynamically wrap projects around the carousel
-const totalProjects = projects.length;
+                if (distance > totalProjects / 2) {
+                  distance -= totalProjects;
+                } else if (distance < -totalProjects / 2) {
+                  distance += totalProjects;
+                }
 
-if (distance > totalProjects / 2) {
-  distance -= totalProjects;
-} else if (distance < -totalProjects / 2) {
-  distance += totalProjects;
-}
+                const isCenter = distance === 0;
 
-const isCenter = distance === 0;
+                // Show only 5 projects at a time
+                if (Math.abs(distance) > 2) {
+                  return null;
+                }
 
-// Show only 5 projects at a time
-if (Math.abs(distance) > 2) {
-  return null;
-}
-
-              return (
-                <Link
-                  to="/case-study"
-                  key={project.id}
-                  className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${project.size || ""} ${
-                    isCenter ? "project-card-center" : ""
-                  } ${isVisible ? "opacity-100" : "opacity-0"}`}
-                  style={{
-                    transform: `
+                return (
+                  <Link
+                    to="/case-study"
+                    key={project.id}
+                    className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${project.size || ""} ${
+                      isCenter ? "project-card-center" : ""
+                    } ${isVisible ? "opacity-100" : "opacity-0"}`}
+                    style={{
+                      transform: `
                       translate(calc(-50% + ${distance * 210}px), -50%)
                       scale(${isCenter ? 1 : Math.abs(distance) === 1 ? 0.76 : 0.58})
                     `,
-                    zIndex: 10 - Math.abs(distance),
-                    opacity: Math.abs(distance) === 2 ? 0.75 : 1,
-                    pointerEvents: Math.abs(distance) === 2 ? "none" : "auto",
-                    transitionDelay: isVisible ? "0ms" : "0ms",
-                  }}
-                >
-                  {/* PROJECT IMAGE */}
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    className="h-full w-full object-cover"
-                  />
+                      zIndex: 10 - Math.abs(distance),
+                      opacity: Math.abs(distance) === 2 ? 0.75 : 1,
+                      pointerEvents: Math.abs(distance) === 2 ? "none" : "auto",
+                      transitionDelay: isVisible ? "0ms" : "0ms",
+                    }}
+                  >
+                    {/* PROJECT IMAGE */}
+                    <img
+                      src={project.image}
+                      alt={project.alt}
+                      className="h-full w-full object-cover"
+                    />
 
-                  {/* IMAGE OVERLAY */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/90 via-[#223752]/10 to-transparent" />
-                </Link>
-              );
-            })}
+                    {/* IMAGE OVERLAY */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#223752]/90 via-[#223752]/10 to-transparent" />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* EXPLORE BUTTON */}
+          <div className="relative z-20 mt-6 flex justify-center sm:mt-4">
+            <Link
+              to="/case-study"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#223752] sm:px-9"
+            >
+              Explore Case Studies
+              <span className="transition-transform duration-300 group-hover:translate-x-1"></span>
+            </Link>
           </div>
         </div>
-
-        {/* EXPLORE BUTTON */}
-        <div
-          className="relative z-20 mt-6 flex justify-center sm:mt-4"
-            
-        >
-          <Link
-            to="/case-study"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#223752] sm:px-9"
-          >
-            Explore Case Studies
-            <span className="transition-transform duration-300 group-hover:translate-x-1"></span>
-          </Link>
-        </div>
-      </div>
+      </Container>
     </section>
   );
 }

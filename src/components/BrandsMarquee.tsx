@@ -1,4 +1,4 @@
-
+import Container from "./Container";
 import brand1 from "../assets/brand1.jpeg";
 import brand2 from "../assets/brand2.jpeg";
 import brand3 from "../assets/brand3.jpeg";
@@ -34,7 +34,7 @@ const images= [
 const BrandsMarquee = () => {
   return (
     <section className="mx-auto w-full max-w-325 overflow-hidden py-10">
-
+<Container className="py-5 lg:py-8">
       {/* Section Heading */}
       <h2 className="mb-8 text-center text-xl text-[#D2223E] sm:text-2xl">
         Brands I've worked with
@@ -76,6 +76,7 @@ const BrandsMarquee = () => {
 
         </div>
       </div>
+     </Container>
     </section>
   );
 };

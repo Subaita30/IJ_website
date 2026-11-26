@@ -1,5 +1,5 @@
 
-
+import Container from "../components/Container";
 import teamctg from "../assets/teamctg.jpg";
 import IJ_brand from "../assets/IJ-brand.jpg";
 import WFA from "../assets/WFA.jpg";
@@ -39,7 +39,7 @@ const pausedBrands = [
 const VentureBrands = () => {
   return (
     <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-
+<Container className="py-5 lg:py-8">
       <div className="mx-auto w-full max-w-[1400px]">
 
         {/* SUCCESSFULLY ONGOING VENTURES */}
@@ -115,6 +115,7 @@ const VentureBrands = () => {
         </div>
 
       </div>
+      </Container>
     </section>
   );
 };

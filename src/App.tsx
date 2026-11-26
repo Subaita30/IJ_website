@@ -116,8 +116,6 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/case-study" element={<CaseStudy />} />
           <Route path="/photo-story" element={<PhotoStory/>} />  
-          
-
           <Route path="/contact" element={<Contact />} />
 
           <Route

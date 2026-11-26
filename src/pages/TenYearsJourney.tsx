@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-
+import Container from "../components/Container";
 import leadbangladesh from "../assets/leadbangladesh.jpg";
 import teamctg from "../assets/teamctg.jpg";
 import leadlife from "../assets/leadlife.jpg";
@@ -62,6 +62,7 @@ const itemVariants = {
 const TenYearsJourney = () => {
   return (
     <section className="overflow-hidden bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-18 lg:px-12 lg:py-18">
+     <Container className="py-5 lg:py-8">
       <div className="mx-auto w-full max-w-[1300px]">
         {/* SECTION HEADING */}
         <div className="-mt-6 mb-12 text-center sm:mb-16">
@@ -127,6 +128,7 @@ const TenYearsJourney = () => {
           ))}
         </div>
       </div>
+      </Container>
     </section>
   );
 };

@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import BrandsMarquee from "../components/BrandsMarquee";
 import CTASection from "../components/CTASection";
 import Footer from "../components/Footer";
+import Container from "../components/Container";
+
 
 import {
   Copy,
@@ -198,6 +200,8 @@ const Services = () => {
           <div className="absolute bottom-[-180px] right-[-5%] h-[400px] w-[400px] rounded-full bg-[#D2223E]/15 blur-[120px]" />
         </div>
         
+
+         <Container className="py-5 lg:py-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE: CONTENT */}
           <div className="flex w-full flex-col items-start">
@@ -260,6 +264,7 @@ const Services = () => {
             </div>
           </div>
         </div>
+        </Container>
       </section>
 
       {/* SERVICES OVERVIEW */}

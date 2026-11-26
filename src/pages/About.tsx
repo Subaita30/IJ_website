@@ -9,6 +9,7 @@ import TenYearsJourney from "./TenYearsJourney";
 import VentureBrands from "./VentureBrands";
 import GrowthHackingMethod from "./GrowthHackingMethod";
 import SuccessStories from "../components/SuccessStories";
+import Container from "../components/Container";
 
 import { Link } from "react-router-dom";
 import ij7 from "../assets/ij7.png";
@@ -101,6 +102,7 @@ function About() {
 
       {/* MY JOURNEY SECTION */}
       <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE - IMAGE */}
           <div className="relative overflow-hidden rounded-2xl">
@@ -152,6 +154,7 @@ function About() {
             </p>
           </div>
         </div>
+        </Container>
       </section>
 
       <TenYearsJourney />
@@ -160,6 +163,7 @@ function About() {
 
       {/* TEAM SECTION */}
       <section className="relative overflow-hidden bg-transparent px-5 py-10 sm:px-8 lg:px-12 lg:py-15">
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* LEFT - GROUP PHOTO */}
           <div className="relative">
@@ -236,12 +240,14 @@ function About() {
             </div>
           </div>
         </div>
+        </Container>
       </section>
 
       <GrowthHackingMethod />
 
       {/* work philosophy*/}
       <section className="bg-[#F9FAFB] px-5 pt-16 pb-6 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE - IMAGE */}
           <div className="relative mx-auto w-full max-w-[650px] lg:mx-0">
@@ -311,6 +317,7 @@ function About() {
             </div>
           </div>
         </div>
+        </Container>
       </section>
 
       {/* Brands Marquee Section */}
@@ -325,6 +332,7 @@ function About() {
         ref={aboutCtaRef}
         className="bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
       >
+        <Container className="py-5 lg:py-8">
         <div
           className="
       relative mx-auto grid w-full max-w-[1300px]
@@ -376,7 +384,7 @@ function About() {
             </p>
 
             {/* BUTTONS */}
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"> 
               {/* SERVICES BUTTON */}
               <Link
                 to="/services"
@@ -429,6 +437,7 @@ function About() {
             />
           </div>
         </div>
+        </Container>
       </section>
 
       <Footer />

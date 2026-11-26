@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import Container from "./Container";
+
 const usefulLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
@@ -16,7 +18,10 @@ export default function Footer() {
       id="site-footer"
       className="relative w-full overflow-hidden bg-[#223752] text-white"
     >
+     
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-14 sm:px-10 lg:px-16">
+        <Container className="py-5 lg:py-8">
+        
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 gap-10 pb-16 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_0.6fr] lg:gap-16">
           {/* Profile and Organizations */}
@@ -158,13 +163,15 @@ export default function Footer() {
 
         {/* Oversized Footer Name */}
         <div className="relative mt-0 flex h-[clamp(40px,17vw,300px)] sm:h-[clamp(75px,17vw,230px)] justify-center overflow-hidden">
-          <h2 className="absolute bottom-[-0.02em] left-1/2 z-0 -translate-x-1/2 scale-x-[0.80] sm:scale-x-[0.98] whitespace-nowrap text-[clamp(3.5rem,14vw,7rem)] font-black uppercase leading-[0.8] tracking-[-0.04em] text-[#cf364f] drop-shadow-[0_2px_4px_rgba(0,0,0,0.06)] sm:pr-5 sm:text-[clamp(4rem,13vw,13rem)] sm:tracking-[-0.07em] sm:drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)]">
+          <h2 className="absolute bottom-[-0.02em] left-1/2 z-0 -translate-x-1/2 scale-x-[0.80] sm:scale-x-[0.98] whitespace-nowrap text-[clamp(3rem,14vw,7rem)] font-black uppercase leading-[0.8] tracking-[-0.04em] text-[#cf364f] drop-shadow-[0_2px_4px_rgba(0,0,0,0.06)] sm:pr-5 sm:text-[clamp(4rem,11vw,13rem)] sm:tracking-[-0.07em] sm:drop-shadow-[0_8px_12px_rgba(0,0,0,0.25)]">
             IMTIAJ JEHAD
           </h2>
           {/* Bottom fading effect */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent via-[#223752]/35 to-[#223752] sm:h-16 sm:via-[#223752]/70" />
         </div>
+         </Container>
       </div>
+     
     </footer>
   );
 }

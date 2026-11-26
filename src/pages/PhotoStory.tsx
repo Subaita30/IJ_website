@@ -1,7 +1,7 @@
 import "../index.css";
 import { useEffect } from "react";
 import Footer from "../components/Footer";
-
+import Container from "../components/Container";
 import ij11 from "../assets/ij11.webp";
 
 import ij12 from "../assets/ij12.jpg";
@@ -517,8 +517,11 @@ if (mobileLine && mobileYearLabel) {
 
       {/* PHOTO STORY GALLERY */}
       <section>
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto mt-12 w-full max-w-[1300px] px-4 sm:px-0 lg:mt-17">
           {" "}
+
+          
           {/* TIMELINE */}
           <div className="relative">
             <div className="space-y-0">
@@ -691,6 +694,7 @@ if (mobileLine && mobileYearLabel) {
             </h3>
           </div>
         </div>
+        </Container>
       </section>
 
       <Footer />

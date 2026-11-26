@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
 
+
 import ijNews1 from "../assets/ijNews1.jpeg";
 import ijNews2 from "../assets/ijNews2.jpg";
 import ijNews3 from "../assets/ijNews3.jpeg";
@@ -151,34 +152,35 @@ export default function SuccessStories() {
           ))}
         </div>
       </div>
+      
+        {/* Video Stories */}
+        <div className="mx-auto mt-16 lg:mt-24 max-w-7xl">
+          <div className="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="mx-auto mb-8 max-w-7xl translate-y-5 text-center">
+              <h2 className="text-3xl font-black uppercase text-[#223752] lg:text-6xl">
+                Success <span className="text-[#D2223E]">Stories</span>
+              </h2>
+            </div>
+          </div>
 
-      {/* Video Stories */}
-      <div className="mx-auto mt-16 lg:mt-24 max-w-7xl">
-        <div className="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <div className="mx-auto mb-8 max-w-7xl translate-y-5 text-center">
-            <h2 className="text-3xl font-black uppercase text-[#223752] lg:text-6xl">
-              Success <span className="text-[#D2223E]">Stories</span>
-            </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {videos.map((video) => (
+              <div key={video.id} className="group">
+                <div className="overflow-hidden rounded-2xl bg-[#223752] shadow-lg">
+                  <iframe
+                    src={getFacebookEmbedUrl(video.src)}
+                    title={video.title}
+                    className="aspect-video w-full"
+                    style={{ border: "none" }}
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {videos.map((video) => (
-            <div key={video.id} className="group">
-              <div className="overflow-hidden rounded-2xl bg-[#223752] shadow-lg">
-                <iframe
-                  src={getFacebookEmbedUrl(video.src)}
-                  title={video.title}
-                  className="aspect-video w-full"
-                  style={{ border: "none" }}
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      
     </section>
   );
 }
