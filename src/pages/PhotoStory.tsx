@@ -258,18 +258,18 @@ const photoStories: PhotoStoryItem[] = [
 ];
 
 const timelineColors = [
-  "#F0A0AE", // 2012 - light red
-  "#B5CBE8", // 2013 - light blue
-  "#F0A0AE", // 2014 - light red
-  "#B5CBE8", // 2015 - light blue
-  "#F0A0AE", // 2016 - light red
-  "#B5CBE8", // 2017 - light blue
-  "#F0A0AE", // 2018 - light red
-  "#B5CBE8", // 2019 - light blue
-  "#F0A0AE", // 2021 - light red
-  "#B5CBE8", // 2022 - light blue
-  "#F0A0AE", // 2023 - light red
-  "#B5CBE8", // 2024 - light blue
+  "#E78598", // 2012 - light red
+  "#91B3DD", // 2013 - light blue
+  "#E78598", // 2014 - light red
+  "#91B3DD", // 2015 - light blue
+  "#E78598", // 2016 - light red
+  "#91B3DD", // 2017 - light blue
+  "#E78598", // 2018 - light red
+  "#91B3DD", // 2019 - light blue
+  "#E78598", // 2021 - light red
+  "#91B3DD", // 2022 - light blue
+  "#E78598", // 2023 - light red
+  "#91B3DD", // 2024 - light blue
 ];
 
 const photoStoryGroups = photoStories.reduce<
@@ -371,7 +371,15 @@ const PhotoStory = () => {
 
         const yearLabel = group.querySelector<HTMLElement>("[data-year-label]");
 
-        if (!frames.length || !line || !yearLabel) return;
+        const mobileLine = group.querySelector<HTMLElement>(
+          "[data-mobile-timeline-line]",
+        );
+
+        const mobileYearLabel = group.querySelector<HTMLElement>(
+          "[data-mobile-year-label]",
+        );
+
+        if (!frames.length) return;
 
         const firstFrame = frames[0];
         const lastFrame = frames[frames.length - 1];
@@ -380,13 +388,43 @@ const PhotoStory = () => {
         const firstRect = firstFrame.getBoundingClientRect();
         const lastRect = lastFrame.getBoundingClientRect();
 
-        const lineTop = firstRect.top - groupRect.top;
-        const lineHeight = lastRect.bottom - firstRect.top;
+        // DESKTOP TIMELINE
+        if (line && yearLabel) {
+          const lineTop = firstRect.top - groupRect.top;
+          const lineHeight = lastRect.bottom - firstRect.top;
 
-        line.style.top = `${lineTop}px`;
-        line.style.height = `${lineHeight}px`;
+          line.style.top = `${lineTop}px`;
+          line.style.height = `${lineHeight}px`;
 
-        yearLabel.style.top = `${lineTop + lineHeight / 2}px`;
+          yearLabel.style.top = `${lineTop + lineHeight / 2}px`;
+        }
+
+        // MOBILE
+if (mobileLine && mobileYearLabel) {
+  const yearRect = mobileYearLabel.getBoundingClientRect();
+
+  const lastStory = group.querySelector<HTMLElement>(
+    "[data-story-row]:last-child",
+  );
+
+  const lastDescription = lastStory?.querySelector<HTMLElement>(
+    ".photo-story-copy",
+  );
+
+  const descriptionEnd = lastDescription
+    ? lastDescription.getBoundingClientRect().bottom
+    : lastRect.bottom;
+
+  // Start slightly below the year label
+  const mobileLineTop = yearRect.bottom - groupRect.top + 10;
+
+  // End at the bottom of the final description
+  const mobileLineHeight =
+    descriptionEnd - groupRect.top - mobileLineTop;
+
+  mobileLine.style.top = `${mobileLineTop}px`;
+  mobileLine.style.height = `${Math.max(0, mobileLineHeight)}px`;
+}
       });
     };
 
@@ -484,7 +522,7 @@ const PhotoStory = () => {
           {/* TIMELINE */}
           <div className="relative">
             <div className="space-y-0">
-              {photoStoryGroups.map((group) => (
+              {photoStoryGroups.map((group, groupIndex) => (
                 <div
                   key={group.year}
                   data-year-group
@@ -514,15 +552,49 @@ const PhotoStory = () => {
                     />
                   </div>
 
-                 {/* ONE YEAR LABEL PER GROUP */}
-<div
-  data-year-label
-  className="absolute left-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 -rotate-90 bg-[#F9FAFB] px-3 py-3 lg:block"
->
-  <span className="photo-story-year inline-block whitespace-nowrap text-7xl font-bold tracking-[0.2em]">
-    {group.year}
-  </span>
-</div>
+                  {/* ONE YEAR LABEL PER GROUP */}
+                  <div
+                    data-year-label
+                    className="absolute left-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 -rotate-90 bg-[#F9FAFB] px-3 py-3 lg:block"
+                  >
+                    <span className="photo-story-year inline-block whitespace-nowrap text-7xl font-bold tracking-[0.2em]">
+                      {group.year}
+                    </span>
+                  </div>
+
+                  {/* MOBILE YEAR LABEL */}
+                  <div
+                    data-mobile-year-label
+                    className={`relative z-10 mb-3 flex sm:hidden ${
+                      groupIndex % 2 === 0
+                        ? "justify-end translate-x-3"
+                        : "justify-start -translate-x-3"
+                    }`}
+                  >
+                    <span className="photo-story-year whitespace-nowrap text-4xl font-bold tracking-[0.12em]">
+                      {group.year}
+                    </span>
+                  </div>
+                  {/* MOBILE TIMELINE */}
+                  <div
+                    data-mobile-timeline-line
+                    className={`pointer-events-none absolute z-0 hidden w-[2px] sm:hidden ${
+                      groupIndex % 2 === 0 ? "right-[-7px]" : "left-[-7px]"
+                    }`}
+                    style={{ backgroundColor: group.color }}
+                  >
+                    {/* START DOT */}
+                    <span
+                      className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                      style={{ backgroundColor: group.color }}
+                    />
+
+                    {/* END DOT */}
+                    <span
+                      className="absolute bottom-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full"
+                      style={{ backgroundColor: group.color }}
+                    />
+                  </div>
 
                   <div className="space-y-14 sm:space-y-20 lg:space-y-24">
                     {group.stories.map(({ story, index }) => (
@@ -532,18 +604,17 @@ const PhotoStory = () => {
                         data-story-side={
                           index % 2 === 0 ? "image-left" : "image-right"
                         }
-                        className={`relative grid items-start gap-x-0 gap-y-4 ${
-                          index % 2 === 0
-                            ? "grid-cols-[minmax(0,1fr)_26px]"
-                            : "grid-cols-[26px_minmax(0,1fr)]"
-                        } sm:grid-cols-1 sm:items-center sm:gap-7 lg:grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] lg:gap-8`}
+                        data-mobile-side={
+                          groupIndex % 2 === 0 ? "right" : "left"
+                        }
+                        className="relative grid grid-cols-1 items-start gap-y-4 sm:items-center sm:gap-7 lg:grid-cols-[minmax(0,1fr)_76px_minmax(0,1fr)] lg:gap-8"
                       >
                         {/* IMAGE */}
                         <div
-                          className={`photo-story-image w-full ${
+                          className={`photo-story-image col-start-1 row-start-1 w-full ${
                             index % 2 === 0
-                              ? "col-start-1 row-start-1"
-                              : "col-start-2 row-start-1 lg:col-start-3"
+                              ? "lg:col-start-1"
+                              : "lg:col-start-3"
                           } sm:col-start-auto sm:row-start-auto lg:row-start-1`}
                         >
                           <div
@@ -572,24 +643,8 @@ const PhotoStory = () => {
                             </div>
                           </div>
                         </div>
-                        {/* YEAR */}
-                        <div
-                          className={`flex items-center justify-center ${
-                            index % 2 === 0
-                              ? "col-start-2 row-start-1"
-                              : "col-start-1 row-start-1"
-                          } sm:col-start-auto sm:row-start-auto lg:col-start-2 lg:row-start-1`}
-                        >
-                          {/* MOBILE YEAR — STACKED DIGITS */}
-                          <span
-                            data-story-year
-                            className="photo-story-year flex flex-col items-center text-[33px] font-bold leading-[0.9] sm:hidden"
-                          >
-                            {story.year.split("").map((digit, digitIndex) => (
-                              <span key={digitIndex}>{digit}</span>
-                            ))}
-                          </span>
-
+                        {/* YEAR - TABLET ONLY */}
+                        <div className="hidden items-center justify-center sm:flex lg:col-start-2 lg:row-start-1">
                           {/* TABLET AND DESKTOP YEAR — ORIGINAL DESIGN */}
                           <span
                             data-story-year
@@ -601,7 +656,7 @@ const PhotoStory = () => {
 
                         {/* STORY DESCRIPTION */}
                         <div
-                          className={`photo-story-copy col-span-2 row-start-2 w-full sm:col-span-1 sm:row-start-auto lg:row-start-1 ${
+                          className={`photo-story-copy col-span-1 row-start-2 w-full sm:col-span-1 sm:row-start-auto lg:row-start-1 ${
                             index % 2 === 1
                               ? "lg:col-start-1"
                               : "lg:col-start-3"

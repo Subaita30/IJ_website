@@ -573,63 +573,57 @@
   transform: translate(0, 0);
 }
 
-/* MOBILE - MOVE AWAY FROM THE YEAR VERTICALLY */
-@media (max-width: 1023px) {
-  .photo-story-motion-ready
-  [data-story-row] .photo-story-image {
-    transform: translateY(25px);
-  }
+/* =========================================
+   MOBILE - ALTERNATING TIMELINE ANIMATIONS
+========================================= */
+
+@media (max-width: 639px) {
+
+  /* INITIAL STORY POSITION */
 
   .photo-story-motion-ready
+  [data-story-row] .photo-story-image,
+  .photo-story-motion-ready
   [data-story-row] .photo-story-copy {
-    transform: translateY(-25px);
+    opacity: 0;
+    transition:
+      opacity 0.9s ease,
+      transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
   }
+
+  /* TIMELINE ON RIGHT - MOVE BOTH FROM RIGHT TO LEFT */
+
+  .photo-story-motion-ready
+  [data-mobile-side="right"] .photo-story-image,
+  .photo-story-motion-ready
+  [data-mobile-side="right"] .photo-story-copy {
+    transform: translateX(35px);
+  }
+
+  /* TIMELINE ON LEFT - MOVE BOTH FROM LEFT TO RIGHT */
+
+  .photo-story-motion-ready
+  [data-mobile-side="left"] .photo-story-image,
+  .photo-story-motion-ready
+  [data-mobile-side="left"] .photo-story-copy {
+    transform: translateX(-35px);
+  }
+
+  /* VISIBLE POSITION */
 
   .photo-story-motion-ready
   [data-story-row].is-visible .photo-story-image,
   .photo-story-motion-ready
   [data-story-row].is-visible .photo-story-copy {
-    transform: translateY(0);
-  }
-}
-
-
-/* PHONE - ALTERNATING HORIZONTAL STORY ANIMATIONS */
-@media (max-width: 639px) {
-  /* YEAR ON RIGHT */
-  .photo-story-motion-ready
-    [data-story-side="image-left"]
-    .photo-story-image {
-    transform: translateX(35px);
-  }
-
-  .photo-story-motion-ready
-    [data-story-side="image-left"]
-    .photo-story-copy {
-    transform: translateX(-35px);
-  }
-
-  /* YEAR ON LEFT */
-  .photo-story-motion-ready
-    [data-story-side="image-right"]
-    .photo-story-image {
-    transform: translateX(-35px);
-  }
-
-  .photo-story-motion-ready
-    [data-story-side="image-right"]
-    .photo-story-copy {
-    transform: translateX(35px);
-  }
-
-  /* FINAL VISIBLE POSITION */
-  .photo-story-motion-ready
-    [data-story-row].is-visible
-    .photo-story-image,
-  .photo-story-motion-ready
-    [data-story-row].is-visible
-    .photo-story-copy {
+    opacity: 1;
     transform: translateX(0);
+  }
+
+  /* MOBILE TIMELINE */
+
+  [data-mobile-timeline-line] {
+    display: block;
   }
 }
 
