@@ -192,7 +192,7 @@ const Services = () => {
     <main className="min-h-screen bg-[#F9FAFB] text-[#223752]">
       {/* SERVICES HERO */}
       
-      <section className="relative isolate mt-5 w-full overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] px-5 pt-5 sm:px-8 lg:px-10 lg:pt-8">
+      <section className="relative isolate mt-5 w-full overflow-hidden bg-gradient-to-br from-[#EAF0F7] via-[#F9FAFB] to-[#F8E9EC] pt-5 lg:pt-8">
         {/* BACKGROUND GRADIENTS */}
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute -top-32 left-1/2 h-[400px] w-[650px] -translate-x-1/2 rounded-full bg-[#223752]/10 blur-[120px]" />
@@ -255,7 +255,7 @@ const Services = () => {
 
           {/* RIGHT SIDE: IMAGE */}
           <div className="relative mx-auto w-full max-w-[600px] lg:ml-auto">
-            <div className="relative aspect-[4/4.3] overflow-hidden rounded-[22px] sm:aspect-[4/3.5]">
+            <div className="relative aspect-[4/4.3] overflow-hidden rounded-xl sm:aspect-[4/3.5]">
               <img
                 src={ij10}
                 alt="Imtiaj Jehad"
@@ -331,11 +331,12 @@ const Services = () => {
           ))}
         </div>
       </section>
-
-      {/*services*/}
+   
+      {/*3 services*/}
+       <Container className="py-5 lg:py-8">
       <section
         ref={sectionRef}
-        className="bg-[#F9FAFB] px-5 py-7 sm:py-14 sm:px-8 lg:px-12"
+        className="bg-[#F9FAFB] py-7 sm:py-14"
       >
         <div className="mx-auto grid xl:max-w-7xl items-center gap-10 xl:grid-cols-2 xl:gap-16">
           {/* Left side */}
@@ -393,11 +394,12 @@ const Services = () => {
           </div>
         </div>
       </section>
+      </Container>
 
       {/* ONE-ON-ONE CONSULTATION SECTION Detailed*/}
       <section
         id="one-on-one-consultation"
-        className="relative isolate overflow-hidden px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+        className="relative isolate overflow-hidden py-20 lg:py-28"
         style={{
           backgroundImage: `url(${conBG2})`,
           backgroundSize: "cover",
@@ -407,7 +409,7 @@ const Services = () => {
       >
         {/* Background overlay */}
         <div className="absolute inset-0 -z-10 bg-[#14263D]/65" />
-
+ <Container className="py-5 lg:py-8">
         <div className="relative mx-auto max-w-7xl">
           {/* Section heading */}
           <div className="mb-16 text-center lg:mb-24">
@@ -572,10 +574,11 @@ const Services = () => {
             })}
           </div>
         </div>
+        </Container>
       </section>
 
       {/* PROBLEM SECTION */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#F0F2F8] via-[#F9FAFB] to-[#FCECEF] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#F0F2F8] via-[#F9FAFB] to-[#FCECEF] py-20 lg:py-28">
         {/* Subtle decorative gradient shades */}
         <div
           aria-hidden="true"
@@ -586,7 +589,7 @@ const Services = () => {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-40 -right-20 -z-10 h-[450px] w-[450px] rounded-full bg-[#D2223E]/[0.07] blur-[120px]"
         />
-
+<Container className="py-5 lg:py-8">
         <div className="relative mx-auto max-w-7xl">
           {/* CENTERED HEADING */}
           <div className="mx-auto mb-14 max-w-3xl text-center sm:mb-20">
@@ -655,12 +658,14 @@ const Services = () => {
             ))}
           </div>
         </div>
+        </Container>
       </section>
 
       {/* YEARLY STRATEGIC MARKETING PLAN */}
+      <Container className="py-5 lg:py-8">
       <section
         ref={planRef}
-        className="bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+        className="bg-[#F9FAFB] py-20 lg:py-28"
       >
         <div className="mx-auto max-w-7xl">
           <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
@@ -744,9 +749,11 @@ const Services = () => {
           </div>
         </div>
       </section>
+      </Container>
 
       {/* WHY I AM THE BEST FIT */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F0EFFA] via-[#E9E8F7] to-[#DCE7FA] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <Container className="py-5 lg:py-8">
         <div className="mx-auto max-w-7xl">
           {/* SECTION HEADING */}
           <div className="mb-14 text-center sm:mb-16">
@@ -833,7 +840,7 @@ const Services = () => {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group flex min-h-[235px] flex-col items-center rounded-2xl border border-white/70 bg-white/65 px-5 py-7 text-center shadow-[0_8px_24px_rgba(34,55,82,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/90 hover:shadow-[0_16px_32px_rgba(34,55,82,0.16)]"
+                className="group flex min-h-[235px] flex-col items-center rounded-xl border border-white/70 bg-white/65 px-5 py-7 text-center shadow-[0_8px_24px_rgba(34,55,82,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:bg-white/90 hover:shadow-[0_16px_32px_rgba(34,55,82,0.16)]"
               >
                 {/* ICON */}
                 <div
@@ -855,6 +862,7 @@ const Services = () => {
             ))}
           </div>
         </div>
+        </Container>
       </section>
 
       {/* Brands Marquee Section */}

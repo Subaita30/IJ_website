@@ -164,7 +164,7 @@ function About() {
       {/* TEAM SECTION */}
       <section className="relative overflow-hidden bg-transparent py-10 lg:py-15">
         <Container className="py-5 lg:py-8">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-15">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-10 lg:grid-cols-2">
           {/* LEFT - GROUP PHOTO */}
           <div className="relative">
             <div className="relative overflow-hidden rounded-xl border-[4px] border-[#223752]/10">
@@ -337,7 +337,7 @@ function About() {
           className="
       relative mx-auto grid w-full max-w-[1300px]
       min-h-[560px] grid-cols-1 items-center
-      overflow-hidden rounded-2xl
+      overflow-hidden rounded-xl
       border border-white/20
       bg-[#132641] md:bg-gradient-to-br md:from-[#375476] md:via-[#365072] md:to-[#132641]
       shadow-[0_20px_35px_rgba(34,55,82,0.20),0_35px_80px_rgba(34,55,82,0.30),0_0_25px_rgba(210,34,62,0.12)]

@@ -20,7 +20,7 @@ const growthSteps = [
   {
     number: "02",
     title: "Audit",
-    subtitle: "The Existing Model/Method",
+    subtitle: "The Existing Method",
     description:
       "I will review and audit the current processes to evaluate what's working and how they are performing.",
   },
@@ -36,7 +36,7 @@ const growthSteps = [
     title: "Align",
     subtitle: "The Team",
     description:
-      "I will conduct a session to ensure all team members are aligned and working together as a cohesive unit to achieve the goal.",
+      "I will conduct a session to align the team and strengthen collaboration toward our shared goal.",
   },
   {
     number: "05",
@@ -83,7 +83,7 @@ const GrowthCard = ({
         cardsRef.current[index] = element;
       }}
       style={{ y }}
-      className={`group relative flex h-[320px] flex-col overflow-hidden rounded-2xl border p-5 shadow-lg backdrop-blur-md transition-colors duration-300 sm:h-[300px] sm:p-6 lg:h-[350px] lg:p-6 ${
+      className={`group relative flex h-[320px] flex-col overflow-hidden rounded-xl border p-5 shadow-lg backdrop-blur-md transition-colors duration-300 sm:h-[300px] sm:p-6 lg:h-[350px] lg:p-6 ${
         isActive
           ? "border-[#D2223E]/70 bg-[#D2223E]/20"
           : "border-white/25 bg-white/10"
@@ -107,7 +107,7 @@ const GrowthCard = ({
       </h3>
 
       {/* CARD DESCRIPTION */}
-      <p className="mt-5 text-sm leading-7 text-black sm:text-base sm:leading-8">
+      <p className="mt-5 text-sm text-justify leading-7 text-black sm:text-base sm:leading-8">
         {stage.description}
       </p>
 
@@ -200,7 +200,7 @@ const GrowthHackingMethod = () => {
       <div className="relative z-10 mx-auto w-full max-w-[1350px]">
         {/* CENTERED HEADER */}
         <div className="mx-auto mb-14 max-w-[750px] w-full text-center sm:mb-20">
-          <h2 className="relative -translate-y-3 whitespace-nowrap text-3xl font-black leading-tight tracking-tight text-[#223752] sm:-translate-y-4 sm:text-4xl lg:-translate-y-9 lg:text-5xl">
+          <h2 className="relative -translate-y-3 whitespace-nowrap text-[29px] font-black leading-tight tracking-tight text-[#223752] sm:-translate-y-4 sm:text-4xl lg:-translate-y-9 lg:text-5xl">
             <span className="text-[#D2223E]">Growth</span> Hacking{" "}
             <span className="text-[#D2223E]">Method</span>
           </h2>
