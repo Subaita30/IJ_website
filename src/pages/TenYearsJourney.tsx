@@ -61,7 +61,7 @@ const itemVariants = {
 
 const TenYearsJourney = () => {
   return (
-    <section className="overflow-hidden bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-18 lg:px-12 lg:py-18">
+    <section className="overflow-hidden bg-[#F9FAFB] py-16 sm:py-18 lg:py-18">
      <Container className="py-5 lg:py-8">
       <div className="mx-auto w-full max-w-[1300px]">
         {/* SECTION HEADING */}
@@ -93,7 +93,7 @@ const TenYearsJourney = () => {
               }`}
             >
               {/* IMAGE */}
-              <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#223752]/10 bg-white p-0 shadow-sm sm:p-0 lg:w-[17%]">
+              <div className="flex w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#223752]/10 bg-white p-0 shadow-sm sm:p-0 lg:w-[17%]">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -102,7 +102,7 @@ const TenYearsJourney = () => {
               </div>
 
               {/* DESCRIPTION BOX */}
-              <div className="flex min-w-0 flex-1 flex-col justify-center rounded-2xl border border-[#223752]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 lg:p-4">
+              <div className="flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-[#223752]/15 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 lg:p-4">
                 {/* STORY TITLE */}
                 <div className="mb-4">
                   <h3 className="text-xl font-black leading-snug text-[#223752] sm:text-2xl lg:text-3xl">

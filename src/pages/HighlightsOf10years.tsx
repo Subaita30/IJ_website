@@ -74,7 +74,7 @@ const cardVariants = {
 
 const HighlightsOf10years = () => {
   return (
-    <section className="relative overflow-hidden bg-[#223752] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20 lg:px-12 lg:pt-16 lg:pb-24">
+    <section className="relative overflow-hidden bg-[#223752] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
       {/* BACKGROUND IMAGE */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -110,7 +110,7 @@ const HighlightsOf10years = () => {
                   y: -6,
                   transition: { duration: 0.3 },
                 }}
-                className="group relative flex min-h-[180px] flex-col justify-center overflow-hidden rounded-2xl bg-white/40 p-5 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-6"
+                className="group relative flex min-h-[180px] flex-col justify-center overflow-hidden rounded-xl bg-white/40 p-5 shadow-sm backdrop-blur-lg transition duration-300 hover:-translate-y-1 hover:bg-white/75 hover:shadow-xl sm:p-6"
               >
                 {/* NUMBER + TITLE */}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

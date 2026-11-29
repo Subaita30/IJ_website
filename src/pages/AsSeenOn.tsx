@@ -12,7 +12,7 @@ const logos = [seen1, seen2, seen3, seen4, seen5, seen6, seen7, seen8];
 
 function AsSeenOn() {
   return (
-    <section className="overflow-hidden bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
+    <section className="overflow-hidden bg-[#F9FAFB] py-14 sm:py-16">
       <Container className="py-5 lg:py-8">
         {/* SECTION CONTAINER */}
         <div className="mx-auto w-full max-w-[1300px]">

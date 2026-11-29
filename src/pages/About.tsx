@@ -101,7 +101,7 @@ function About() {
       <HighlightsOf10years />
 
       {/* MY JOURNEY SECTION */}
-      <section className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="bg-[#F9FAFB] py-16 sm:py-20 lg:py-24">
         <Container className="py-5 lg:py-8">
         <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE - IMAGE */}
@@ -162,9 +162,9 @@ function About() {
       <VentureBrands />
 
       {/* TEAM SECTION */}
-      <section className="relative overflow-hidden bg-transparent px-5 py-10 sm:px-8 lg:px-12 lg:py-15">
+      <section className="relative overflow-hidden bg-transparent py-10 lg:py-15">
         <Container className="py-5 lg:py-8">
-        <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-12 lg:grid-cols-2 lg:gap-15">
           {/* LEFT - GROUP PHOTO */}
           <div className="relative">
             <div className="relative overflow-hidden rounded-xl border-[4px] border-[#223752]/10">
@@ -246,7 +246,7 @@ function About() {
       <GrowthHackingMethod />
 
       {/* work philosophy*/}
-      <section className="bg-[#F9FAFB] px-5 pt-16 pb-6 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+      <section className="bg-[#F9FAFB] pt-16 pb-6 sm:py-20 lg:py-24">
         <Container className="py-5 lg:py-8">
         <div className="mx-auto grid w-full max-w-[1300px] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* LEFT SIDE - IMAGE */}
@@ -330,7 +330,7 @@ function About() {
       {/* CTA SECTION */}
       <section
         ref={aboutCtaRef}
-        className="bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+        className="bg-[#F9FAFB] py-14 sm:py-20 lg:py-24"
       >
         <Container className="py-5 lg:py-8">
         <div
