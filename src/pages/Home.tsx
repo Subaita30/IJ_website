@@ -195,13 +195,15 @@ function Home() {
         </div>
       </section>
 
+
+ <Container className="py-5 lg:py-8">
       {/* L-shaped cards section */}
-      <section className="px-4 py-6 xl:px-12 xl:py-6">
+      <section className="py-6 xl:py-6">
         {/* Top row: two cards + statement */}
-        <div className="xl:mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="xl:mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Card 1 */}
-          <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
+          <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
               10+
             </h3>
             <br />
@@ -211,8 +213,8 @@ function Home() {
           </div>
 
           {/* Card 2 */}
-          <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-white">
+          <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
               400+
             </h3>
             <br />
@@ -222,8 +224,8 @@ function Home() {
           </div>
 
           {/* Statement in the upper-right space */}
-          <div className="flex flex-col justify-center px-4 py-6 lg:pl-6">
-            <h2 className="cardText text-xl text-justify max-w-sm xl:text-3xl font-bold font-style:italic leading-tight tracking-tight lg:text-2xl">
+          <div className="flex flex-col justify-center px-4 py-4 lg:pl-6">
+            <h2 className="cardText text-xl text-justify max-w-sm font-bold font-style:italic leading-tight tracking-tight lg:text-[28px]">
               Turning innovative ideas into impactful results through creative
               marketing, technology, and strategic business solutions.
             </h2>
@@ -231,10 +233,10 @@ function Home() {
         </div>
 
         {/* Bottom row: three horizontal cards */}
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
+        <div className="mt-2 grid gap-4 md:grid-cols-3">
           {/* Card 3 */}
           <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
+            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
               7,000+
             </h3>
             <br />
@@ -245,7 +247,7 @@ function Home() {
 
           {/* Card 4 */}
           <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ecbfbfd6] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-7xl text-5xl font-bold tracking-tight text-[#28251F]">
+            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
               50+
             </h3>
             <br />
@@ -266,220 +268,220 @@ function Home() {
           </div>
         </div>
       </section>
-
+</Container>
       {/* Brands Marquee Section */}
       <BrandsMarquee />
-<Container className="py-5 lg:py-8">
-      {/* About Introduction Section */}
-      <section ref={introRef} >
-        {/* CTA Buttons: normal position first, fixed after scrolling */}
-        <FloatingButtons ctaRef={ctaRef} cardsRef={introRef} />
+      <Container className="py-5 lg:py-8">
+        {/* About Introduction Section */}
+        <section ref={introRef}>
+          {/* CTA Buttons: normal position first, fixed after scrolling */}
+          <FloatingButtons ctaRef={ctaRef} cardsRef={introRef} />
 
-        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
-          {/* Left: Image */}
-          <div className="group relative">
-            <div className="overflow-hidden rounded-xl">
-              <img
-                src={ij_about}
-                alt="Imtiaj Jehad"
-                className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[600px]"
-              />
-            </div>
-          </div>
-
-          {/* Right: Text */}
-          <div className="flex flex-col items-start">
-            <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#223752] sm:text-4xl xl:text-5xl">
-              More Than Marketing
-              <span className="mt-2 block text-[#D2223E]">
-                A Mindset for Growth.
-              </span>
-            </h2>
-
-            <p className="mt-6 max-w-2xl text-base text-justify leading-8 text-[#526174] sm:text-lg">
-              I believe meaningful growth begins with the right mindset,
-              combining creative thinking, strategic marketing, and technology
-              to build stronger brands and achieve lasting results. Over the
-              past 10 years, I have grown into a creative, results-driven
-              marketing professional who lives and breathes marketing. From
-              developing innovative ideas and creating engaging brand
-              experiences to executing impactful campaigns, I am passionate
-              about connecting businesses with their audiences. Throughout this
-              journey, I have written 7,000+ copies, collaborated with 400+
-              brands, directed 50+ AVs, OVCs, and music films, managed $6M+ in
-              digital advertising spend, executed 500+ marketing campaigns,
-              worked across five countries, organized 100+ events, and created
-              content for 200+ websites.
-            </p>
-
-            <Link
-              to="/about"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#223752]"
-            >
-              Discover My Story
-              <span aria-hidden="true"></span>
-            </Link>
-          </div>
-        </div>
-      </section>
-      
-
-      {/*services*/}
-      <section
-        ref={sectionRef}
-        className="bg-[#F9FAFB] px-5 py-16 sm:px-8 lg:px-12"
-      >
-        <div className="mx-auto grid xl:max-w-7xl items-center gap-10 xl:grid-cols-2 xl:gap-16">
-          {/* Left side */}
-          <div className="flex items-center gap-5">
-            <span className="text-[120px] font-bold leading-none text-[#223752] sm:text-[180px]">
-              3
-            </span>
-
-            <div>
-              <h2 className="text-xl lg:text-3xl font-bold text-[#D2223E] xl:text-4xl">
-                Ways I Can Help You
-              </h2>
-
-              <p className="mt-5 xl:max-w-md text-justify leading-relaxed text-black">
-                Make your business growth 4x faster or build your brand's
-                sustainability with personalized consulting, creative marketing,
-                and tech services.
-              </p>
-            </div>
-          </div>
-
-          {/* Right side: animated service cards */}
-          <div className="flex flex-col gap-5">
-            {[
-              {
-                title: "One-on-One Consultation",
-                service: "consultation",
-              },
-              {
-                title: "Build A Dedicated Team for You within My Team",
-                service: "dedicated-team",
-              },
-              {
-                title: "Partner as Your Full-Service Marketing Agency",
-                service: "marketing-agency",
-              },
-            ].map((item, index) => (
-              <div
-                key={item.service}
-                className={`group flex min-h-[64px] items-center justify-start text-left sm:justify-center sm:text-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#223752] hover:text-white sm:text-lg ${
-                  isVisible
-                    ? "translate-x-0 opacity-100"
-                    : "translate-x-12 opacity-0"
-                }`}
-                style={{
-                  transitionDelay: isVisible ? `${index * 250}ms` : "0ms",
-                }}
-              >
-                <span className="shrink-0 font-bold text-[#D2223E] transition-colors group-hover:text-white">
-                  →
-                </span>
-
-                <span>{item.title}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-</Container>
-      <ConsultService />
-
-<Container className="py-5 lg:py-8">
-      {/* MY APPROACH SECTION */}
-      <section
-        ref={approachRef}
-        id="approach"
-        className="bg-[#F9FAFB] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
-      >
-        <div className="mx-auto max-w-[1440px]">
-          {/* Heading and introduction */}
-          <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
-            <h2 className="text-4xl whitespace-nowrap text-center text-[clamp(2rem,5.5vw,2.5rem)] font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
-              From Insight <span className="text-[#D2223E]">To Impact</span>
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg sm:leading-8">
-              I combine strategic thinking, creative execution, and continuous
-              analysis to help businesses move forward with clarity and purpose.
-            </p>
-
-            <div className="mx-auto mt-7 h-1 w-16 rounded-full bg-[#D2223E]" />
-          </div>
-
-          {/* Portrait and six stages */}
-          <div className="grid items-stretch gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-            {/* Portrait with gradient glow */}
-            <div className="relative isolate mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
-              {/* Gradient Glow */}
-              <div className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-gradient-to-br from-[#D2223E]/30 via-[#738CAB]/25 to-[#223752]/40 blur-2xl" />
-
-              {/* Decorative Corner */}
-              <div className="absolute -bottom-3 -left-3 z-20 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
-
-              {/* Portrait Image */}
-              <div className="relative z-10 min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
+            {/* Left: Image */}
+            <div className="group relative">
+              <div className="overflow-hidden rounded-xl">
                 <img
-                  src={ij6}
+                  src={ij_about}
                   alt="Imtiaj Jehad"
-                  className="absolute inset-0 h-full w-full object-contain object-top
-                                        [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
-                                        [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]"
+                  className="h-[380px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[480px] lg:h-[600px]"
                 />
               </div>
             </div>
 
-            {/* Process cards */}
-            <div className="grid content-start grid-cols-1 sm:grid-cols-2">
+            {/* Right: Text */}
+            <div className="flex flex-col items-start">
+              <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#223752] sm:text-4xl xl:text-5xl">
+                More Than Marketing
+                <span className="mt-2 block text-[#D2223E]">
+                  A Mindset for Growth.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-2xl text-base text-justify leading-8 text-[#526174] sm:text-lg">
+                I believe meaningful growth begins with the right mindset,
+                combining creative thinking, strategic marketing, and technology
+                to build stronger brands and achieve lasting results. Over the
+                past 10 years, I have grown into a creative, results-driven
+                marketing professional who lives and breathes marketing. From
+                developing innovative ideas and creating engaging brand
+                experiences to executing impactful campaigns, I am passionate
+                about connecting businesses with their audiences. Throughout
+                this journey, I have written 7,000+ copies, collaborated with
+                400+ brands, directed 50+ AVs, OVCs, and music films, managed
+                $6M+ in digital advertising spend, executed 500+ marketing
+                campaigns, worked across five countries, organized 100+ events,
+                and created content for 200+ websites.
+              </p>
+
+              <Link
+                to="/about"
+                className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#D2223E] px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#223752]"
+              >
+                Discover My Story
+                <span aria-hidden="true"></span>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/*services*/}
+        <section
+          ref={sectionRef}
+          className="bg-[#F9FAFB] py-16"
+        >
+          <div className="grid items-center gap-10 xl:grid-cols-2 xl:gap-16">
+            {/* Left side */}
+            <div className="flex items-center gap-5">
+              <span className="text-[120px] font-bold leading-none text-[#223752] sm:text-[180px]">
+                3
+              </span>
+
+              <div>
+                <h2 className="text-xl lg:text-3xl font-bold text-[#D2223E] xl:text-4xl">
+                  Ways I Can Help You
+                </h2>
+
+                <p className="mt-5 xl:max-w-md text-justify leading-relaxed text-black">
+                  Make your business growth 4x faster or build your brand's
+                  sustainability with personalized consulting, creative
+                  marketing, and tech services.
+                </p>
+              </div>
+            </div>
+
+            {/* Right side: animated service cards */}
+            <div className="flex flex-col gap-5">
               {[
                 {
-                  number: "01",
-                  title: "Research",
-                  description:
-                    "Understand the market, audience, and business objectives.",
+                  title: "One-on-One Consultation",
+                  service: "consultation",
                 },
                 {
-                  number: "02",
-                  title: "Data Analysis",
-                  description:
-                    "Turn insights and data into informed decisions.",
+                  title: "Build A Dedicated Team for You within My Team",
+                  service: "dedicated-team",
                 },
                 {
-                  number: "03",
-                  title: "Planning",
-                  description:
-                    "Build a focused strategy with clear priorities.",
+                  title: "Partner as Your Full-Service Marketing Agency",
+                  service: "marketing-agency",
                 },
-                {
-                  number: "04",
-                  title: "Execution",
-                  description:
-                    "Bring the strategy to life through purposeful action.",
-                },
-                {
-                  number: "05",
-                  title: "Monitoring",
-                  description:
-                    "Track progress and identify opportunities to improve.",
-                },
-                {
-                  number: "06",
-                  title: "Result Tracking",
-                  description: "Measure outcomes and refine the next steps.",
-                },
-              ].map((stage, index) => (
-                <article
-                  key={stage.number}
+              ].map((item, index) => (
+                <div
+                  key={item.service}
+                  className={`group flex min-h-[64px] items-center justify-start text-left sm:justify-center sm:text-center gap-3 rounded-xl border border-[#223752] px-4 py-4 text-base text-[#223752] transition-all duration-500 ease-out hover:-translate-y-1 hover:bg-[#223752] hover:text-white sm:text-lg ${
+                    isVisible
+                      ? "translate-x-0 opacity-100"
+                      : "translate-x-12 opacity-0"
+                  }`}
                   style={{
-                    transitionDelay: approachVisible
-                      ? `${index * 180}ms`
-                      : "0ms",
+                    transitionDelay: isVisible ? `${index * 250}ms` : "0ms",
                   }}
-                  className={`group relative overflow-hidden rounded-xl border border-[#D7DDE5]
+                >
+                  <span className="shrink-0 font-bold text-[#D2223E] transition-colors group-hover:text-white">
+                    →
+                  </span>
+
+                  <span>{item.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </Container>
+      <ConsultService />
+
+      <Container className="py-5 lg:py-8">
+        {/* MY APPROACH SECTION */}
+        <section
+          ref={approachRef}
+          id="approach"
+          className="bg-[#F9FAFB] py-16 sm:py-20 lg:py-24"
+        >
+          <div>
+            {/* Heading and introduction */}
+            <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+              <h2 className="text-4xl whitespace-nowrap text-center text-[clamp(2rem,5.5vw,2.5rem)] font-bold tracking-tight text-[#223752] sm:text-5xl lg:text-6xl">
+                From Insight <span className="text-[#D2223E]">To Impact</span>
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg sm:leading-8">
+                I combine strategic thinking, creative execution, and continuous
+                analysis to help businesses move forward with clarity and
+                purpose.
+              </p>
+
+              <div className="mx-auto mt-7 h-1 w-16 rounded-full bg-[#D2223E]" />
+            </div>
+
+            {/* Portrait and six stages */}
+            <div className="grid items-stretch gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              {/* Portrait with gradient glow */}
+              <div className="relative isolate mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+                {/* Gradient Glow */}
+                <div className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-gradient-to-br from-[#D2223E]/30 via-[#738CAB]/25 to-[#223752]/40 blur-2xl" />
+
+                {/* Decorative Corner */}
+                <div className="absolute -bottom-3 -left-3 z-20 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
+
+                {/* Portrait Image */}
+                <div className="relative z-10 min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">
+                  <img
+                    src={ij6}
+                    alt="Imtiaj Jehad"
+                    className="absolute inset-0 h-full w-full object-contain object-top
+                                        [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
+                                        [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]"
+                  />
+                </div>
+              </div>
+
+              {/* Process cards */}
+              <div className="grid content-start grid-cols-1 sm:grid-cols-2">
+                {[
+                  {
+                    number: "01",
+                    title: "Research",
+                    description:
+                      "Understand the market, audience, and business objectives.",
+                  },
+                  {
+                    number: "02",
+                    title: "Data Analysis",
+                    description:
+                      "Turn insights and data into informed decisions.",
+                  },
+                  {
+                    number: "03",
+                    title: "Planning",
+                    description:
+                      "Build a focused strategy with clear priorities.",
+                  },
+                  {
+                    number: "04",
+                    title: "Execution",
+                    description:
+                      "Bring the strategy to life through purposeful action.",
+                  },
+                  {
+                    number: "05",
+                    title: "Monitoring",
+                    description:
+                      "Track progress and identify opportunities to improve.",
+                  },
+                  {
+                    number: "06",
+                    title: "Result Tracking",
+                    description: "Measure outcomes and refine the next steps.",
+                  },
+                ].map((stage, index) => (
+                  <article
+                    key={stage.number}
+                    style={{
+                      transitionDelay: approachVisible
+                        ? `${index * 180}ms`
+                        : "0ms",
+                    }}
+                    className={`group relative overflow-hidden rounded-xl border border-[#D7DDE5]
                                         bg-gradient-to-br from-white via-[#F3F6FA] to-[#E5ECF5]
                                         p-6 shadow-sm
                                         transition-all duration-700 ease-out
@@ -492,108 +494,105 @@ function Home() {
                                             ? "translate-y-0 opacity-100"
                                             : "translate-y-12 opacity-0"
                                         }`}
-                >
-                  {/* Gradient accent on the left */}
-                  <div
-                    className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0
+                  >
+                    {/* Gradient accent on the left */}
+                    <div
+                      className="absolute left-0 top-0 h-full w-1 origin-top scale-y-0
                                         bg-gradient-to-b from-[#D2223E] to-[#223752]
                                         transition-transform duration-500 group-hover:scale-y-100"
-                  />
+                    />
 
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="text-sm font-semibold tracking-wider text-[#D2223E]">
-                      {stage.number}
-                    </span>
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="text-sm font-semibold tracking-wider text-[#D2223E]">
+                        {stage.number}
+                      </span>
 
-                    <span className="h-px w-10 bg-[#D2223E]/50 transition-all duration-300 group-hover:w-16 group-hover:bg-[#D2223E]" />
-                  </div>
+                      <span className="h-px w-10 bg-[#D2223E]/50 transition-all duration-300 group-hover:w-16 group-hover:bg-[#D2223E]" />
+                    </div>
 
-                  <h3 className="text-xl font-semibold tracking-tight text-[#223752] transition-colors duration-300 group-hover:text-[#D2223E] sm:text-2xl">
-                    {stage.title}
-                  </h3>
+                    <h3 className="text-xl font-semibold tracking-tight text-[#223752] transition-colors duration-300 group-hover:text-[#D2223E] sm:text-2xl">
+                      {stage.title}
+                    </h3>
 
-                  <p className="mt-3 max-w-sm text-sm leading-6 text-[#526174] sm:text-base sm:leading-7">
-                    {stage.description}
-                  </p>
-                </article>
-              ))}
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-[#526174] sm:text-base sm:leading-7">
+                      {stage.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-      {/* END MY APPROACH SECTION */}
-</Container>
-
+        </section>
+        {/* END MY APPROACH SECTION */}
+      </Container>
 
       {/* VIDEO PRODUCTION SECTION */}
       <section
         id="video-productions"
-        className="overflow-hidden bg-gradient-to-br from-[#F9FAFB] via-[#E8EDF3] to-[#738CAB]/70 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+        className="overflow-hidden bg-gradient-to-br from-[#F9FAFB] via-[#E8EDF3] to-[#738CAB]/70 py-20 sm:py-24 lg:py-28"
       >
-
         <Container className="py-5 lg:py-8">
-        <div className="mx-auto max-w-[1440px]">
-          {/* Section Heading */}
-          <div className="mb-12 text-center sm:mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-[#D2223E] sm:text-4xl md:text-5xl lg:text-6xl">
-              Video <span className="text-[#223752]">Productions</span>
-            </h2>
+          <div className="mx-auto max-w-[1440px]">
+            {/* Section Heading */}
+            <div className="mb-12 text-center sm:mb-16">
+              <h2 className="text-4xl font-bold tracking-tight text-[#D2223E] sm:text-4xl md:text-5xl lg:text-6xl">
+                Video <span className="text-[#223752]">Productions</span>
+              </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg">
-              A collection of creative stories, brand campaigns, and visual
-              experiences conceptualized by Imtiaj Jehad.
-            </p>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#526174] sm:text-lg">
+                A collection of creative stories, brand campaigns, and visual
+                experiences conceptualized by Imtiaj Jehad.
+              </p>
 
-            <div className="mx-auto mt-7 h-1 w-20 rounded-full bg-[#D2223E]" />
-          </div>
+              <div className="mx-auto mt-7 h-1 w-20 rounded-full bg-[#D2223E]" />
+            </div>
 
-          {/* Video Marquee */}
-          <div className="overflow-hidden">
-            <div className="video-marquee flex w-max gap-6">
-              {/* Duplicate the list for seamless looping */}
-              {[...videoProjects, ...videoProjects].map((video, index) => (
-                <article
-                  key={`${video.id}-${index}`}
-                  className="group w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl sm:w-[360px] lg:w-[400px]"
-                >
-                  {/* Facebook Video */}
-                  <div className="relative aspect-video overflow-hidden bg-transparent">
-                    <iframe
-                      src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
-                        video.url,
-                      )}&show_text=false`}
-                      className="absolute inset-0 h-full w-full"
-                      style={{ border: "none", background: "transparent" }}
-                      scrolling="no"
-                      allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
-                      allowFullScreen
-                      title={video.title}
-                    />
-                  </div>
+            {/* Video Marquee */}
+            <div className="overflow-hidden">
+              <div className="video-marquee flex w-max gap-6">
+                {/* Duplicate the list for seamless looping */}
+                {[...videoProjects, ...videoProjects].map((video, index) => (
+                  <article
+                    key={`${video.id}-${index}`}
+                    className="group w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl sm:w-[360px] lg:w-[400px]"
+                  >
+                    {/* Facebook Video */}
+                    <div className="relative aspect-video overflow-hidden bg-transparent">
+                      <iframe
+                        src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+                          video.url,
+                        )}&show_text=false`}
+                        className="absolute inset-0 h-full w-full"
+                        style={{ border: "none", background: "transparent" }}
+                        scrolling="no"
+                        allow="clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        allowFullScreen
+                        title={video.title}
+                      />
+                    </div>
 
-                  {/* Bottom Accent */}
-                  <div className="h-1 w-full bg-gradient-to-r from-[#D2223E] to-[#738CAB]" />
-                </article>
-              ))}
+                    {/* Bottom Accent */}
+                    <div className="h-1 w-full bg-gradient-to-r from-[#D2223E] to-[#738CAB]" />
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Text */}
+            <div className="mt-12 text-center">
+              <p className="text-sm font-medium tracking-wide text-[#223752] sm:text-base">
+                Every brand has a story. Let's create something worth watching.
+              </p>
             </div>
           </div>
-
-          {/* Bottom Text */}
-          <div className="mt-12 text-center">
-            <p className="text-sm font-medium tracking-wide text-[#223752] sm:text-base">
-              Every brand has a story. Let's create something worth watching.
-            </p>
-          </div>
-        </div>
         </Container>
       </section>
       {/* END VIDEO PRODUCTION SECTION */}
 
       <ProjectWorks />
 
-      <Team/>
+      <Team />
 
-      
       <SuccessStories />
 
       <CTASection />

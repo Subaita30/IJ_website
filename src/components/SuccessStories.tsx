@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { PointerEvent } from "react";
-
+import Container from "./Container";
 
 import ijNews1 from "../assets/ijNews1.jpeg";
 import ijNews2 from "../assets/ijNews2.jpg";
@@ -152,7 +152,7 @@ export default function SuccessStories() {
           ))}
         </div>
       </div>
-      
+      <Container className="py-5 lg:py-8">
         {/* Video Stories */}
         <div className="mx-auto mt-16 lg:mt-24 max-w-7xl">
           <div className="mb-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -166,7 +166,7 @@ export default function SuccessStories() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {videos.map((video) => (
               <div key={video.id} className="group">
-                <div className="overflow-hidden rounded-2xl bg-[#223752] shadow-lg">
+                <div className="overflow-hidden rounded-xl bg-[#223752] shadow-lg">
                   <iframe
                     src={getFacebookEmbedUrl(video.src)}
                     title={video.title}
@@ -180,6 +180,7 @@ export default function SuccessStories() {
             ))}
           </div>
         </div>
+        </Container>
       
     </section>
   );

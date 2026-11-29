@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import Container from "../components/Container";
 
 
 
@@ -9,14 +10,16 @@ const services = [
   {
     id: "marketing-communications",
     title: "Marketing & Communications",
+    titleHeight: "h-20",
     description:
-      "Build a clear marketing message and connect your brand with the right audience through strategic communication.",
+      "Build clear marketing message and connect brand with the right audience through strategic communication.",
     path: "/services#marketing-communications",
     icon: "code",
   },
   {
     id: "marketing-advisor",
     title: "Marketing Advisor",
+    titleHeight: "h-20",
     description:
       "Get practical marketing guidance, strategic direction, and a clear plan to support sustainable business growth.",
     path: "/services#marketing-advisor",
@@ -144,7 +147,7 @@ function ConsultService() {
       {/* Soft overlay keeps text readable */}
       <div className="absolute inset-0 -z-10 bg-[#E9EDF5]/45 backdrop-blur-[2px]" />
 
-      
+      <Container className="py-5 lg:py-8">
         <div className="mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[0.95fr_1.65fr] lg:items-center lg:gap-8">
           {/* Left introduction */}
           <div className="max-w-[520px]">
@@ -187,11 +190,13 @@ function ConsultService() {
                   <ServiceIcon type={service.icon} />
                 </div>
 
-                <h3 className="mt-6 border-b border-[#8792A3]/70 pb-3 text-xl font-bold tracking-tight text-[#364153] sm:text-2xl">
-                  {service.title}
-                </h3>
+                <h3
+  className={`mt-6 flex items-end border-b border-[#8792A3]/70 pb-3 text-xl font-bold leading-tight tracking-tight text-[#364153] sm:text-2xl ${service.titleHeight}`}
+>
+  {service.title}
+</h3>
 
-                <p className="mt-5 text-base leading-6 text-[#364153]">
+                <p className="mt-5 text-base text-justify leading-6 text-[#364153]">
                   {service.description}
                 </p>
 
@@ -211,6 +216,7 @@ function ConsultService() {
             ))}
           </div>
         </div>
+        </Container>
       
     </section>
   );

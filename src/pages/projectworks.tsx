@@ -127,7 +127,7 @@ export default function ProjectWorks() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-[#F9FAFB] px-5 py-20 sm:px-8 lg:px-12 lg:py-28"
+      className="relative isolate overflow-hidden bg-[#F9FAFB] py-20 lg:py-28"
     >
       {/* BACKGROUND IMAGE */}
       <div
@@ -140,7 +140,7 @@ export default function ProjectWorks() {
       {/* LIGHT BACKGROUND OVERLAY */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[#F9FAFB]/40" />
       <Container className="py-5 lg:py-8">
-        <div className="mx-auto max-w-[1440px]">
+        <div>
           {/* HEADING */}
           <div
             className={`relative z-10 mx-auto max-w-3xl text-center transition-all duration-700 ${
@@ -186,7 +186,7 @@ export default function ProjectWorks() {
                 const isCenter = distance === 0;
 
                 // Show only 5 projects at a time
-                if (Math.abs(distance) > 2) {
+                if (Math.abs(distance) > 3) {
                   return null;
                 }
 
@@ -197,16 +197,16 @@ export default function ProjectWorks() {
                     className={`project-card group absolute left-1/2 top-1/2 overflow-hidden rounded-lg bg-[#223752] ${project.size || ""} ${
                       isCenter ? "project-card-center" : ""
                     } ${isVisible ? "opacity-100" : "opacity-0"}`}
-                    style={{
-                      transform: `
-                      translate(calc(-50% + ${distance * 210}px), -50%)
-                      scale(${isCenter ? 1 : Math.abs(distance) === 1 ? 0.76 : 0.58})
-                    `,
-                      zIndex: 10 - Math.abs(distance),
-                      opacity: Math.abs(distance) === 2 ? 0.75 : 1,
-                      pointerEvents: Math.abs(distance) === 2 ? "none" : "auto",
-                      transitionDelay: isVisible ? "0ms" : "0ms",
-                    }}
+                   style={{
+  transform: `
+    translate(calc(-50% + ${distance * 180}px), -50%)
+    scale(${isCenter ? 1 : Math.abs(distance) === 1 ? 0.76 : Math.abs(distance) === 2 ? 0.58 : 0.45})
+  `,
+  zIndex: 10 - Math.abs(distance),
+  opacity: Math.abs(distance) === 3 ? 0.65 : 1,
+  pointerEvents: Math.abs(distance) >= 2 ? "none" : "auto",
+  transitionDelay: "0ms",
+}}
                   >
                     {/* PROJECT IMAGE */}
                     <img
