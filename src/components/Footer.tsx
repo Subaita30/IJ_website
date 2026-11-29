@@ -19,7 +19,7 @@ export default function Footer() {
       className="relative w-full overflow-hidden bg-[#223752] text-white"
     >
      
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-14 sm:px-10 lg:px-16">
+      <div className="relative z-10 mx-auto max-w-[1440px] pt-14">
         <Container className="py-5 lg:py-8">
         
         {/* Main Footer Content */}

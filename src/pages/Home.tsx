@@ -421,7 +421,7 @@ function Home() {
                 <div className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-gradient-to-br from-[#D2223E]/30 via-[#738CAB]/25 to-[#223752]/40 blur-2xl" />
 
                 {/* Decorative Corner */}
-                <div className="absolute -bottom-3 -left-3 z-20 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
+                <div className="absolute -bottom-3 -left-0 z-20 h-32 w-32 rounded-tl-[3rem] border-b-2 border-l-2 border-[#D2223E]/70" />
 
                 {/* Portrait Image */}
                 <div className="relative z-10 min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">

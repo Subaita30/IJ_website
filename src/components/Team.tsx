@@ -23,7 +23,7 @@ const Team = () => {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
 
           {/* PHOTO 1 - TOP LEFT */}
-          <div className="group relative min-h-[230px] overflow-hidden rounded-2xl">
+          <div className="group relative min-h-[200px] overflow-hidden rounded-xl">
             <img
               src={group1}
               alt="Team collaboration"
@@ -32,7 +32,7 @@ const Team = () => {
           </div>
 
           {/* TEXT PANEL */}
-          <div className="flex min-h-[250px] flex-col justify-center rounded-2xl border border-[#223752]/10 bg-white/60 p-7 lg:col-span-1">
+          <div className="flex min-h-[200px] flex-col justify-center rounded-xl border border-[#223752]/10 bg-white/60 p-7 lg:col-span-1">
 
             <h3 className="mb-4 text-2xl font-bold leading-snug text-[#223752] sm:text-3xl">
               Great People.
@@ -53,7 +53,7 @@ const Team = () => {
           </div>
 
           {/* PHOTO 3 - TOP RIGHT */}
-          <div className="group relative min-h-[230px] overflow-hidden rounded-2xl lg:col-span-2">
+          <div className="group relative min-h-[200px] overflow-hidden rounded-xl lg:col-span-2">
             <img
               src={group4_2}
               alt="Team gathering"
@@ -62,7 +62,7 @@ const Team = () => {
           </div>
 
           {/* PHOTO 4 - BOTTOM LEFT */}
-          <div className="group relative min-h-[200px] overflow-hidden rounded-2xl sm:min-h-[250px] lg:col-span-2">
+          <div className="group relative min-h-[230px] overflow-hidden rounded-xl sm:min-h-[250px] lg:col-span-2">
             <img
               src={leadbdgroup}
               alt="Team members working together"
@@ -72,7 +72,7 @@ const Team = () => {
           </div>
 
           {/* PHOTO 5 - BOTTOM RIGHT */}
-          <div className="group relative min-h-[250px] overflow-hidden rounded-2xl lg:col-span-2">
+          <div className="group relative min-h-[250px] overflow-hidden rounded-xl lg:col-span-2">
             <img
               src={group2}
               alt="Shared team experience"

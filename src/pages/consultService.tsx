@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import Container from "../components/Container";
 
-
-
 import servicesBg from "../assets/consult_bg.jpg";
 
 const services = [
@@ -141,7 +139,7 @@ function ConsultService() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-cover bg-center px-5 py-12 sm:px-8 sm:py-16 lg:min-h-[760px] lg:px-12 lg:py-20"
+      className="relative isolate overflow-hidden bg-cover bg-center py-12 sm:py-16 lg:min-h-[760px] lg:py-20"
       style={{ backgroundImage: `url(${servicesBg})` }}
     >
       {/* Soft overlay keeps text readable */}
@@ -191,10 +189,10 @@ function ConsultService() {
                 </div>
 
                 <h3
-  className={`mt-6 flex items-end border-b border-[#8792A3]/70 pb-3 text-xl font-bold leading-tight tracking-tight text-[#364153] sm:text-2xl ${service.titleHeight}`}
->
-  {service.title}
-</h3>
+                  className={`mt-6 flex items-end border-b border-[#8792A3]/70 pb-3 text-xl font-bold leading-tight tracking-tight text-[#364153] sm:text-2xl ${service.titleHeight}`}
+                >
+                  {service.title}
+                </h3>
 
                 <p className="mt-5 text-base text-justify leading-6 text-[#364153]">
                   {service.description}
@@ -216,8 +214,7 @@ function ConsultService() {
             ))}
           </div>
         </div>
-        </Container>
-      
+      </Container>
     </section>
   );
 }

@@ -89,7 +89,7 @@ export default function SuccessStories() {
   };
 
   return (
-    <section className="w-full overflow-hidden bg-[#F9FAFB] px-5 pb-10 pt-0 sm:py-14 sm:px-8 lg:px-16">
+    <section className="w-full overflow-hidden bg-[#F9FAFB] pb-10 pt-0 sm:py-14">
       {/* Section Heading */}
       <div className="mx-auto mb-12 max-w-7xl text-center">
         <h2 className="text-3xl font-black uppercase tracking-tight text-[#D2223E] sm:text-5xl lg:text-6xl">
