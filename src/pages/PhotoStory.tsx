@@ -518,7 +518,7 @@ if (mobileLine && mobileYearLabel) {
       {/* PHOTO STORY GALLERY */}
       <section>
         <Container className="py-5 lg:py-8">
-        <div className="mx-auto mt-12 w-full max-w-[1300px] px-4 sm:px-0 lg:mt-17">
+        <div className="mx-auto mt-12 w-full max-w-[1300px] px-1 lg:mt-17">
           {" "}
 
           
