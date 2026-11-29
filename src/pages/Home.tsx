@@ -136,7 +136,7 @@ function Home() {
                                     max-sm:scale-[0.97] max-sm:-translate-y-4
 
                                     xl:h-full xl:w-full
-                                    xl:translate-x-2 xl:-translate-y-0
+                                    xl:translate-x-4 xl:-translate-y-0
 
                                     [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
                                     [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]

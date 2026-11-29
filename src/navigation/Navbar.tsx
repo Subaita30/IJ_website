@@ -16,7 +16,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
     
-<nav className="relative z-20 mx-auto flex w-full xl:max-w-[1400px] flex-wrap items-center justify-between gap-5 bg-transparent px-6 pt-7 sm:px-10 lg:px-18">
+<nav className="relative z-20 mx-auto flex w-full xl:max-w-[1400px] flex-wrap items-center justify-between gap-5 bg-transparent px-6 pt-7 sm:px-10 lg:px-15">
 
       <Link to="/" className="shrink-0">
         <img
