@@ -178,16 +178,19 @@ function Home() {
 
           {/* Supporting text beneath portrait - mobile */}
           <p className="mx-auto mt-5 max-w-md px-5 text-center text-sm leading-6 text-[#223752] sm:mt-6 sm:text-base sm:leading-7 lg:hidden">
-            I am Imtiaj Jehad - a marketing strategist and entrepreneur helping
-            brands grow through creative thinking, strategic marketing, and
-            technology.
+            I’m Imtiaj Jehad, a data-driven marketing strategist, creative
+            content expert, and entrepreneur with 12+ years of hands-on
+            experience helping brands grow, scale, and stay relevant across
+            borders.
           </p>
 
           {/* Supporting text - desktop */}
           <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:bottom-75 lg:block lg:text-lg xl:left-32 xl:bottom-70 xl:max-w-sm">
-            <br />I am Imtiaj Jehad - a marketing strategist and entrepreneur
-            helping brands grow through creative thinking, strategic marketing,
-            and technology.
+            <br />
+            I’m Imtiaj Jehad, a data-driven marketing strategist, creative
+            content expert, and entrepreneur with 12+ years of hands-on
+            experience helping brands grow, scale, and stay relevant across
+            borders.
           </p>
 
           {/* Desktop hero buttons */}
@@ -195,80 +198,79 @@ function Home() {
         </div>
       </section>
 
+      <Container className="py-5 lg:py-8">
+        {/* L-shaped cards section */}
+        <section className="py-6 xl:py-6">
+          {/* Top row: two cards + statement */}
+          <div className="xl:mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {/* Card 1 */}
+            <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+              <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
+                12+
+              </h3>
+              <br />
+              <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
+                Years of experience running a marketing and tech company
+              </h1>
+            </div>
 
- <Container className="py-5 lg:py-8">
-      {/* L-shaped cards section */}
-      <section className="py-6 xl:py-6">
-        {/* Top row: two cards + statement */}
-        <div className="xl:mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {/* Card 1 */}
-          <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#D2223E] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
-              10+
-            </h3>
-            <br />
-            <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
-              Years of experience running a marketing and tech company
-            </h1>
+            {/* Card 2 */}
+            <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+              <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
+                450+
+              </h3>
+              <br />
+              <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
+                Clients served
+              </h1>
+            </div>
+
+            {/* Statement in the upper-right space */}
+            <div className="flex flex-col justify-center px-4 py-4 lg:pl-6">
+              <h2 className="cardText text-xl text-justify max-w-sm font-bold font-style:italic leading-tight tracking-tight lg:text-[28px]">
+                Turning innovative ideas into impactful results through creative
+                marketing, technology, and strategic business solutions.
+              </h2>
+            </div>
           </div>
 
-          {/* Card 2 */}
-          <div className="flex lg:h-52 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
-              400+
-            </h3>
-            <br />
-            <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
-              Clients served
-            </h1>
-          </div>
+          {/* Bottom row: three horizontal cards */}
+          <div className="mt-2 grid gap-4 md:grid-cols-3">
+            {/* Card 3 */}
+            <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+              <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
+                8,000+
+              </h3>
+              <br />
+              <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
+                Creative copies written for social media
+              </h1>
+            </div>
 
-          {/* Statement in the upper-right space */}
-          <div className="flex flex-col justify-center px-4 py-4 lg:pl-6">
-            <h2 className="cardText text-xl text-justify max-w-sm font-bold font-style:italic leading-tight tracking-tight lg:text-[28px]">
-              Turning innovative ideas into impactful results through creative
-              marketing, technology, and strategic business solutions.
-            </h2>
-          </div>
-        </div>
+            {/* Card 4 */}
+            <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ecbfbfd6] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+              <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
+                55+
+              </h3>
+              <br />
+              <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
+                OVCs, documentaries, and music films directed
+              </h1>
+            </div>
 
-        {/* Bottom row: three horizontal cards */}
-        <div className="mt-2 grid gap-4 md:grid-cols-3">
-          {/* Card 3 */}
-          <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ADBCDC] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
-              7,000+
-            </h3>
-            <br />
-            <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
-              Creative copies written for social media
-            </h1>
+            {/* Card 5 */}
+            <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
+              <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
+                $9M+
+              </h3>
+              <br />
+              <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
+                Paid ads managed
+              </h1>
+            </div>
           </div>
-
-          {/* Card 4 */}
-          <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#ecbfbfd6] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-[#28251F]">
-              50+
-            </h3>
-            <br />
-            <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-black">
-              OVCs, documentaries, and music films directed
-            </h1>
-          </div>
-
-          {/* Card 5 */}
-          <div className="flex lg:min-h-48 flex-col justify-between rounded-2xl bg-[#223752] p-6 sm:p-8 transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl">
-            <h3 className="lg:text-6xl text-5xl font-bold tracking-tight text-white">
-              $6M+
-            </h3>
-            <br />
-            <h1 className="lg:text-xl text-sm font-semibold tracking-tight text-white">
-              Paid ads managed
-            </h1>
-          </div>
-        </div>
-      </section>
-</Container>
+        </section>
+      </Container>
       {/* Brands Marquee Section */}
       <BrandsMarquee />
       <Container className="py-5 lg:py-8">
@@ -300,18 +302,19 @@ function Home() {
 
               <p className="mt-6 max-w-2xl text-base text-justify leading-8 text-[#526174] sm:text-lg">
                 I believe meaningful growth begins with the right mindset,
-                combining creative thinking, strategic marketing, and technology
-                to build stronger brands and achieve lasting results. Over the
-                past 10 years, I have grown into a creative, results-driven
-                marketing professional who lives and breathes marketing. From
-                developing innovative ideas and creating engaging brand
-                experiences to executing impactful campaigns, I am passionate
-                about connecting businesses with their audiences. Throughout
-                this journey, I have written 7,000+ copies, collaborated with
-                400+ brands, directed 50+ AVs, OVCs, and music films, managed
-                $6M+ in digital advertising spend, executed 500+ marketing
-                campaigns, worked across five countries, organized 100+ events,
-                and created content for 200+ websites.
+                combining creative thinking, strategic marketing, technology,
+                and AI to build stronger brands and achieve lasting results.
+                Over the past 12 years, I have grown into a creative,
+                results-driven marketing professional who lives and breathes
+                marketing. From developing innovative ideas and creating
+                engaging brand experiences to executing impactful campaigns, I
+                am passionate about connecting businesses with their audiences.
+                Throughout this journey, I have written 8,000+ pieces of
+                marketing copy, collaborated with 450+ brands, directed 55+ AVs,
+                OVCs, and music films, managed $9M+ in digital advertising
+                spend, executed 500+ marketing campaigns, worked across five
+                countries, organized 100+ events, and created content for 200+
+                websites.
               </p>
 
               <Link
@@ -326,10 +329,7 @@ function Home() {
         </section>
 
         {/*services*/}
-        <section
-          ref={sectionRef}
-          className="bg-[#F9FAFB] py-16"
-        >
+        <section ref={sectionRef} className="bg-[#F9FAFB] py-16">
           <div className="grid items-center gap-10 xl:grid-cols-2 xl:gap-16">
             {/* Left side */}
             <div className="flex items-center gap-5">

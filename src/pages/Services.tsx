@@ -226,9 +226,10 @@ const Services = () => {
 
               {/* Description */}
               <p className="mt-7 max-w-[540px] text-justify text-base leading-7 text-[#223752]/80 sm:text-lg sm:leading-8 lg:mt-9">
-                From strategic planning and creative marketing to technology and
-                business development, I bring together the right expertise to
-                help businesses move forward.
+                From strategic planning and creative marketing to technology, AI
+                implementation, and business development, I bring together the
+                right expertise to help businesses grow, innovate, and move
+                forward with confidence.
               </p>
 
               {/* BUTTONS */}
