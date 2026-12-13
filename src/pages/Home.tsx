@@ -13,7 +13,7 @@ import { useEffect, useState, useRef } from "react";
 
 import ij_about from "../assets/ij_about.jpg";
 import ij5 from "../assets/ij5.png";
-import ij6 from "../assets/ij6.png";
+import ij40 from "../assets/ij40.png";
 
 import { Link } from "react-router-dom";
 
@@ -414,9 +414,9 @@ function Home() {
             </div>
 
             {/* Portrait and six stages */}
-            <div className="grid items-stretch gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+           <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
               {/* Portrait with gradient glow */}
-              <div className="relative isolate mx-auto w-full max-w-[460px] lg:mx-0 lg:max-w-none">
+              <div className="relative isolate mx-auto w-full max-w-[460px] lg:order-2 lg:mx-0 lg:max-w-none">
                 {/* Gradient Glow */}
                 <div className="pointer-events-none absolute -inset-5 z-0 rounded-[2rem] bg-gradient-to-br from-[#D2223E]/30 via-[#738CAB]/25 to-[#223752]/40 blur-2xl" />
 
@@ -426,7 +426,7 @@ function Home() {
                 {/* Portrait Image */}
                 <div className="relative z-10 min-h-[420px] overflow-hidden rounded-sm sm:min-h-[560px]">
                   <img
-                    src={ij6}
+                    src={ij40}
                     alt="Imtiaj Jehad"
                     className="absolute inset-0 h-full w-full object-contain object-top
                                         [mask-image:linear-gradient(to_bottom,#000_0%,#000_65%,transparent_100%)]
@@ -436,7 +436,7 @@ function Home() {
               </div>
 
               {/* Process cards */}
-              <div className="grid content-start grid-cols-1 sm:grid-cols-2">
+              <div className="grid content-start grid-cols-1 sm:grid-cols-2 lg:order-1">
                 {[
                   {
                     number: "01",
