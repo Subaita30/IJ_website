@@ -19,12 +19,12 @@ import { useEffect, useState, useRef } from "react";
 
 import ij10 from "../assets/ij10.png";
 import conBG2 from "../assets/conBG2.jpg";
-import consultation from "../assets/consultation.jpg";
-import strategy from "../assets/strategy.jpg";
+import ij_cons from "../assets/ij_cons.jpg";
+import strategy from "../assets/strategy.jpeg";
 import digitalMarketing from "../assets/digitalMarketing.png";
 import development from "../assets/development.png";
 import visual from "../assets/visual.png";
-import event from "../assets/event.jpg";
+import IJevent from "../assets/IJevent.jpg";
 
 const Services = () => {
   const servicesOverview = [
@@ -36,7 +36,7 @@ const Services = () => {
         "Creative Campaign Planner",
         "Paid Media Growth Hacker",
       ],
-      image: consultation,
+      image: ij_cons,
       cardStyle: "bg-[#B51F37]",
     },
     {
@@ -96,7 +96,7 @@ const Services = () => {
         "Product Launches",
         "Promotional Campaigns",
       ],
-      image: event,
+      image: IJevent,
       cardStyle: "bg-[#B51F37]",
     },
   ];
@@ -301,7 +301,7 @@ const Services = () => {
                 <img
                   src={service.image}
                   alt=""
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="h-full w-full object-fill transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
               {/* SERVICE TITLE */}
