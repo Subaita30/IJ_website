@@ -142,60 +142,63 @@ function Home() {
                                     [-webkit-mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)]
                                 "
             />
-
-            {/* Upper-left headline */}
-            <div
-              className={`absolute bottom-3 left-5 z-10 transition-all duration-700 ease-out max-sm:left-5 max-sm:top-auto max-sm:bottom-25 sm:left-8 sm:top-10 sm:bottom-auto lg:left-18 lg:top-16 xl:left-30 xl:top-14 ${
-                heroLoaded
-                  ? "translate-y-0 opacity-100"
-                  : "-translate-y-8 opacity-0"
-              }`}
-            >
-              <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.82] tracking-[-0.065em] max-sm:tracking-[0.01em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
-                Turning
-                <br />
-                <span className="text-[#D2223E]">Bold Ideas</span>
-              </h1>
-            </div>
-
-            {/* Lower-right headline */}
-            <div
-              className={`absolute bottom-3 right-5 z-10 text-right transition-all duration-700 ease-out max-sm:right-5 max-sm:top-auto max-sm:bottom-0 sm:right-8 lg:bottom-75 lg:right-15 xl:bottom-55 xl:right-35 ${
-                heroLoaded
-                  ? "translate-y-0 opacity-100 delay-400"
-                  : "translate-y-8 opacity-0"
-              }`}
-            >
-              <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.86] tracking-[-0.06em] max-sm:tracking-[0.02em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
-                Into
-                <br />
-                Business
-                <br />
-                <span className="text-[#D2223E]">Growth</span>
-              </h2>
-            </div>
           </div>
+          <Container className="pointer-events-none absolute inset-0 z-10 !px-0 lg:!px-10">
+            <div className="relative h-full w-full">
+              {/* Upper-left headline */}
+              <div
+                className={`absolute bottom-3 left-5 z-10 transition-all duration-700 ease-out max-sm:left-5 max-sm:top-auto max-sm:bottom-25 sm:left-8 sm:top-10 sm:bottom-auto lg:left-[-18px] lg:top-25 xl:left-[-20px] xl:top-14 ${
+                  heroLoaded
+                    ? "translate-y-0 opacity-100"
+                    : "-translate-y-8 opacity-0"
+                }`}
+              >
+                <h1 className="text-[clamp(1.1rem,5.5vw,5.5rem)] font-black uppercase leading-[0.9] xl:leading-[0.82] tracking-[-0.065em] max-sm:tracking-[0.01em] text-black max-sm:text-[clamp(2.5rem,7.5vw,5.5rem)] lg:text-[clamp(2.5rem,6.8vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                  Turning
+                  <br />
+                  <span className="text-[#D2223E]">Bold Ideas</span>
+                </h1>
+              </div>
 
-          {/* Supporting text beneath portrait - mobile */}
-          <p className="mx-auto mt-5 max-w-md px-5 text-center text-sm leading-6 text-[#223752] sm:mt-6 sm:text-base sm:leading-7 lg:hidden">
-            I’m Imtiaj Jehad, a data-driven marketing strategist, creative
-            content expert, and entrepreneur with 12+ years of hands-on
-            experience helping brands grow, scale, and stay relevant across
-            borders.
-          </p>
+              {/* Lower-right headline */}
+              <div
+                className={`absolute bottom-3 right-5 z-10 text-right transition-all duration-700 ease-out max-sm:right-5 max-sm:top-auto max-sm:bottom-0 sm:right-8 lg:bottom-50 lg:right-[-18px] xl:bottom-55 xl:right-[-20px] ${
+                  heroLoaded
+                    ? "translate-y-0 opacity-100 delay-400"
+                    : "translate-y-8 opacity-0"
+                }`}
+              >
+                <h2 className="text-[clamp(1.1rem,5vw,5.5rem)] font-black uppercase leading-[0.9] lg:leading-[0.86] tracking-[-0.06em] max-sm:tracking-[0.02em] text-black max-sm:text-[clamp(2.2rem,7.5vw,5.5rem)] lg:text-[clamp(2.5rem,6.8vw,5.5rem)] xl:text-[clamp(2rem,5.5vw,5.5rem)]">
+                  Into
+                  <br />
+                  Business
+                  <br />
+                  <span className="text-[#D2223E]">Growth</span>
+                </h2>
+              </div>
 
-          {/* Supporting text - desktop */}
-          <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] lg:absolute lg:left-18 lg:bottom-75 lg:block lg:text-lg xl:left-32 xl:bottom-70 xl:max-w-sm">
-            <br />
-            I’m Imtiaj Jehad, a data-driven marketing strategist, creative
-            content expert, and entrepreneur with 12+ years of hands-on
-            experience helping brands grow, scale, and stay relevant across
-            borders.
-          </p>
+              {/* Supporting text - desktop */}
+              <p className="hidden z-50 max-w-2xs text-sm text-justify leading-6 text-[#223752] xl:absolute xl:left-[-20px] xl:bottom-70 xl:block xl:text-lg xl:max-w-sm">
+                <br />
+                I’m Imtiaj Jehad, a data-driven marketing strategist, creative
+                content expert, and entrepreneur with 12+ years of hands-on
+                experience helping brands grow, scale, and stay relevant across
+                borders.
+              </p>
 
-          {/* Desktop hero buttons */}
-          <FloatingButtons variant="hero" />
+              {/* Desktop hero buttons */}
+              <div className="hidden xl:block">
+                <FloatingButtons variant="hero" />
+              </div>
+            </div>
+          </Container>
         </div>
+        {/* Supporting text beneath portrait - mobile */}
+        <p className="mx-auto mt-5 max-w-md lg:max-w-2xl px-5 text-center text-sm leading-6 text-[#223752] sm:mt-6 sm:text-lg sm:leading-7 xl:hidden">
+          I’m Imtiaj Jehad, a data-driven marketing strategist, creative content
+          expert, and entrepreneur with 12+ years of hands-on experience helping
+          brands grow, scale, and stay relevant across borders.
+        </p>
       </section>
 
       <Container className="py-5 lg:py-8">
@@ -414,7 +417,7 @@ function Home() {
             </div>
 
             {/* Portrait and six stages */}
-           <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+            <div className="grid items-stretch gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
               {/* Portrait with gradient glow */}
               <div className="relative isolate mx-auto w-full max-w-[460px] lg:order-2 lg:mx-0 lg:max-w-none">
                 {/* Gradient Glow */}

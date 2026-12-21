@@ -109,7 +109,7 @@ function FloatingButtons({
   // Hero buttons: positioned underneath desktop supporting text
   if (variant === "hero") {
     return (
-      <div className="hidden lg:absolute lg:left-18 lg:bottom-35 lg:z-20 lg:flex lg:items-center lg:gap-4 xl:left-30 xl:bottom-55">
+      <div className="hidden lg:absolute lg:left-0 lg:bottom-35 lg:z-20 lg:flex lg:items-center lg:gap-4 xl:left-[-20px] xl:bottom-53">
         <Link
           to="/services"
           className="inline-flex h-12 w-44 shrink-0 items-center justify-center rounded-full bg-[#D2223E] px-6 text-sm font-semibold text-white shadow-md transition duration-300 hover:bg-[#223752]"
