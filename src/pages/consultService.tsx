@@ -157,7 +157,7 @@ function ConsultService() {
             </h2>
 
             <p className="mt-8 max-w-lg text-base leading-8 text-[#263449] sm:text-lg">
-              I help entrepreneurs, businesses, and nonprofits streamline their
+              I help entrepreneurs, businesses, and nonprofits to streamline their
               marketing efforts for business growth.
             </p>
 

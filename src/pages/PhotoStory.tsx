@@ -474,15 +474,15 @@ if (mobileLine && mobileYearLabel) {
             </h1>
 
             {/* DESCRIPTION */}
-            <p className="mx-auto mt-7 max-w-[760px] text-sm leading-7 text-[#223752]/75 sm:mt-9 sm:text-base sm:leading-8 lg:text-lg">
+            <p className="mx-auto mt-7 max-w-[800px] text-sm leading-7 text-[#223752]/75 sm:mt-9 sm:text-base sm:leading-8 lg:text-lg">
               Every photograph tells a part of my story. Explore the moments,
               experiences, passions, and milestones that have shaped who I am
-              today and discover how I've grown over the past 10+ years.
+              today and discover how I've grown over the past 12+ years.
             </p>
           </div>
 
           {/* FEATURED IMAGE */}
-          <div className="relative mx-auto mt-12 max-w-full sm:mt-16 lg:mt-10">
+          <div className="relative mx-auto mt-12 max-w-full sm:mt-16 lg:mt-14">
             <div
               data-hero-photo
               className="rounded-lg relative w-full h-full overflow-hidden sm:rounded-xl"

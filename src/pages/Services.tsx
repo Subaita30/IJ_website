@@ -31,10 +31,10 @@ const Services = () => {
     {
       title: "One-on-One Consultation",
       services: [
-        "Marketing & Communications Consultant",
         "Marketing Advisor",
         "Creative Campaign Planner",
         "Paid Media Growth Hacker",
+         "Marketing & Communications Consultant",
       ],
       image: ij_cons,
       cardStyle: "bg-[#B51F37]",
@@ -67,10 +67,10 @@ const Services = () => {
       title: "Web & App Development",
       services: [
         "Website Design & Development",
-        "User Experience (UX) & Interface (UI)",
         "E-commerce Solutions",
         "Web Application Development",
         "Ongoing Support & Maintenance",
+        "User Experience (UX) & Interface (UI)",
       ],
       image: development,
       cardStyle: "bg-[#223752]",
@@ -437,9 +437,9 @@ const Services = () => {
                   process: [
                     "Conducting an audit",
                     "Developing a strategy",
-                    "Streamlining communication methods and channels",
-                    "Organizing social media platforms",
                     "Analyzing targets",
+                    "Organizing social media platforms",
+                    "Streamlining communication methods and channels",
                     "Creating a step-by-step plan to achieve the targets",
                     "Executing the plan step-by-step",
                   ],
@@ -472,9 +472,9 @@ const Services = () => {
                     "Understanding the Objectives",
                     "Market Research",
                     "Strategy Development",
-                    "Campaign Theme and Messaging",
+                    "Guidance and Supervision", 
                     "Timeline and Execution Plan",
-                    "Guidance and Supervision",
+                    "Campaign Theme and Messaging",
                     "Performance Tracking and Optimization",
                   ],
                 },
@@ -771,7 +771,7 @@ const Services = () => {
               {[
                 {
                   icon: Copy,
-                  title: "7,000+ Impactful Copies",
+                  title: "8,000+ Impactful Copies",
                   description:
                     "Wrote engaging and result-driven copies that connect brands with their audiences.",
                   color: "text-[#D2223E]",
@@ -779,7 +779,7 @@ const Services = () => {
                 },
                 {
                   icon: BriefcaseBusiness,
-                  title: "400+ Brands",
+                  title: "450+ Clients",
                   description:
                     "Collaborated with brands across diverse industries to support their growth.",
                   color: "text-[#32677A]",
@@ -787,7 +787,7 @@ const Services = () => {
                 },
                 {
                   icon: Clapperboard,
-                  title: "50+ AVs, OVCs & Films",
+                  title: "55+ AVs, OVCs & Films",
                   description:
                     "Directed audiovisual productions, online video commercials, and music films.",
                   color: "text-[#7654C8]",
@@ -795,7 +795,7 @@ const Services = () => {
                 },
                 {
                   icon: ChartNoAxesCombined,
-                  title: "$6M+ Ad Budget Managed",
+                  title: "$9M+ Ad Budget Managed",
                   description:
                     "Managed digital advertising campaigns across Google, Meta, and other platforms.",
                   color: "text-[#168B72]",

@@ -119,7 +119,7 @@ function About() {
               {/* brief of 10 years journey*/}
               <h2 className="text-lg font-normal leading-7 text-[#223752] sm:text-xl sm:leading-8">
                 <span className="cardText inline text-3xl font-black leading-tight text-[#D2223E] sm:text-4xl lg:text-5xl">
-                  The Journey of the last 10 years
+                  The Journey of the last 12 years
                 </span>{" "}
                 made me who I am today - a creative, result-driven, marketing
                 professional.

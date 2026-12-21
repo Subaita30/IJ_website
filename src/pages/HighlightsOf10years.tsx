@@ -3,23 +3,23 @@ import HLBG from "../assets/HLBG.png";
 import Container from "../components/Container";
 const achievements = [
   {
-    number: "7,000+",
+    number: "8,000+",
     title: "Impactful Copies",
     description:
       "Wrote 7,000+ impactful copies for brands and marketing campaigns.",
   },
   {
-    number: "400+",
-    title: "Brands Collaborated",
+    number: "450+",
+    title: "Clients Collaborated",
     description: "Collaborated with brands across diverse industries.",
   },
   {
-    number: "50+",
+    number: "55+",
     title: "Films Directed",
     description: "Directed AVs, OVCs, and music films.",
   },
   {
-    number: "$6M+",
+    number: "$9M+",
     title: "Ad Spend Managed",
     description:
       "Managed digital advertising campaigns across Google, Meta, and other platforms.",
@@ -91,7 +91,7 @@ const HighlightsOf10years = () => {
 
           <h2 className="mb-12 -mt-2 text-3xl text-center font-black tracking-tight text-[#223752] sm:text-4xl lg:text-6xl">
             Highlights of the Last{" "}
-            <span className="text-[#D2223E] sm:inline">10 Years</span>
+            <span className="text-[#D2223E] sm:inline">12 Years</span>
           </h2>
 
           {/* ACHIEVEMENT CARDS */}
