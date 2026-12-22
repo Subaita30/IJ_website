@@ -1,5 +1,7 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import usePageTitle from "./hooks/usePageTitle";
+
 import Navbar from "./navigation/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -7,6 +9,11 @@ import Services from "./pages/Services";
 import CaseStudy from "./pages/CaseStudy";
 import Contact from "./pages/Contact";
 import PhotoStory from "./pages/PhotoStory";
+
+function PageTitleUpdater() {
+  usePageTitle();
+  return null;
+}
 
 function App() {
   const location = useLocation();
@@ -36,18 +43,21 @@ function App() {
     return () => clearTimeout(timeout);
   }, [location.pathname, location.hash]);
   return (
-    <div
-      className={`relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752] ${
-        isAboutPage ? "isolate" : ""
-      }`}
-    >
-      {/* ABOUT PAGE GRADIENT */}
-      {isAboutPage && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 right-0 top-0 z-0 h-[850px]"
-          style={{
-            background: `
+    <>
+      <PageTitleUpdater />
+
+      <div
+        className={`relative min-h-screen overflow-hidden bg-[#F9FAFB] text-[#223752] ${
+          isAboutPage ? "isolate" : ""
+        }`}
+      >
+        {/* ABOUT PAGE GRADIENT */}
+        {isAboutPage && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 right-0 top-0 z-0 h-[850px]"
+            style={{
+              background: `
         radial-gradient(
           ellipse 85% 65% at 50% 0%,
           rgba(34, 55, 82, 0.50) 0%,
@@ -63,19 +73,19 @@ function App() {
           transparent 100%
         )
       `,
-          }}
-        />
-      )}
+            }}
+          />
+        )}
 
-      {/* HOME PAGE GRADIENT */}
-      {isHomePage && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          {/* Red Gradient */}
+        {/* HOME PAGE GRADIENT */}
+        {isHomePage && (
           <div
-            className="
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          >
+            {/* Red Gradient */}
+            <div
+              className="
             absolute
             -left-20
             top-[250px]
@@ -85,11 +95,11 @@ function App() {
             bg-[#D2223E]/30
             blur-[120px]
           "
-          />
+            />
 
-          {/* Navy Gradient */}
-          <div
-            className="
+            {/* Navy Gradient */}
+            <div
+              className="
             absolute
             -right-20
             top-0
@@ -99,32 +109,33 @@ function App() {
             bg-[#223752]/30
             blur-[120px]
           "
-          />
+            />
+          </div>
+        )}
+
+        {/* NAVBAR */}
+        <div className="relative z-20">
+          <Navbar />
         </div>
-      )}
 
-      {/* NAVBAR */}
-      <div className="relative z-20">
-        <Navbar />
+        {/* PAGE CONTENT */}
+        <div className="relative z-10">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/case-study" element={<CaseStudy />} />
+            <Route path="/photo-story" element={<PhotoStory />} />
+            <Route path="/contact" element={<Contact />} />
+
+            <Route
+              path="*"
+              element={<h1 className="p-10 text-3xl">404 - Page Not Found</h1>}
+            />
+          </Routes>
+        </div>
       </div>
-
-      {/* PAGE CONTENT */}
-      <div className="relative z-10">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/case-study" element={<CaseStudy />} />
-          <Route path="/photo-story" element={<PhotoStory/>} />  
-          <Route path="/contact" element={<Contact />} />
-
-          <Route
-            path="*"
-            element={<h1 className="p-10 text-3xl">404 - Page Not Found</h1>}
-          />
-        </Routes>
-      </div>
-    </div>
+    </>
   );
 }
 
