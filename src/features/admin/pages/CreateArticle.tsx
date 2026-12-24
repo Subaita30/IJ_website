@@ -22,7 +22,13 @@ export default function CreateArticle() {
   const [coverImage, setCoverImage] = useState("");
   const [author, setAuthor] = useState("Imtiaj Jehad");
   const [category, setCategory] = useState("General");
+
   const [content, setContent] = useState<ArticleContentBlock[]>([
+    {
+      type: "heading",
+      text: "",
+      level: 2,
+    },
     {
       type: "paragraph",
       text: "",
@@ -59,7 +65,6 @@ export default function CreateArticle() {
   ) => {
     const file = event.target.files?.[0];
 
-    // Allow selecting the same file again later.
     event.target.value = "";
 
     if (!file) return;
@@ -67,7 +72,9 @@ export default function CreateArticle() {
     setCoverUploadError(null);
 
     if (!token) {
-      setCoverUploadError("Your admin session has expired. Please log in again.");
+      setCoverUploadError(
+        "Your admin session has expired. Please log in again.",
+      );
       return;
     }
 
@@ -120,6 +127,11 @@ export default function CreateArticle() {
       return;
     }
 
+    const hasHeading = content.some(
+      (block) =>
+        block.type === "heading" && block.text.trim().length > 0,
+    );
+
     const hasContent = content.some((block) => {
       switch (block.type) {
         case "paragraph":
@@ -138,8 +150,36 @@ export default function CreateArticle() {
       }
     });
 
-    if (!title.trim() || !slug.trim() || !excerpt.trim() || !hasContent) {
-      setError("Please complete all required fields and add article content.");
+    if (title.trim().length < 3) {
+      setError(
+        "Article title is required and must contain at least 3 characters.",
+      );
+      return;
+    }
+
+    if (slug.trim().length < 3) {
+      setError(
+        "Article slug is required and must contain at least 3 characters.",
+      );
+      return;
+    }
+
+    if (excerpt.trim().length < 10) {
+      setError(
+        "Short description is required and must contain at least 10 characters.",
+      );
+      return;
+    }
+
+    if (!hasHeading) {
+      setError(
+        "At least one Heading block is required. Please enter your article heading in the Article Content section.",
+      );
+      return;
+    }
+
+    if (!hasContent) {
+      setError("Please add some article content before saving.");
       return;
     }
 
@@ -200,10 +240,15 @@ export default function CreateArticle() {
           <p className="mt-2 text-sm text-gray-500">
             Write and publish a new insight for your audience.
           </p>
+
+          <p className="mt-3 text-sm text-gray-500">
+            Fields marked with{" "}
+            <span className="font-semibold text-[#D2223E]">*</span> are
+            required.
+          </p>
         </div>
       </div>
 
-      {/* Form */}
       <div className="space-y-6">
         {/* Basic Information */}
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
@@ -219,7 +264,10 @@ export default function CreateArticle() {
             {/* Title */}
             <div>
               <label className="mb-2 block text-sm font-medium text-[#223752]">
-                Article Title *
+                Article Title <span className="text-[#D2223E]">*</span>
+                <span className="ml-2 text-xs font-medium text-[#D2223E]">
+                  Required
+                </span>
               </label>
 
               <input
@@ -228,6 +276,7 @@ export default function CreateArticle() {
                 onChange={(e) => handleTitleChange(e.target.value)}
                 placeholder="Enter your article title"
                 maxLength={200}
+                required
                 className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#D2223E] focus:ring-2 focus:ring-[#D2223E]/10"
               />
             </div>
@@ -235,7 +284,10 @@ export default function CreateArticle() {
             {/* Slug */}
             <div>
               <label className="mb-2 block text-sm font-medium text-[#223752]">
-                Article Slug *
+                Article Slug <span className="text-[#D2223E]">*</span>
+                <span className="ml-2 text-xs font-medium text-[#D2223E]">
+                  Required
+                </span>
               </label>
 
               <input
@@ -244,6 +296,7 @@ export default function CreateArticle() {
                 onChange={(e) => handleSlugChange(e.target.value)}
                 placeholder="article-url-slug"
                 maxLength={220}
+                required
                 className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#D2223E] focus:ring-2 focus:ring-[#D2223E]/10"
               />
 
@@ -255,7 +308,10 @@ export default function CreateArticle() {
             {/* Excerpt */}
             <div>
               <label className="mb-2 block text-sm font-medium text-[#223752]">
-                Short Description *
+                Short Description <span className="text-[#D2223E]">*</span>
+                <span className="ml-2 text-xs font-medium text-[#D2223E]">
+                  Required
+                </span>
               </label>
 
               <textarea
@@ -264,6 +320,7 @@ export default function CreateArticle() {
                 placeholder="Write a short introduction to your article..."
                 rows={3}
                 maxLength={500}
+                required
                 className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#D2223E] focus:ring-2 focus:ring-[#D2223E]/10"
               />
 
@@ -284,6 +341,9 @@ export default function CreateArticle() {
             <div>
               <label className="mb-2 block text-sm font-medium text-[#223752]">
                 Author
+                <span className="ml-2 text-xs font-medium text-gray-400">
+                  Optional
+                </span>
               </label>
 
               <input
@@ -298,6 +358,9 @@ export default function CreateArticle() {
             <div>
               <label className="mb-2 block text-sm font-medium text-[#223752]">
                 Category
+                <span className="ml-2 text-xs font-medium text-gray-400">
+                  Optional
+                </span>
               </label>
 
               <input
@@ -315,6 +378,9 @@ export default function CreateArticle() {
           <div className="mt-5">
             <label className="mb-2 block text-sm font-medium text-[#223752]">
               Cover Image
+              <span className="ml-2 text-xs font-medium text-gray-400">
+                Optional
+              </span>
             </label>
 
             <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-5">
@@ -395,8 +461,7 @@ export default function CreateArticle() {
               />
 
               <p className="mt-2 text-xs text-gray-400">
-                Use a secure HTTPS image URL. Uploading from your device stores
-                the image in your configured media storage.
+                Use a secure HTTPS image URL. Cover image is optional.
               </p>
             </div>
           </div>
@@ -405,13 +470,27 @@ export default function CreateArticle() {
         {/* Article Content */}
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
           <h2 className="text-lg font-semibold text-[#223752]">
-            Article Content
+            Article Content <span className="text-[#D2223E]">*</span>
+            <span className="ml-2 text-xs font-medium text-[#D2223E]">
+              Required
+            </span>
           </h2>
 
           <p className="mt-1 text-sm text-gray-500">
             Build your article using different content blocks. You can add,
             edit, remove, and rearrange them.
           </p>
+
+          <div className="mt-4 rounded-xl border border-red-100 bg-red-50/70 px-4 py-3">
+            <p className="text-sm font-semibold text-[#223752]">
+              Required: At least one Heading block
+            </p>
+
+            <p className="mt-1 text-xs leading-relaxed text-gray-600">
+              Start your article with the Heading (H2) field below. You must
+              enter at least one heading before saving or publishing.
+            </p>
+          </div>
 
           <div className="mt-6">
             <ContentBlockEditor
