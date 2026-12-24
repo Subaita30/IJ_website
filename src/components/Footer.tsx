@@ -8,7 +8,7 @@ const usefulLinks = [
   { name: "Services", path: "/services" },
   { name: "Case Studies", path: "/case-study" },
   { name: "Photo Story", path: "/photo-story" },
- 
+  { name: "Insights", path: "/insights" },
   { name: "Contact", path: "/contact" },
 ];
 
