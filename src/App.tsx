@@ -7,6 +7,9 @@ import AdminLayout from "./layouts/AdminLayout";
 
 import AdminLogin from "./features/admin/pages/AdminLogin";
 import RequireAdmin from "./features/admin/components/RequireAdmin";
+import Dashboard from "./features/admin/pages/Dashboard";
+import ArticlesList from "./features/admin/pages/ArticlesList";
+import CreateArticle from "./features/admin/pages/CreateArticle";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -65,24 +68,17 @@ function App() {
           <Route path="/insights" element={<Insights />} />
           <Route path="/insights/:slug" element={<InsightDetails />} />
         </Route>
+
+
         {/* Admin login — public route */}
         <Route path="/admin/login" element={<AdminLogin />} />
 
         {/* Protected admin routes */}
         <Route element={<RequireAdmin />}>
           <Route path="/admin" element={<AdminLayout />}>
-            <Route
-              index
-              element={
-                <div className="p-8">
-                  <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-                  <p className="mt-2 text-gray-500">
-                    Dashboard content will be implemented next.
-                  </p>
-                </div>
-              }
-            />
-
+            <Route index element={<Dashboard />} />
+            <Route path="articles" element={<ArticlesList />} />
+            <Route path="articles/new" element={<CreateArticle />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Route>
         </Route>
